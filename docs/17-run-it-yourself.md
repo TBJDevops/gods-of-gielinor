@@ -5,10 +5,13 @@ Everything here runs on your own PC. Nothing goes online. Type the commands in P
 ## Play against your own server
 
 1. **Start the server:** double-click `deploy\local\Start server.bat`. The first time takes a few minutes, later a few seconds. It is ready when it says "The server is running".
-2. **Start the game:** `client\Builds\Windows\GodsOfGielinor.exe`.
-3. **Connect:** open **Settings** on the login screen. **Online server** must say `http://127.0.0.1:5100`. That is the default until a real address is in `deploy/release.json`.
-4. Create an account and press **Play online**. After 10 seconds bots take the empty seats.
-5. **Stop the server:** `deploy\local\Stop server.bat`. Accounts are kept for next time.
+2. **Start the game with your own server.** Without `-server` it plays on the real one, whose address is in `deploy/release.json`.
+
+   ```powershell
+   client\Builds\Windows\GodsOfGielinor.exe -server http://127.0.0.1:5100
+   ```
+3. Create an account and press **Play online**. After 10 seconds bots take the empty seats.
+4. **Stop the server:** `deploy\local\Stop server.bat`. Accounts are kept for next time.
 
 **A second player on the same PC:** open `http://localhost:8090/play/` in a browser and create a second account. Add each other as friends, or press Play online in both within 10 seconds.
 
@@ -51,7 +54,7 @@ Close the Unity editor before building. To work in Unity itself: open the folder
 
 ## If something is wrong
 
-- **"Can't reach the server" in the game:** `server.ps1 status` must show three containers that are "Up", and the address in Settings must be right.
+- **"Can't reach the server" in the game:** `server.ps1 status` must show three containers that are "Up", and the game must be started with `-server http://127.0.0.1:5100`.
 - **"Docker is not running":** open Ubuntu-24.04 from the Start menu once and try again.
 - **A port is in use:** the friends server is still open, or another program uses 5100, 5200 or 8090.
 - **The game stays grey or shows no models:** look in `%USERPROFILE%\AppData\LocalLow\Pantheon\Gods of Gielinor\Player.log`.

@@ -43,17 +43,19 @@ namespace Pantheon.Client
             _join = join;
             ui.Online = this;
             ui.Social.OnAccount = Account;
-            ui.Settings.Changed += () => { if (ui.Settings.Server != _url) Connect(); };
         }
 
-        /// <summary>The way into the game: fetches the account if this computer has one for the chosen server, else asks for it.
+        /// <summary>Another server, for the autopilot (-autoplay-platform).</summary>
+        public void Use(string server) { if (server == _url) return; _url = server; Connect(); }
+
+        /// <summary>The way into the game: fetches the account if this computer has one for the server, else asks for it.
         /// Nothing else is reachable before that, except the offline game when there is no server.</summary>
         public async void Connect()
         {
             Stop();
             SetSocial(null);
             _client?.Dispose();
-            _url = _ui.Settings.Server;
+            _url ??= GameClient.Server;
             _account = null;
             _ui.Link = null;
             _use(null);
@@ -88,7 +90,7 @@ namespace Pantheon.Client
 
         private const string NameKey = "login_name"; // the last name that signed in here
 
-        private void Gate(LoginScreen.Stage stage, string note = null, string name = null) => _hud.SetGate(() => LoginScreen.Build(stage, note, name ?? PlayerPrefs.GetString(NameKey, ""), Host,
+        private void Gate(LoginScreen.Stage stage, string note = null, string name = null) => _hud.SetGate(() => LoginScreen.Build(stage, note, name ?? PlayerPrefs.GetString(NameKey, ""),
             new LoginScreen.Actions
             {
                 SignIn = SignIn, Create = () => AskName(null), Forgot = () => AskCode(null), Again = Connect, Offline = Offline, Settings = _hud.ShowSettings, Quit = () => _hud.OnQuit?.Invoke(),
@@ -354,7 +356,7 @@ namespace Pantheon.Client
         {
             if (error == PlatformErrors.SignedOut || error == PlatformErrors.NoAccount) Gate(LoginScreen.Stage.Form, OnlineScreens.Explain(error), _account?.Name);
             else if (error == PlatformErrors.UpdateRequired) AskUpdate();
-            else _hud.Show(OnlineScreens.Problem(OnlineScreens.Explain(error), Host, again, Leave, Server));
+            else _hud.Show(OnlineScreens.Problem(OnlineScreens.Explain(error), again, Leave));
         }
 
         // ---------------- updating ----------------
@@ -372,13 +374,6 @@ namespace Pantheon.Client
             else if (page != null && page.StartsWith("https://", StringComparison.Ordinal))
                 _hud.Show(AccountScreens.Update("You can get it from the download page.", () => Application.OpenURL(page), Leave));
             else _hud.Show(AccountScreens.Update("Ask whoever gave you the game for it.", null, Leave));
-        }
-
-        /// <summary>To the settings, where the server's address is.</summary>
-        private void Server()
-        {
-            Stop();
-            _hud.ShowSettings();
         }
 
         private void Leave()

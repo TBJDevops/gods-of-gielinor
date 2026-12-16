@@ -21,7 +21,7 @@ namespace Pantheon.Client.UI
 
         private const float Width = 460;
 
-        public static VisualElement Build(Stage stage, string note, string name, string server, Actions go)
+        public static VisualElement Build(Stage stage, string note, string name, Actions go)
         {
             var screen = new VisualElement { pickingMode = PickingMode.Ignore };
             Skin.Abs(screen, top: 0, left: 0, right: 0, bottom: 0);
@@ -43,7 +43,6 @@ namespace Pantheon.Client.UI
                     Wide("Try again", go.Again, true);
                     Wide("Play offline", go.Offline);
                     Skin.Paragraph(box, "Offline you have the campaign and games against bots.", Skin.Grey);
-                    Skin.OneLine(Skin.Text(Skin.Row(box), "Server: " + server, Skin.Body, Skin.Grey));
                     break;
                 default:
                     Form();

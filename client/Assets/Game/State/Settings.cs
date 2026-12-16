@@ -25,18 +25,15 @@ namespace Pantheon.Client.State
         /// <summary>How loud the music and the sounds are, in percent.</summary>
         public int Music { get; private set; } = 50;
         public int Effects { get; private set; } = 50;
-        /// <summary>The address of the platform for online play.</summary>
-        public string Server { get; private set; }
 
         public event Action Changed;
 
-        private readonly string _path, _default;
+        private readonly string _path;
 
         /// <param name="path">Where to save, or null to keep them in memory (test runs).</param>
-        public Settings(string path, string defaultServer)
+        public Settings(string path)
         {
             _path = path;
-            Server = _default = defaultServer;
             if (path == null || !File.Exists(path)) return;
             try
             {
@@ -46,8 +43,6 @@ namespace Pantheon.Client.State
                 Shake = Mathf.Clamp(J.Int(o, "shake", Shake), 0, 100);
                 Music = Mathf.Clamp(J.Int(o, "music", Music), 0, 100);
                 Effects = Mathf.Clamp(J.Int(o, "effects", Effects), 0, 100);
-                // Only a choice of the player's own is kept, so that a later build can bring another address.
-                if (J.Str(o, "server") != "http://127.0.0.1:5100") Server = Address(J.Str(o, "server")) ?? Server;
             }
             catch (Exception e) { Debug.LogError("Settings: " + e.Message); }
         }
@@ -57,17 +52,6 @@ namespace Pantheon.Client.State
         public void SetShake(int v) { Shake = v; Done(); }
         public void SetMusic(int v) { Music = v; Done(); }
         public void SetEffects(int v) { Effects = v; Done(); }
-        public void SetServer(string v) { if (v == Server) return; Server = v; Done(); }
-
-        /// <summary>Tidies up a typed address. Null if it can't be one: https, or http on this computer only.</summary>
-        public static string Address(string typed)
-        {
-            typed = (typed ?? "").Trim().Trim('"', '\'', '<', '>', '.', ',').TrimEnd('/'); // as copied from a message
-            if (typed.IndexOfAny(new[] { ' ', '\n', '\r', '\t' }) >= 0) return null;
-            if (typed.Length == 0) return null;
-            if (!typed.Contains("://")) typed = (typed.StartsWith("localhost") || typed.StartsWith("127.") ? "http://" : "https://") + typed;
-            return Uri.TryCreate(typed, UriKind.Absolute, out var u) && u.Host.Length > 0 && (u.Scheme == "https" || u.Scheme == "http" && u.IsLoopback) ? typed : null;
-        }
 
         private void Done()
         {
@@ -77,7 +61,6 @@ namespace Pantheon.Client.State
             try
             {
                 var w = new JsonWriter().Obj().Prop("ui_scale", UiScale).Prop("quality", Quality).Prop("shake", Shake).Prop("music", Music).Prop("effects", Effects);
-                if (Server != _default) w.Prop("server", Server);
                 Files.Save(_path, w.End().ToString());
             }
             catch (IOException e) { Debug.LogError("Settings not saved: " + e.Message); }

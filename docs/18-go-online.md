@@ -57,12 +57,7 @@ You need a GitHub account. Turn on two-factor sign-in for it: whoever has the ac
    ```powershell
    gh repo create gods-of-gielinor --private --source . --remote origin --push
    ```
-6. Make the second, **public** one. It only ever holds the game download, never code.
-
-   ```powershell
-   gh repo create gods-of-gielinor-releases --public --add-readme
-   ```
-7. Open the private repository on github.com, tab **Actions**. The run called **Server** must turn green; allow ten minutes. If it turns red, open it and send Claude the red part.
+6. Open the private repository on github.com, tab **Actions**. The run called **Server** must turn green; allow ten minutes. If it turns red, open it and send Claude the red part.
 
 **From now on**, after a change: `git add -A`, then `git commit -m "what changed"`, then `git push`.
 
@@ -113,8 +108,16 @@ You need a GitHub account. Turn on two-factor sign-in for it: whoever has the ac
 
 ## 3. Try it
 
-1. Start the game → **Settings** → **Online server** → the platform's address with `https://` → create an account → **Play online**.
-2. Send a friend the zip and the same address, and play one match together.
+1. Put the platform's address with `https://` into `deploy/release.json` as `server`. It is built into the game; players can't see or change it. Then build the game and the zip:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File tools\build.ps1 game
+   ```
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File tools\build.ps1 zip
+   ```
+2. Start the game, create an account and press **Play online**. Then send a friend the zip and play one match together.
 3. **Check the players' addresses once.** Limits against abuse count per internet address, and that address comes from Railway's header `X-Real-IP`. Railway's documentation doesn't say whether a player can fake it. Ask Claude to test this against your server before you tell the public about the game.
 
 | Problem | Look here |
@@ -133,26 +136,28 @@ You need a GitHub account. Turn on two-factor sign-in for it: whoever has the ac
    ```json
    {
      "server": "https://YOUR-PLATFORM-DOMAIN",
-     "releases": "",
+     "downloads": "https://dl.godsofgielinor.com/",
+     "installer": false,
+     "cloudflare_account": "YOUR-ACCOUNT-ID",
      "discord": ""
    }
    ```
 
-   `releases` stays empty until the installer is out (part 5): then it is `YOUR-GITHUB-NAME/gods-of-gielinor-releases`, and the website shows a Windows download.
+   Set `installer` to `true` when players shall see the Windows download (part 5).
 2. Build it with the new address inside:
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File tools\build.ps1 web
    ```
-3. At cloudflare.com make a free account: **Workers & Pages** → **Create** → **Pages** → **Upload assets**, choose a name, drop in the folder `release\site`.
+3. At cloudflare.com make a free account: **Workers & Pages** → **Create** → **Upload assets**, choose a name, drop in the folder `release\site`. Depending on what Cloudflare offers, the address ends in `.pages.dev` or `.workers.dev`; both work. Build (step 2) always comes before the upload: a site built earlier doesn't know the server.
 4. In Railway, `platform` → Variables, add the website's address, without a slash at the end, and deploy. Without this the browser game can't reach the server.
 
    ```
-   Platform__WebOrigins__0=https://YOUR-SITE.pages.dev
+   Platform__WebOrigins__0=https://YOUR-SITE-ADDRESS
    ```
 5. Try it on a real phone. This has never been done yet.
 
-## 5. The installer
+## 5. Releases by GitHub: the installer and the website
 
 **Antivirus programs may block it.** On 2026-12-16 Malwarebytes put the freshly built installer in quarantine as `MachineLearning/Anomalous.100%`: a guess about a new, unsigned program that nobody has seen before, not a known virus. Don't tell players to switch their antivirus off. Before sharing the link:
 
@@ -160,19 +165,58 @@ You need a GitHub account. Turn on two-factor sign-in for it: whoever has the ac
 - Better: sign it with a code signing certificate, which costs money and needs proof of who you are. Windows' own warning goes away only after many people have installed signed versions.
 - Until then players use the browser.
 
-1. Fill in `releases` in `deploy/release.json` with `YOUR-GITHUB-NAME/gods-of-gielinor-releases`. Close the Unity editor and the game, and make the release. It builds the game with that address inside and puts it on GitHub. Each version number works once.
+Pushing a tag like `v0.8.1` makes GitHub build everything, about an hour or more: the Windows game goes to `dl.godsofgielinor.com`, where the launchers look, and the website with the browser game to `godsofgielinor.com`. This is set up once:
+
+1. **Cloudflare account ID:** Cloudflare → **R2**, at the right under "Account details". Put it into `deploy/release.json` as `cloudflare_account`. It isn't a secret.
+2. **Buckets:** `godsofgielinor-dl` with the domain `dl.godsofgielinor.com`, and `gods-build` **without** any public address: it holds the exported OSRS files.
+3. **R2 key:** R2 → **Manage API tokens** → **Create API token** → **Object Read & Write**, only for these two buckets. Keep the page with the two keys open. Give them to this PC (region: `auto`, format: just Enter):
 
    ```powershell
-   powershell -ExecutionPolicy Bypass -File tools\release\release.ps1 -Version 0.8.0 -Publish
+   aws configure --profile gods
    ```
-2. **Back up the release key now**, to a USB stick or your password manager, and not into this folder (change `D:\` to the stick's letter). Without it, installed games can never be updated again.
+4. **Send the OSRS files** (about 230 MB). Again after every new export.
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File tools\release\assets.ps1
+   ```
+5. **Website key:** Cloudflare → **My Profile** → **API Tokens** → **Create Token** → template **Edit Cloudflare Workers**, for your account and the zone `godsofgielinor.com`.
+6. **GitHub:** the private repository → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**, seven times. Never paste these into a chat or a file.
+
+   | Name | Value |
+   |---|---|
+   | `R2_ACCESS_KEY_ID` | the first key of step 3 |
+   | `R2_SECRET_ACCESS_KEY` | the second one |
+   | `CLOUDFLARE_API_TOKEN` | the key of step 5 |
+   | `UNITY_EMAIL` | your Unity account's e-mail |
+   | `UNITY_PASSWORD` | its password. An account that signs in with Google needs one set at id.unity.com |
+   | `UNITY_LICENSE` | the licence file; the first command below puts it on the clipboard |
+   | `RELEASE_SIGNING_KEY` | the key that signs updates; the second command makes it the first time |
+
+   ```powershell
+   Get-Content C:\ProgramData\Unity\Unity_lic.ulf -Raw | Set-Clipboard
+   ```
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File tools\release\release.ps1 -CopyKey
+   ```
+7. **Back up the release key now**, to a USB stick or your password manager, and not into this folder (change `D:\` to the stick's letter). Without it, installed games can never be updated again.
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File tools\release\release.ps1 -ExportKey D:\
    ```
-3. Get the file accepted first: see above.
-4. Players download `https://github.com/YOUR-GITHUB-NAME/gods-of-gielinor-releases/releases/latest/download/GodsOfGielinorSetup.exe`. Install it yourself once. Windows warns about an unknown publisher: **More info** → **Run anyway**.
-5. Commit and push `deploy/release.json` and `VERSION`.
+8. Commit and push, `deploy/assets.txt` too. Then **try it without publishing:** GitHub → **Actions** → **Release** → **Run workflow**. Both builds must turn green.
+
+**A release:** push your changes, wait until **Server** is green, then push the tag. Each number works once.
+
+```powershell
+git tag v0.8.0
+```
+
+```powershell
+git push origin v0.8.0
+```
+
+**The first time,** install it yourself from `https://dl.godsofgielinor.com/GodsOfGielinorSetup.exe`. Windows warns about an unknown publisher: **More info** → **Run anyway**. When antivirus programs accept it (above), set `installer` to `true`; the next release shows the Windows download on the website.
 
 ## 6. Finish
 
@@ -180,8 +224,8 @@ You need a GitHub account. Turn on two-factor sign-in for it: whoever has the ac
 2. Add `Platform__DownloadUrl` with the download link from part 5: old games show it when they need an update.
 3. `platform` → **Backups** → daily and weekly.
 
-**Later updates.** Server or numbers: push, and Railway does the rest; push when few people play. The game: `release.ps1 -Version 0.8.1 -Publish`, then part 4 steps 2 and 3 again. If both changed: the game first, then the server.
+**Later updates.** Server or numbers: push, and Railway does the rest; push when few people play. The game and the website: push a tag (part 5). If the protocol between game and server changed, old games can't play online until they are updated, so do both when few people play.
 
 ## What was tested
 
-On 2026-12-16 the three checks of the workflow passed on the development PC from a copy with exactly the files of the first commit: all 774 tests there were then, on Linux, the image with two matches in it, the installer. **Railway, the upload to GitHub and Cloudflare have not been tried.**
+On 2026-12-16 the three checks of the workflow passed on the development PC from a copy with exactly the files of the first commit: all 774 tests there were then, on Linux, the image with two matches in it, the installer. The releases by GitHub (part 5) were tested in pieces only: signing, the order of the uploads and the packing of the OSRS files. **The Unity build on GitHub and the first real release have not been tried.**

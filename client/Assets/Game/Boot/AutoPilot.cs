@@ -102,7 +102,7 @@ namespace Pantheon.Client
             if (Environment.GetCommandLineArgs().Contains("-autoplay-showcase")) yield return Showcase();
             if (Arg("-autoplay-platform") is string platform)
             {
-                _client.Settings.SetServer(platform);
+                _client.Online.Use(platform);
                 if (Has("-autoplay-social")) { yield return Friends(platform); yield break; }
                 _client.Hud.OnOnline();
                 yield return new WaitForSeconds(0.5f);
@@ -516,7 +516,7 @@ namespace Pantheon.Client
             yield return Screen("account_update", () => hud.Show(UI.AccountScreens.Update("The game closes, updates itself and starts again.", hud.Close, hud.Close)));
             var queue = new UI.OnlineScreens.Searching(ui, hud.Close);
             yield return Screen("online_search", () => { hud.Show(queue); queue.Set(3, TimeSpan.FromSeconds(12), TimeSpan.FromSeconds(18)); });
-            yield return Screen("online_offline", () => hud.Show(UI.OnlineScreens.Problem(UI.OnlineScreens.Explain(Net.PlatformErrors.Offline), "play.example.com", () => { }, hud.Close, hud.ShowSettings)));
+            yield return Screen("online_offline", () => hud.Show(UI.OnlineScreens.Problem(UI.OnlineScreens.Explain(Net.PlatformErrors.Offline), () => { }, hud.Close)));
             yield return Screen("online_rejoin", () => hud.Show(UI.OnlineScreens.Rejoin(() => { }, () => { }, hud.Close)));
             yield return Screen("guide_units", () => hud.ShowGuide("Units"));
             yield return Screen("guide_unit", () => hud.ShowGuide("vannaka"));

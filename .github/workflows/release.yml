@@ -1,0 +1,142 @@
+# A release for players (docs/15-multiplayer.md): push a tag like v0.8.1, and the Windows game goes to dl.godsofgielinor.com,
+# where the launchers look, and the website with the browser game to godsofgielinor.com.
+# Started by hand (Actions -> Release -> Run workflow) it only builds and publishes nothing: good for testing.
+# The exported OSRS files come from the private bucket gods-build (tools/release/assets.ps1), never from the repository.
+# Secrets: UNITY_LICENSE, UNITY_EMAIL, UNITY_PASSWORD, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, CLOUDFLARE_API_TOKEN, RELEASE_SIGNING_KEY.
+name: Release
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release
+  cancel-in-progress: false
+env:
+  AWS_DEFAULT_REGION: auto
+  AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+  AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+  BUILD_BUCKET: gods-build
+defaults:
+  run:
+    shell: bash
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      max-parallel: 1 # the free Unity licence allows few computers at a time
+      matrix:
+        include: # unityci/editor for 6000.3.8f1, by digest so that it can't change unnoticed
+          - target: StandaloneWindows64
+            image: unityci/editor@sha256:1ecbc651a321275beb6599959d3770e11e704a44e3129120996102e56c6fca79 # windows-mono-4.0.0
+            result: client/Builds/Windows
+          - target: WebGL
+            image: unityci/editor@sha256:c6a28759391b808f700f319ebcfb82057e1836fe99e5501430d5d4fa147e07a5 # webgl-4.0.0
+            result: client/Builds/Web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Version
+        if: github.ref_type == 'tag'
+        run: echo "${GITHUB_REF_NAME#v}" > VERSION
+      - name: Make room for Unity
+        run: |
+          sudo rm -rf /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Rules and data into the client
+        run: dotnet build sim/Pantheon.Sim -v q
+      - name: Exported OSRS files
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          test -f deploy/assets.txt || { echo "::error::deploy/assets.txt is missing: run tools/release/assets.ps1 and commit it"; exit 1; }
+          id=$(tr -d '[:space:]' < deploy/assets.txt)
+          aws s3 cp "s3://$BUILD_BUCKET/assets/$id.tar.gz" "$RUNNER_TEMP/assets.tar.gz" --only-show-errors --endpoint-url "https://$(jq -r .cloudflare_account deploy/release.json).r2.cloudflarestorage.com"
+          tar -xzf "$RUNNER_TEMP/assets.tar.gz"
+          rm "$RUNNER_TEMP/assets.tar.gz"
+          find client/Assets/StreamingAssets/osrs -type f | wc -l
+      - name: Build
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work -e HOST_USER="$(id -u):$(id -g)" -e UNITY_LICENSE -e UNITY_EMAIL -e UNITY_PASSWORD \
+            ${{ matrix.image }} bash tools/release/unity-ci.sh ${{ matrix.target }}
+      - name: Is everything in it?
+        run: |
+          du -sh ${{ matrix.result }}
+          case ${{ matrix.target }} in
+            WebGL)
+              test -s ${{ matrix.result }}/StreamingAssets/start.pack
+              test "$(find ${{ matrix.result }} -name '*.m4a' | wc -l)" -gt 20 ;;
+            *)
+              test -s ${{ matrix.result }}/GodsOfGielinor.exe
+              test "$(du -sm ${{ matrix.result }}/GodsOfGielinor_Data/StreamingAssets/osrs | cut -f1)" -gt 100 ;;
+          esac
+      - name: Hand it on
+        if: github.ref_type == 'tag'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          tar -czf "$RUNNER_TEMP/build.tar.gz" ${{ matrix.result }}
+          aws s3 cp "$RUNNER_TEMP/build.tar.gz" "s3://$BUILD_BUCKET/runs/$GITHUB_RUN_ID/${{ matrix.target }}.tar.gz" --only-show-errors --endpoint-url "https://$(jq -r .cloudflare_account deploy/release.json).r2.cloudflarestorage.com"
+
+  publish:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Fetch both builds, the game's font and the trailer
+        run: |
+          r2="https://$(jq -r .cloudflare_account deploy/release.json).r2.cloudflarestorage.com"
+          for file in "runs/$GITHUB_RUN_ID/StandaloneWindows64" "runs/$GITHUB_RUN_ID/WebGL" "assets/$(tr -d '[:space:]' < deploy/assets.txt)"; do
+            aws s3 cp "s3://$BUILD_BUCKET/$file.tar.gz" fetched.tar.gz --only-show-errors --endpoint-url "$r2"
+            tar -xzf fetched.tar.gz
+            rm fetched.tar.gz
+          done
+      - name: Sign the Windows game and send it
+        shell: powershell
+        env:
+          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+        run: tools\release\release.ps1 -Version $env:GITHUB_REF_NAME.Substring(1) -SkipBuild -Publish
+      - name: Put the website together
+        run: |
+          pip install --quiet pillow==12.0.0
+          python tools/site/build.py
+          test -s release/site/play/StreamingAssets/start.pack
+      - name: Send the website
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          export CLOUDFLARE_ACCOUNT_ID=$(jq -r .cloudflare_account deploy/release.json)
+          npx --yes wrangler@4.174.0 deploy --config deploy/site/wrangler.jsonc
+      - name: Is it out?
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          curl -fsS "$(jq -r .downloads deploy/release.json)latest.json" -o latest.json
+          test "$(jq -r .version latest.json)" = "$version"
+          curl -fsS -o /dev/null -r 0-99 "$(jq -r .downloads deploy/release.json)$(jq -r .pack latest.json)"
+          aws s3 rm "s3://$BUILD_BUCKET/runs/$GITHUB_RUN_ID/" --recursive --only-show-errors --endpoint-url "https://$(jq -r .cloudflare_account deploy/release.json).r2.cloudflarestorage.com"
+          echo "Version $version is out." >> "$GITHUB_STEP_SUMMARY"

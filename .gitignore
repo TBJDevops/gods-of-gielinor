@@ -43,7 +43,7 @@ deploy/friends/logs/
 
 # A copy of the game for playing while work goes on
 playtest/
-release/
+/release/
 # Holds music and pictures of the exported files
 brand/trailer.mp4
 

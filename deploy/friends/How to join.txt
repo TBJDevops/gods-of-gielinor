@@ -5,15 +5,12 @@ GODS OF GIELINOR - HOW TO JOIN
    Windows may say "Windows protected your PC", because the game isn't signed.
    Click "More info", then "Run anyway". Do this only if you got the zip from
    the person hosting the game.
-3. On the first screen, open Settings. Next to "Online server", click Paste after copying
-   the address you were sent. It looks like https://some-words.trycloudflare.com
-4. Close the settings. Make an account: a name and a password.
+3. Make an account: a name and a password.
    Write down the code you get: it is the only way back if you forget the password.
-5. Agree on a moment, then everyone clicks "Play online".
+4. Agree on a moment, then everyone clicks "Play online".
    Or add each other under Friends and play a private game as a party.
    The match starts about a minute after the first player, or at once with 8.
    Bots take the empty seats.
 
-The address is new each time the host starts the server, so paste the new one each evening.
 Gods of Gielinor is not affiliated with, endorsed by or sponsored by Jagex Limited. RuneScape and Old School RuneScape are trademarks or registered trademarks of Jagex Limited in the United Kingdom and/or other countries.
 Please don't pass this on.

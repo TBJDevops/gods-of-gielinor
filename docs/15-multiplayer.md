@@ -13,8 +13,9 @@ How the game runs online for everybody: the two services on Railway, what GitHub
    │                                     │      │ hosts ask for work (long poll)│
    └────────▶ matches.…up.railway.app ───┤ matches: game host, up to 300 games  │  as many of these services
                                          └──────────────────────────────────────┘  as needed
- GitHub: code ──push to main──▶ tests + image test ──passed──▶ Railway builds and deploys both
- GitHub releases: setup program and game files ──▶ the launcher on every player's PC
+ GitHub: code ──push───────────▶ tests + image test ──passed──▶ Railway builds and deploys both
+ GitHub: tag v0.8.1 ──▶ Unity builds ──▶ dl.godsofgielinor.com (R2) ──▶ the launcher on every player's PC
+                                    └──▶ godsofgielinor.com: website and browser game
 ```
 
 - **platform** knows accounts and the queue and never a running game. If it restarts, games go on.
@@ -41,6 +42,19 @@ What to do as it grows:
 3. **The platform** stays one process. It does a few writes per game; thousands of players at once are fine. After that: PostgreSQL instead of SQLite, and the chat over Redis.
 
 **Costs** (Railway's prices of 2026-12-16: Hobby $5 a month including $5 of use; memory $10 per GB and month, processor $20 per core and month, traffic $0.05 per GB, volume $0.15 per GB and month). Two quiet services with about 150 MB each are roughly $3–4 of memory, so a start fits in the $5 to $10 range. 1,000 hours played cost about $0.18 of traffic. Set a spending limit in Railway's usage settings.
+
+## Addresses
+
+The domain `godsofgielinor.com` is at Cloudflare (bought 2026-12-16).
+
+| Address | What | In Cloudflare |
+|---|---|---|
+| `godsofgielinor.com` | website, browser game in `/play/` (Cloudflare Worker) | custom domain of the Worker |
+| `www.godsofgielinor.com` | sends people to the one above | redirect rule; its DNS record must be proxied (orange) |
+| `api.godsofgielinor.com` | `platform` on Railway, port 5100; built into the game from `deploy/release.json` | **DNS only (grey)**: through the proxy the server would count all players as Cloudflare's addresses |
+| `dl.godsofgielinor.com` | launcher and updates, public bucket `godsofgielinor-dl` | custom domain of the bucket |
+
+`matches` keeps Railway's own address; players get it anew for every match. `platform` keeps its Railway address too, for older builds. Both website addresses are in `Platform__WebOrigins__0` and `__1`.
 
 ## Setting up Railway
 
@@ -115,13 +129,14 @@ Players download **one small setup program** once. It installs itself and the ga
 
 - **A release** is `latest.json` (every file with its size and SHA-256), its signature, `game.pack` (all files, each compressed by itself, fetched in pieces) and the setup program.
 - **The signature** is what protects players: the launcher has the public key built in and takes nothing that the private key didn't sign, nor an older version than it has. The key is made at the first release and kept encrypted for this Windows user in `%USERPROFILE%\.gielinor\release-key.dat`. **Export it once and keep it somewhere else** (`release.ps1 -ExportKey E:\`): without it, installed games can never be updated again.
-- **Where:** GitHub releases of a second, **public** repository that holds no code (files of a private repository can't be downloaded without an account).
+- **Where:** Cloudflare R2, `https://dl.godsofgielinor.com/`: `latest.json`, its signature, `GodsOfGielinorSetup.exe`, and for each build a folder `0.8.1-<time>/game.pack` that is never changed. The address is built into every launcher, so it has to stay.
+- **How:** push a tag `v0.8.1`. `.github/workflows/release.yml` builds the Windows and the browser game one after the other with Unity in Docker (`tools/release/unity-ci.sh`), signs and sends the Windows game (`release.ps1 -SkipBuild -Publish`), and deploys the website (`deploy/site/wrangler.jsonc`). Started by hand it only builds. Setting it up: doc 18, part 5.
+- **OSRS files** may not be in the repository. `tools/release/assets.ps1` sends them to the **private** bucket `gods-build`, and `deploy/assets.txt` names the set a build uses. Run it after every export and commit that file.
+- **Secrets** are only in GitHub. The repository must stay private, and whoever can push to it can make a release.
 
 ```powershell
-tools\release\release.ps1 -Version 0.8.0            # builds everything into release\updates\0.8.0
-tools\release\release.ps1 -Version 0.8.0 -Publish   # and puts it on GitHub; needs the GitHub CLI (gh auth login)
+git tag v0.8.1; git push origin v0.8.1              # the usual way
+tools\release\release.ps1 -Version 0.8.1 -Publish   # from this PC, if GitHub can't; the website then by hand
 ```
 
-Before the first one, fill in `deploy/release.json`: `server` (the platform's address), `discord` (an invite, for the website) and `releases` (like `yourname/gods-of-gielinor-releases`).
-
-The game is built on this PC and not by GitHub: the exported models may not be in the repository, and Unity needs a licence. Windows shows a blue "unknown publisher" warning for the setup program, because it has no code-signing certificate. Those cost money every year; it can be added later without changing anything else.
+Windows shows a blue "unknown publisher" warning for the setup program, because it has no code-signing certificate. Those cost money every year; it can be added later without changing anything else.

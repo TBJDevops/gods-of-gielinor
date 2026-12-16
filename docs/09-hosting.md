@@ -105,7 +105,7 @@ dotnet run --project server/Pantheon.LoadTest -- --matches 1 --seconds 1500 --hu
 For a test with people you know, without a server, a domain or router settings.
 
 1. Double-click `deploy\friends\Host for friends.bat` and wait for the address (`https://….trycloudflare.com`). It's copied to the clipboard.
-2. Friends unzip the game, start `GodsOfGielinor.exe`, and paste the address under **Settings → Online server**. The PC that hosts can use the same address.
+2. The game normally plays on the server in `deploy/release.json`. For this one, everybody (the host too) starts it from the game's folder in PowerShell with `.\GodsOfGielinor.exe -server https://….trycloudflare.com`.
 3. Everyone presses **Play online** within 60 s. Bots take the empty seats. `host.ps1 -WaitSeconds 120` waits longer.
 4. Close the window to stop. That ends running matches too.
 

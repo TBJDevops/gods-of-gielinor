@@ -93,7 +93,7 @@ try {
     Write-Host "      $address" -ForegroundColor Yellow
     Write-Host ''
     if ($copied) { Write-Host '  It is already copied: paste it in a message with Ctrl+V.' }
-    Write-Host '  In the game: Settings, Online server, paste the address. Then everyone presses Play online'
+    Write-Host '  Everyone starts the game with:  GodsOfGielinor.exe -server THE-ADDRESS  and presses Play online'
     Write-Host "  within $WaitSeconds seconds. You do the same. Bots take the empty seats."
     Write-Host ''
     Write-Host '  The address is new every time you start this. Anyone who has it can join.'

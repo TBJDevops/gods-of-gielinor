@@ -44,7 +44,7 @@ The page around the game is `client/Assets/WebGLTemplates/Gielinor`. On `localho
 1. Make a Cloudflare account. **Workers & Pages → Create → Pages → Upload assets**, give it a name, and drop the folder `release\site`. You get an address like `https://name.pages.dev`.
 2. Own domain: **Custom domains** there. The game server then lives on a subdomain, like `play-server.example.com`, and the website on `example.com`.
 3. Tell the platform which page may talk to it: in Railway set `Platform__WebOrigins__0` to the website's address, without a slash at the end. With two addresses (`www` and without) also `Platform__WebOrigins__1`. Without this the browser version says that the server can't be reached.
-4. Every new version: build both, upload again. Files have names made from their content, so nobody gets a mix of old and new. Release the Windows version and the server at the same moment if the protocol changed.
+4. Every new version: a tag makes GitHub build and upload both (doc 15). By hand: build both, upload again. Files have names made from their content, so nobody gets a mix of old and new. Release the Windows version and the server at the same moment if the protocol changed.
 
 Not on Railway: traffic costs money there, and 30 MB for each new visitor adds up.
 

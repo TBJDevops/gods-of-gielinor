@@ -57,7 +57,7 @@ Step-by-step guides in `.claude/skills`, for the main session and for agents: `a
 - **Client:** Unity 6 LTS (6000.3.8f1), C#, URP, UI Toolkit, in `/client`. Scenes are built in code from `Scenes/Boot.unity`.
 - **Rules + combat:** `sim/Pantheon.Sim`, pure C# library, `netstandard2.1`, C# 9
 - **Server:** `server/Pantheon.Server`, .NET 10, WebSockets; tests in `server/Pantheon.Server.Tests`
-- **Launcher:** `launcher/` (installer and updater in one .exe, .NET Framework 4.8, not in the solution); releases with `tools/release/release.ps1`
+- **Launcher:** `launcher/` (installer and updater in one .exe, .NET Framework 4.8, not in the solution); releases by GitHub on a tag (`.github/workflows/release.yml`)
 - **Tools:** `tools/Pantheon.Demo` (sample fight), `tools/Pantheon.BalanceRunner` (bot games → CSV), `tools/Pantheon.CampaignRunner` (bot plays the campaign, tunes it), `tools/frames` (draws the avatar borders), `tools/osrs-export` (OSRS models, boards, interface and fonts from a local cache; see its README)
 - **Website:** `website/` (plain HTML); `brand/` is the logo, pictures, Discord and launch texts
 - **Content:** JSON in `/data`
@@ -131,7 +131,8 @@ dotnet build sim/Pantheon.Sim                                # also copies the D
 client/Builds/Windows/GodsOfGielinor.exe -autoplay -autoplay-rounds 8 -autoplay-out <dir>   # plays itself, saves screenshots, logs [autoplay] lines; add -autoplay-boards to view every board, -autoplay-showcase to line up all units and stage a boss fight
 Unity.exe ... -buildTarget WebGL -executeMethod Pantheon.Client.EditorTools.WebBuild.Build   # browser version in client/Builds/Web (doc 16); needs ffmpeg
 python tools/site/build.py                                   # website + browser version in release/site
-tools/release/release.ps1 -Version 0.8.1                     # Windows release for the launcher (doc 15); -Publish puts it on GitHub
+git tag v0.8.1; git push origin v0.8.1                       # release: GitHub builds and publishes game, launcher and website (docs 15 and 18)
+tools/release/assets.ps1                                     # after an export: sends the OSRS files to where GitHub's builds take them from
 client/Builds/Windows/GodsOfGielinor.exe -autoplay -autoplay-press tools/press/shots.txt -autoplay-out <dir>   # press pictures; then tools/press/brand.py <dir>
 tools/osrs-export/export.ps1                                 # OSRS cache -> client assets (after editing skin.ron)
 ```

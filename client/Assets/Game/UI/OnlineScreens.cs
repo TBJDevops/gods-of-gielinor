@@ -28,12 +28,10 @@ namespace Pantheon.Client.UI
             return d;
         }
 
-        public static Dialog Problem(string text, string server, Action again, Action back, Action settings)
+        public static Dialog Problem(string text, Action again, Action back)
         {
             var d = new Dialog("Play online", Width, back: back);
             Middle(Skin.Paragraph(d.Body, text, Skin.White), 10);
-            Middle(Skin.Paragraph(d.Body, "Server: " + server, Skin.Grey), 4);
-            d.Action("Other server", settings, 230);
             d.Action("Try again", again, 220).style.color = Skin.Yellow;
             return d;
         }

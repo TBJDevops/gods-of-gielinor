@@ -1,7 +1,7 @@
 """Puts the website together, ready for any web host (docs/16-browser.md):
      python tools/site/build.py            -> release/site, with the browser game from client/Builds/Web in play/
      python tools/site/build.py --pictures -> first makes website/img again from brand/
-   Links come from deploy/release.json: server, releases, discord. The old release/site is replaced."""
+   Links come from deploy/release.json: server, downloads (shown when installer is true), discord. The old release/site is replaced."""
 import json, os, shutil, sys
 from PIL import Image
 
@@ -63,8 +63,8 @@ for source, to in (('client/Assets/Game/Resources/Osrs/osrs_q8.ttf', 'fonts/quil
         shutil.copyfile(os.path.join(root, source), os.path.join(out, to))
 with open(os.path.join(root, 'deploy', 'release.json'), encoding='utf-8') as f:
     links = json.load(f)
-server, releases = links.get('server', ''), links.get('releases', '')
-links = {'server': '' if '127.0.0.1' in server else server, 'play': 'play/', 'windows': releases and 'https://github.com/' + releases + '/releases/latest/download/GodsOfGielinorSetup.exe', 'discord': links.get('discord', '')}
+server, downloads = links.get('server', ''), links.get('installer') and links.get('downloads', '')
+links = {'server': '' if '127.0.0.1' in server else server, 'play': 'play/', 'windows': downloads + 'GodsOfGielinorSetup.exe' if downloads else '', 'discord': links.get('discord', '')}
 with open(os.path.join(out, 'config.js'), 'w', encoding='utf-8', newline='\n') as f:
     f.write('window.SITE = ' + json.dumps(links) + ';\n')
 web = os.path.join(root, 'client', 'Builds', 'Web')

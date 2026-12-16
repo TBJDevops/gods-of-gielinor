@@ -399,7 +399,7 @@ namespace Pantheon.Client.UI
         public void ShowSettings()
         {
             bool playing = _menu == null;
-            Show(SettingsScreen.Build(_ui, !playing, ShowSettings, playing ? (Action)ShowPause : Close));
+            Show(SettingsScreen.Build(_ui, ShowSettings, playing ? (Action)ShowPause : Close));
         }
 
         public void ShowBoards(string viewing)

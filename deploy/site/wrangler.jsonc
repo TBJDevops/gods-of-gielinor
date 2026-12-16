@@ -1,0 +1,7 @@
+// The website at Cloudflare: .github/workflows/release.yml sends release/site there. Its addresses (godsofgielinor.com) are set in Cloudflare.
+{
+  "name": "wispy-wildflower-2ce8",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "../../release/site" }
+}

@@ -26,9 +26,32 @@ namespace Pantheon.Client
     /// </summary>
     public sealed class GameClient : MonoBehaviour
     {
-        /// <summary>The platform's address, put into the build from deploy/release.json.</summary>
-        public static string DefaultServer => _server ??= Settings.Address(Resources.Load<TextAsset>("server")?.text) ?? "http://127.0.0.1:5100";
+        /// <summary>The platform's address, put into the build from deploy/release.json. Players can't change it. For testing:
+        /// the argument "-server http://127.0.0.1:5100", and a browser game opened from this computer uses this computer's server.</summary>
+        public static string Server => _server ??= FindServer();
         private static string _server;
+
+        private static string FindServer()
+        {
+            const string local = "http://127.0.0.1:5100";
+            bool web = Application.platform == RuntimePlatform.WebGLPlayer;
+            if (web && Uri.TryCreate(Application.absoluteURL, UriKind.Absolute, out var page) && page.IsLoopback) return local;
+            var args = web ? Array.Empty<string>() : Environment.GetCommandLineArgs();
+            int i = Array.IndexOf(args, "-server");
+            if (i >= 0 && i + 1 < args.Length)
+            {
+                if (Address(args[i + 1]) is string chosen) return chosen;
+                Debug.LogError("-server: not an address: " + args[i + 1]);
+            }
+            return Address(Resources.Load<TextAsset>("server")?.text) ?? local;
+        }
+
+        /// <summary>Tidies up an address. Null if it can't be one: https, or http on this computer only.</summary>
+        private static string Address(string typed)
+        {
+            typed = (typed ?? "").Trim().TrimEnd('/');
+            return Uri.TryCreate(typed, UriKind.Absolute, out var u) && u.Host.Length > 0 && (u.Scheme == "https" || u.Scheme == "http" && u.IsLoopback) ? typed : null;
+        }
 
         public GameData Data { get; private set; }
         public ClientState State { get; private set; }
@@ -71,7 +94,7 @@ namespace Pantheon.Client
             if (!AutoPilot.Requested) MoveSaves(Application.persistentDataPath);
             // A self-playing test run must not touch the player's own profile and settings.
             string Kept(string file) => AutoPilot.Requested ? null : Path.Combine(Application.persistentDataPath, file);
-            Settings = new Settings(Kept("settings.json"), DefaultServer);
+            Settings = new Settings(Kept("settings.json"));
             bool firstTime = Kept("profile.json") is string path && (!File.Exists(path) || !File.ReadAllText(path).Contains("\"name\""));
             Book = new CampaignBook(Kept("campaign.json"));
             Profile = _local = new LocalProfile(Data, Kept("profile.json"), Book);

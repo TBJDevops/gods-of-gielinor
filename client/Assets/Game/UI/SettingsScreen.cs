@@ -10,9 +10,8 @@ namespace Pantheon.Client.UI
     /// <summary>Interface size, graphics, window and shake. Everything takes effect at once. Only controls that do something.</summary>
     public static class SettingsScreen
     {
-        /// <param name="inMenu">The server can only be changed outside a game.</param>
         /// <param name="redraw">Shows this window again after a change.</param>
-        public static Dialog Build(Ui ui, bool inMenu, Action redraw, Action back)
+        public static Dialog Build(Ui ui, Action redraw, Action back)
         {
             var s = ui.Settings;
             var d = new Dialog("Settings", 860, back: back);
@@ -29,24 +28,6 @@ namespace Pantheon.Client.UI
 
             if (Application.platform != RuntimePlatform.WebGLPlayer) Display(); // a browser has its own full screen
 
-            if (inMenu)
-            {
-                Skin.Line(d.Body, 14);
-                var server = Row("Online server");
-                var field = Skin.Field(server, null, s.Server, 360);
-                Skin.Button(server, "Paste", () => Use(GUIUtility.systemCopyBuffer), 104, 44).style.marginLeft = 8;
-                field.RegisterCallback<FocusOutEvent>(_ => Use(field.value));
-                field.RegisterCallback<KeyDownEvent>(e => { if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter) Use(field.value); }, TrickleDown.TrickleDown);
-                Skin.Button(server, "Default", () => { s.SetServer(GameClient.DefaultServer); redraw(); }, 116, 44).SetEnabled(s.Server != GameClient.DefaultServer);
-
-                void Use(string typed)
-                {
-                    var address = Settings.Address(typed);
-                    if (address == null) ui.Say("That is not a server address. It looks like https://play.example.com");
-                    else if (address != s.Server) { s.SetServer(address); ui.Say("Server changed"); }
-                    field.SetValueWithoutNotify(s.Server);
-                }
-            }
             if (!Application.isMobilePlatform) Keys();
             d.Action("Done", back);
             return d;

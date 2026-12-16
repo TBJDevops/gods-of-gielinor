@@ -43,7 +43,7 @@ switch ($Do) {
         if (-not $ok) { Compose logs --tail 30; throw 'The server did not answer. Its last log lines are above.' }
         Write-Host ''
         Write-Host '  The server is running.' -ForegroundColor Green
-        Write-Host '    Address for the game:  http://127.0.0.1:5100  (Settings, Online server)'
+        Write-Host '    Start the game with:   GodsOfGielinor.exe -server http://127.0.0.1:5100'
         Write-Host '    Website:               http://localhost:8090'
         Write-Host '    Browser game:          http://localhost:8090/play/'
         Write-Host '  It keeps running when this window closes. "Stop server.bat" stops it; accounts are kept.'

@@ -1,0 +1,11 @@
+--- a/tools/cache-export/src/main.rs
++++ b/tools/cache-export/src/main.rs
+@@ -479,7 +479,7 @@
+         println!();
+         if args.dump {
+             let start = std::time::Instant::now();
+-            let pcm = music::render(&midi, &bank, 60.0)?;
++            let pcm = music::render(&midi, &bank, file.length_secs() + 0.0)?;
+             let (peak, rms, quiet) = music::levels(&pcm);
+             println!(
+                 "    rendered {:.1} s in {:.2} s: peak {peak:.2} rms {rms:.3} quiet {:.0}%",

@@ -1,0 +1,578 @@
+{
+  "id": "dragon_of_crandor",
+  "name": "The Dragon of Crandor",
+  "era": "Fifth Age, year 169",
+  "god": "saradomin",
+  "order": 1,
+  "intro": "The island of Crandor had a city, a harbour and three famous wizards. Elvarg left it one harbour. The survivors tore up the only safe map, so that nobody would ever go back. Somebody has to.",
+  "outro": "Crandor stays empty, but ships pass it again. In the Blue Moon Inn they tell the story with twice as many goblins. You let them.",
+  "lives": 3,
+  "legend_lives": 1,
+  "retry_gold": 4,
+  "speakers": [
+    {"id": "guildmaster", "name": "Guildmaster", "npc": 814},
+    {"id": "oziach", "name": "Oziach", "npc": 822},
+    {"id": "duke", "name": "Duke Horacio", "npc": 815},
+    {"id": "klarense", "name": "Klarense", "npc": 819},
+    {"id": "ned", "name": "Captain Ned", "npc": 824},
+    {"id": "jenkins", "name": "Cabin Boy Jenkins", "npc": 825},
+    {"id": "oracle", "name": "Oracle", "npc": 821},
+    {"id": "wormbrain", "name": "Wormbrain", "npc": 0, "portrait": "camp_wormbrain"},
+    {"id": "melzar", "name": "Melzar the Mad", "npc": 0, "portrait": "camp_melzar"},
+    {"id": "door", "name": "The Vault", "npc": 0, "portrait": "camp_door_guardian"},
+    {"id": "captain", "name": "Pirate Captain", "npc": 0, "portrait": "camp_pirate_captain"},
+    {"id": "king", "name": "King of the Ruins", "npc": 0, "portrait": "camp_moss_king"},
+    {"id": "elvarg", "name": "Elvarg", "npc": 0, "portrait": "camp_elvarg"},
+    {"id": "bearer", "name": "Shield Bearer", "npc": 0, "portrait": "camp_shield_bearer"}
+  ],
+  "rewards": [
+    {"when": "chapter", "slot": "icon", "id": "elvarg", "chapter": 3},
+    {"when": "finish", "slot": "title", "id": "dragon_slayer_of_crandor"},
+    {"when": "finish", "slot": "board", "id": "crandor_dungeon"},
+    {"when": "all_stars", "slot": "frame", "id": "dragonfire"},
+    {"when": "legend", "slot": "icon", "id": "gilded_elvarg"}
+  ],
+  "chapters": [
+    {
+      "id": "the_champions_guild",
+      "name": "The Champions' Guild",
+      "goal": "Reach Port Sarim and take Lozar's map piece back from Wormbrain.",
+      "arena": "varrock_square",
+      "intro": "South of Varrock stands the Champions' Guild, and its Guildmaster has no patience for empty boasts. Anyone may say they will kill a dragon. He wants to see you win a fight against goblins first. Gather a few Saradominists who need the pay, and take the road south.",
+      "outro": "One third of the map is yours. It is stained, chewed at one corner, and shows half an island. Somewhere in Rimmington a wizard who used to be sane has the second piece.",
+      "patron": "saradomin",
+      "champion_round": 99,
+      "level": 2,
+      "gold": 4,
+      "income": 5,
+      "stage": 1,
+      "power_pm": 995,
+      "legend_pm": 1085,
+      "challenge": {"id": "no_sales", "text": "Finish the chapter without selling a unit."},
+      "rounds": [
+        {
+          "name": "The Guild's back door",
+          "power_pm": 915,
+          "units": [["goblin", 1, 3, 0]],
+          "before": [
+            ["guildmaster", "So you want Elvarg's head. Half of Varrock wants it. Most of them have never hit a goblin."],
+            ["guildmaster", "There is one behind my kitchen. Show me how you lead."]
+          ],
+          "after": [["guildmaster", "It fell over. I have seen worse beginnings."]],
+          "hints": [
+            {"text": "This is your shop. Click a unit to recruit it; it costs the gold shown on its card.", "until": "buy"},
+            {"text": "New units wait on the bench. Drag one onto a hex on your half of the board.", "until": "place"},
+            {"text": "Melee units belong in front, archers and priests behind them. Ready? Start the fight.", "until": "ready"}
+          ]
+        },
+        {
+          "name": "The Barbarian road",
+          "power_pm": 915,
+          "units": [["goblin", 1, 2, 0], ["goblin", 1, 4, 0]],
+          "after": [["guildmaster", "Two against two. Now you know what everybody in this trade learns on the first day: bring more people."]],
+          "hints": [
+            {"text": "Your level is how many units may fight. Buy experience to go up a level.", "until": "buy_xp"},
+            {"text": "You have room for one more. Put another unit on the board.", "until": "place"}
+          ]
+        },
+        {
+          "name": "Highwaymen",
+          "power_pm": 1481,
+          "units": [["thief", 1, 1, 0], ["thief", 1, 3, 0], ["thief", 1, 5, 0]],
+          "before": [
+            ["oziach", "The Guildmaster sent you? Then you'll need a map, and Crandor's map is in three bits. Three wizards fled the island, one bit each."],
+            ["oziach", "Lozar lived in Port Sarim. A goblin called Wormbrain robbed her house. He's in the jail there."]
+          ],
+          "hints": [
+            {"text": "Nothing you like? Pay 2 gold for a new shop.", "until": "reroll"},
+            {"text": "Three of the same unit become one that is much stronger. Keep the ones you already have an eye on.", "until": "ready"}
+          ]
+        },
+        {
+          "name": "Goblin toll",
+          "power_pm": 2410,
+          "units": [["goblin", 1, 1, 0], ["goblin", 1, 2, 0], ["goblin", 1, 3, 0], ["goblin", 1, 4, 0], ["goblin", 1, 5, 0], ["dark_wizard", 1, 2, 3], ["dark_wizard", 1, 4, 3]],
+          "before": [["wormbrain", "Brothers! Big shiny people on road! They wants my paper!"]],
+          "hints": [{"text": "You earn interest: 1 extra gold each round for every 10 you keep. Spending everything is not always best.", "until": "ready"}]
+        },
+        {
+          "name": "Draynor crossroads",
+          "power_pm": 2145,
+          "units": [["goblin", 1, 1, 0], ["goblin", 1, 2, 0], ["goblin", 1, 3, 0], ["goblin", 1, 4, 0], ["thief", 1, 5, 0], ["dark_wizard", 1, 2, 3], ["dark_wizard", 1, 4, 3]],
+          "after": [["duke", "I am Horacio, Duke of Lumbridge. If it is the dragon you are after, see me before you sail. Not before you have a ship, mind."]],
+          "hints": [{"text": "Click a unit to read what its traits do. Units that share a trait make each other stronger.", "until": "ready"}]
+        },
+        {
+          "name": "The jail door",
+          "power_pm": 1555,
+          "units": [["goblin", 3, 1, 0], ["goblin", 3, 3, 0], ["goblin", 3, 5, 0], ["dark_wizard", 2, 2, 3], ["dark_wizard", 2, 4, 3]],
+          "before": [["wormbrain", "Hehe. Guard is asleep. Door is open. Wormbrain goes home now."]]
+        },
+        {
+          "name": "Wormbrain",
+          "boss": true,
+          "power_pm": 2130,
+          "units": [["camp_wormbrain", 1, 3, 0], ["goblin", 2, 1, 1], ["goblin", 2, 3, 1], ["goblin", 2, 5, 1]],
+          "before": [["wormbrain", "You wants the paper? Ten thousand coins!"], ["wormbrain", "No coins? Then Wormbrain wants your shoes."]]
+        }
+      ],
+      "won": [
+        ["wormbrain", "Take it! Is not even good paper. Wormbrain can't read it."],
+        ["guildmaster", "One piece. Melzar has the next, and Melzar is not well. Take a key with you, and do not eat anything."]
+      ],
+      "lost": [["guildmaster", "Goblins. You lost to goblins. Come back when the bruises are gone."]]
+    },
+    {
+      "id": "melzars_maze",
+      "name": "Melzar's Maze",
+      "goal": "Fight down through the maze and take the map piece from Melzar.",
+      "arena": "chaos_temple",
+      "intro": "Melzar was one of Crandor's great wizards. He saw the dragon take the city, and something in him stayed behind. Now he lives in a ruin west of Rimmington with the things he has raised and summoned, every door locked and every key hidden in a monster.",
+      "outro": "In a chest under the maze, below a layer of cabbage leaves, lies the second piece. The wizard is still talking upstairs, to nobody.",
+      "patron": "saradomin",
+      "champion_round": 99,
+      "level": 3,
+      "gold": 8,
+      "income": 5,
+      "stage": 2,
+      "favor": {"round": 3, "tier": "steel"},
+      "power_pm": 965,
+      "legend_pm": 1075,
+      "units": [["saradomin_knight", 1, 3, 0]],
+      "challenge": {"id": "upgraded", "text": "Have two units of two stars or more against Melzar.", "values": {"star": 2, "count": 2}},
+      "rounds": [
+        {
+          "name": "The red door",
+          "power_pm": 920,
+          "units": [["giant_rat", 2, 1, 0], ["giant_rat", 2, 2, 0], ["giant_rat", 2, 3, 0], ["giant_rat", 2, 4, 0], ["camp_zombie", 2, 5, 0]],
+          "before": [["oziach", "Every door has a colour and every colour has a key. And the keys have teeth, as it were."]],
+          "hints": [{"text": "Collect three copies of a unit to raise it to two stars. Copies on the bench count too.", "until": "star_up"}]
+        },
+        {
+          "name": "The orange door",
+          "power_pm": 998,
+          "units": [["camp_ghost", 2, 1, 0], ["camp_ghost", 2, 2, 0], ["camp_ghost", 2, 3, 0], ["camp_ghost", 2, 4, 0], ["camp_zombie", 2, 5, 0]],
+          "after": [["melzar", "Who is down there? Is it the greengrocer?"]]
+        },
+        {
+          "name": "The yellow door",
+          "power_pm": 1150,
+          "hints": [{"text": "A god offers you a favor. Pick one of the three: it helps you until the chapter ends.", "until": "pick_favor"}],
+          "units": [["camp_skeleton", 2, 1, 0], ["camp_skeleton", 2, 2, 0], ["camp_skeleton", 2, 3, 0], ["camp_skeleton", 2, 4, 0], ["camp_skeleton", 2, 5, 0]],
+          "before": [["melzar", "They say I am mad! Would a madman name his skeletons? Go on, Bernard. Bite them."]]
+        },
+        {
+          "name": "The cellar",
+          "power_pm": 1140,
+          "units": [
+            ["camp_zombie", 2, 1, 0], ["camp_zombie", 2, 2, 0], ["camp_zombie", 2, 3, 0], ["camp_zombie", 2, 4, 0], ["camp_zombie", 2, 5, 0],
+            ["camp_ghost", 2, 2, 3], ["camp_ghost", 2, 4, 3]
+          ]
+        },
+        {
+          "name": "The green door",
+          "power_pm": 1655,
+          "units": [["camp_skeleton", 2, 1, 0], ["camp_skeleton", 2, 3, 0], ["camp_zombie", 2, 5, 0], ["camp_ghost", 2, 2, 3], ["camp_ghost", 2, 4, 3]],
+          "after": [["melzar", "Lozar, Thalzar and I. Three little pieces. We said: nobody must ever go back there."]]
+        },
+        {
+          "name": "The demon's key",
+          "power_pm": 1315,
+          "units": [["lesser_demon", 2, 2, 0], ["lesser_demon", 2, 4, 0], ["camp_skeleton", 2, 1, 1], ["camp_skeleton", 2, 3, 1], ["camp_skeleton", 2, 5, 1]],
+          "before": [["melzar", "I did summon a demon. I forget why. He has been very patient."]]
+        },
+        {
+          "name": "Melzar the Mad",
+          "boss": true,
+          "power_pm": 1865,
+          "units": [["camp_zombie", 2, 1, 0], ["camp_zombie", 2, 2, 0], ["camp_skeleton", 2, 4, 0], ["camp_skeleton", 2, 5, 0], ["camp_melzar", 1, 3, 1]],
+          "before": [["melzar", "You want to go to the island? To HER? No, no, no."], ["melzar", "Have a cabbage. Have ALL the cabbages!"]]
+        }
+      ],
+      "won": [
+        ["melzar", "She burned the orchards first, you know. You could smell apples for days."],
+        ["oziach", "That's two. The last belonged to Thalzar, and he hid his properly."]
+      ],
+      "lost": [["melzar", "Back upstairs with you! And wipe your feet!"]]
+    },
+    {
+      "id": "thalzars_vault",
+      "name": "Thalzar's Vault",
+      "goal": "Open Thalzar's vault under the Dwarven Mine.",
+      "arena": "kbd_lair",
+      "intro": "Thalzar took the safest road: he told no one where his piece was, except an old woman on Ice Mountain who answers in riddles. Her riddle leads to a door in the Dwarven Mine which no key opens. Behind it, his treasures keep watch by themselves.",
+      "outro": "Three torn pieces fit together into one island, with one safe channel through the reef. Now all you need is a captain who has lost the will to live.",
+      "patron": "saradomin",
+      "champion_round": 99,
+      "level": 4,
+      "gold": 10,
+      "income": 5,
+      "stage": 2,
+      "favor": {"round": 5, "tier": "steel"},
+      "power_pm": 935,
+      "legend_pm": 1100,
+      "units": [["saradomin_knight", 1, 2, 0], ["saradomin_ranger", 1, 4, 3]],
+      "twists": [
+        {
+          "id": "treasures",
+          "name": "Thalzar's treasures",
+          "text": "Four treasures lie here and you can carry one. Choose before the fight.",
+          "rounds": [4],
+          "items": ["dinhs_bulwark", "berserker_ring", "ancestral_robes", "saradomin_brew"]
+        }
+      ],
+      "challenge": {"id": "few_rerolls", "text": "Buy at most 4 new shops in the whole chapter.", "values": {"rerolls": 4}},
+      "rounds": [
+        {
+          "name": "The way down",
+          "power_pm": 1495,
+          "items": ["dragon_dagger"],
+          "units": [["camp_chaos_dwarf", 2, 2, 0], ["camp_chaos_dwarf", 2, 4, 0]],
+          "before": [
+            ["oracle", "The map's behind a magic door. Bring silk, a pot for lobsters, an unfired bowl and a wizard's drink."],
+            ["oracle", "And bring friends. I forgot that part last time. He was a nice young man."]
+          ]
+        },
+        {
+          "name": "Humming blades",
+          "power_pm": 1269,
+          "items": ["bow_string"],
+          "units": [["camp_magic_axe", 2, 1, 0], ["camp_magic_axe", 2, 3, 0], ["camp_magic_axe", 2, 5, 0]],
+          "before": [["door", "FOUR GIFTS ARE GIVEN. THE DOOR IS OPEN. THE WATCH IS AWAKE."]],
+          "hints": [
+            {"text": "You found a dragon dagger: half an item. Drag it from your inventory onto a unit that hits hard.", "until": "equip"},
+            {"text": "It stays with that unit. Selling the unit gives it back to you.", "until": "ready"}
+          ]
+        },
+        {
+          "name": "The armoury",
+          "power_pm": 1094,
+          "items": ["component"],
+          "hints": [{"text": "Two halves make a whole. Put the bow string on the unit with the dagger: they become an abyssal whip.", "until": "combine"}],
+          "units": [
+            ["camp_animated_armour", 2, 1, 0], ["camp_animated_armour", 2, 3, 0], ["camp_animated_armour", 2, 5, 0],
+            ["camp_magic_axe", 2, 2, 3], ["camp_magic_axe", 2, 4, 3]
+          ]
+        },
+        {
+          "name": "Uninvited dwarves",
+          "power_pm": 1575,
+          "hints": [{"text": "A finished treasure works like any item. Read what it does, then pick the one your army can use.", "until": "pick_item"}],
+          "units": [["camp_chaos_dwarf", 2, 1, 0], ["camp_chaos_dwarf", 2, 3, 0], ["camp_chaos_dwarf", 2, 5, 0], ["camp_magic_axe", 2, 3, 1]],
+          "before": [["oracle", "Oh, and chaos dwarves have been digging there. I see it clearly now. Is it too late to mention?"]]
+        },
+        {
+          "name": "The long gallery",
+          "power_pm": 1665,
+          "items": ["grimy_herb_sack", "component"],
+          "hints": [{"text": "The gods are watching. Choose one favor: it stays with you until the chapter ends.", "until": "pick_favor"}],
+          "units": [
+            ["camp_animated_armour", 1, 1, 0], ["camp_animated_armour", 1, 2, 0], ["camp_animated_armour", 1, 3, 0], ["camp_animated_armour", 1, 4, 0], ["camp_animated_armour", 1, 5, 0],
+            ["dark_wizard", 2, 1, 3], ["dark_wizard", 2, 3, 3], ["dark_wizard", 2, 5, 3]
+          ]
+        },
+        {
+          "name": "Thalzar's own suit",
+          "power_pm": 1855,
+          "hints": [{"text": "Regret something? The herb sack takes every item off one unit. A unit holds three.", "until": "ready"}],
+          "units": [["camp_animated_armour", 3, 1, 0], ["camp_magic_axe", 2, 3, 0], ["camp_magic_axe", 2, 5, 0], ["camp_chaos_dwarf", 2, 3, 1]],
+          "after": [["door", "NONE LEAVE WITH THE PAPER. HE SAID: ESPECIALLY NOT HEROES."]]
+        },
+        {
+          "name": "The vault's guardian",
+          "boss": true,
+          "power_pm": 1920,
+          "units": [["camp_door_guardian", 1, 3, 0], ["camp_magic_axe", 2, 1, 1], ["camp_magic_axe", 2, 3, 1], ["camp_magic_axe", 2, 5, 1]],
+          "before": [["door", "STATE YOUR BUSINESS."], ["door", "YOUR BUSINESS IS REFUSED."]]
+        }
+      ],
+      "won": [
+        ["oracle", "I knew you would do it. I also knew you wouldn't. One has to cover both."],
+        ["duke", "You have the map? Then come to Lumbridge. I have something that once belonged to a better-prepared hero."]
+      ],
+      "lost": [["oracle", "Hmm. I saw that too."]]
+    },
+    {
+      "id": "the_lady_lumbridge",
+      "name": "The Lady Lumbridge",
+      "goal": "Keep the ship afloat and beat off the pirates.",
+      "arena": "lumbridge_castle",
+      "intro": "Klarense sells ships. This one he sells quickly. The Lady Lumbridge has a hole in her hull, a captain who knits, and a cabin boy who has always dreamed of adventure. Between her and Crandor lie reefs, weather, and a crew that has heard there is treasure aboard.",
+      "outro": "The pirate ship turns away with fewer hands than she came with. Ahead, the sea is smooth and the sky is the wrong colour. Jenkins points. Something very large is flying over the island.",
+      "patron": "saradomin",
+      "champion_round": 99,
+      "level": 5,
+      "gold": 12,
+      "income": 5,
+      "stage": 3,
+      "favor": {"round": 3, "tier": "steel"},
+      "power_pm": 1000,
+      "legend_pm": 1075,
+      "units": [["saradomin_knight", 1, 2, 0], ["saradomin_knight", 1, 4, 0], ["saradomin_ranger", 1, 3, 3]],
+      "twists": [
+        {
+          "id": "closed_hexes",
+          "name": "Narrow deck",
+          "text": "The outer columns are over water. Nobody can stand there before a fight.",
+          "cells": [[0, 0], [0, 1], [0, 2], [0, 3], [6, 0], [6, 1], [6, 2], [6, 3]]
+        },
+        {
+          "id": "rough_seas",
+          "name": "Rough seas",
+          "text": "Every {interval s} a wave pushes everyone one hex sideways.",
+          "rounds": [3, 4, 6, 7],
+          "values": {"interval": 100}
+        }
+      ],
+      "challenge": {"id": "trait", "text": "Have the Knight trait active against the captain.", "subject": "knight", "values": {"tier": 1}},
+      "rounds": [
+        {
+          "name": "Port Sarim docks",
+          "power_pm": 1366,
+          "items": ["component"],
+          "units": [["camp_pirate", 2, 1, 0], ["camp_pirate", 2, 3, 0], ["camp_pirate", 2, 5, 0], ["camp_seagull", 2, 2, 3], ["camp_seagull", 2, 4, 3]],
+          "before": [
+            ["klarense", "She floats! Mostly. Two thousand coins and she's your problem."],
+            ["ned", "I was a captain once. These days I make rope. Same knots, less drowning."]
+          ]
+        },
+        {
+          "name": "Gulls",
+          "power_pm": 1531,
+          "items": ["shark"],
+          "units": [
+            ["camp_seagull", 2, 0, 0], ["camp_seagull", 2, 1, 0], ["camp_seagull", 2, 2, 0], ["camp_seagull", 2, 4, 0], ["camp_seagull", 2, 5, 0], ["camp_seagull", 2, 6, 0]
+          ],
+          "after": [["jenkins", "Captain Ned says gulls follow a ship when they expect something to fall off it. What would fall off?"]]
+        },
+        {
+          "name": "First swell",
+          "power_pm": 1398,
+          "units": [["camp_pirate", 2, 0, 0], ["camp_pirate", 2, 1, 0], ["camp_pirate", 2, 2, 0], ["camp_pirate", 2, 4, 0], ["camp_seagull", 2, 5, 0], ["camp_seagull", 2, 6, 0]],
+          "before": [["ned", "Hold on to something. Not the mast, that's only resting there."]]
+        },
+        {
+          "name": "Grapples",
+          "power_pm": 1350,
+          "items": ["component"],
+          "units": [
+            ["camp_pirate", 2, 1, 0], ["camp_pirate", 2, 2, 0], ["camp_pirate", 2, 3, 0], ["camp_pirate", 2, 4, 0], ["camp_pirate", 2, 5, 0],
+            ["camp_seagull", 2, 1, 3], ["camp_seagull", 2, 3, 3], ["camp_seagull", 2, 5, 3]
+          ],
+          "before": [["captain", "Ahoy, Lady Lumbridge! Heave to, and nobody but the knitting man gets hurt!"]],
+          "hints": [{"text": "Count the traits on the left. Two or three units of the same kind switch on a bonus.", "until": "ready"}]
+        },
+        {
+          "name": "Below deck",
+          "power_pm": 1520,
+          "units": [["camp_pirate", 2, 1, 0], ["camp_pirate", 2, 3, 0], ["camp_pirate", 2, 5, 0], ["thief", 2, 2, 3], ["thief", 2, 4, 3]]
+        },
+        {
+          "name": "Storm wind",
+          "power_pm": 1545,
+          "units": [["camp_pirate", 2, 1, 0], ["camp_pirate", 2, 2, 0], ["camp_pirate", 2, 4, 0], ["camp_pirate", 2, 5, 0], ["camp_seagull", 3, 2, 3], ["camp_seagull", 3, 4, 3]],
+          "before": [["jenkins", "I love it! Is it always like this?"], ["ned", "No, lad. Usually the ship is better."]]
+        },
+        {
+          "name": "The pirate captain",
+          "boss": true,
+          "power_pm": 2055,
+          "units": [
+            ["camp_pirate", 1, 1, 0], ["camp_pirate_captain", 1, 2, 0, ["amulet_of_glory"]], ["camp_pirate", 1, 4, 0], ["camp_pirate", 1, 5, 0],
+            ["camp_seagull", 2, 1, 3], ["camp_seagull", 2, 3, 3], ["camp_seagull", 2, 5, 3]
+          ],
+          "before": [["captain", "A dragon hunter with a map. That map is worth more than you and your bathtub together."]]
+        }
+      ],
+      "won": [["captain", "Crandor? You're going THERE? Keep the map, you lunatics. Cast off!"], ["jenkins", "Captain? Is that a bird?"]],
+      "lost": [["ned", "Abandon ship! Again!"]]
+    },
+    {
+      "id": "ashes_of_crandor",
+      "name": "Ashes of Crandor",
+      "goal": "Cross the burned city and find the way down to the dragon.",
+      "arena": "crandor_dungeon",
+      "intro": "She came down out of the clouds and the Lady Lumbridge was on fire before anyone had shouted. Jenkins was the first to die. The ship ran onto the beach below a city with no roofs. Nobody has walked these streets since it burned, or nobody who still has a heartbeat.",
+      "outro": "Behind the ruins a hole opens in the volcano's side. Warm air comes out of it, slowly, and then goes back in.",
+      "patron": "saradomin",
+      "champion_round": 2,
+      "champion_offer": ["vannaka", "commander_montai"],
+      "level": 5,
+      "gold": 14,
+      "income": 5,
+      "stage": 3,
+      "items": ["component"],
+      "favor": {"round": 3, "tier": "rune"},
+      "power_pm": 1000,
+      "legend_pm": 1070,
+      "units": [["saradomin_knight", 2, 3, 0], ["saradomin_ranger", 1, 2, 3], ["saradomin_priest", 1, 4, 3]],
+      "challenge": {"id": "few_losses", "text": "Lose no more than 12 units in the rounds you win.", "values": {"units": 12}},
+      "rounds": [
+        {
+          "name": "The beach",
+          "power_pm": 1159,
+          "items": ["component"],
+          "units": [
+            ["camp_skeleton", 2, 1, 0], ["camp_skeleton", 2, 2, 0], ["camp_skeleton", 2, 3, 0], ["camp_skeleton", 2, 4, 0], ["camp_skeleton", 2, 5, 0],
+            ["camp_ghost", 2, 2, 3], ["camp_ghost", 2, 4, 3]
+          ],
+          "before": [["ned", "She's gone, and so is the boy. I told his mother it would be like a holiday."], ["ned", "Go up there. I'll see what can be nailed back together."]]
+        },
+        {
+          "name": "Burned streets",
+          "power_pm": 1237,
+          "units": [["camp_skeleton", 3, 1, 0], ["camp_skeleton", 3, 3, 0], ["camp_skeleton", 3, 5, 0], ["camp_ghost", 2, 3, 3]],
+          "before": [["ned", "You're not the only ones washed ashore. Somebody is fighting in those ruins, and winning. Might be worth a word."]],
+          "hints": [{"text": "Choose a champion. It fights beside you, and its followers join your shop.", "until": "pick_champion"}]
+        },
+        {
+          "name": "The wizards' tower",
+          "power_pm": 1527,
+          "items": ["staff_of_air"],
+          "units": [["camp_ghost", 2, 1, 0], ["camp_zombie", 2, 3, 0], ["camp_zombie", 2, 5, 0], ["dark_wizard", 3, 2, 3], ["dark_wizard", 3, 4, 3]]
+        },
+        {
+          "name": "Demons in the market",
+          "power_pm": 1175,
+          "units": [["lesser_demon", 2, 1, 0], ["lesser_demon", 2, 3, 0], ["lesser_demon", 2, 5, 0], ["camp_skeleton", 3, 2, 1], ["camp_skeleton", 3, 4, 1]]
+        },
+        {
+          "name": "Giants' camp",
+          "power_pm": 1750,
+          "items": ["component"],
+          "units": [["moss_giant", 1, 1, 0], ["moss_giant", 1, 3, 0], ["moss_giant", 1, 5, 0], ["camp_ghost", 2, 1, 3], ["camp_ghost", 2, 3, 3], ["camp_ghost", 2, 5, 3]],
+          "before": [["king", "Small folk. Loud folk. This is giant place now."]]
+        },
+        {
+          "name": "The crater's edge",
+          "power_pm": 1450,
+          "units": [["lesser_demon", 2, 1, 0], ["moss_giant", 2, 3, 0], ["camp_skeleton", 3, 5, 0], ["camp_ghost", 3, 2, 3], ["camp_ghost", 3, 4, 3]]
+        },
+        {
+          "name": "King of the ruins",
+          "boss": true,
+          "power_pm": 1600,
+          "units": [["camp_moss_king", 1, 1, 0], ["moss_giant", 2, 3, 0], ["moss_giant", 2, 5, 0], ["camp_ghost", 3, 3, 3]],
+          "before": [["king", "Dragon burns everyone. Dragon does not burn me. I bring dragon food."], ["king", "Today I bring you."]]
+        }
+      ],
+      "won": [["king", "Go down, then. Dragon is hungry too."], ["duke", "You carry the shield my ancestor lent the last hero. Stay behind it. He looked over the top."]],
+      "lost": [["ned", "Back to the beach, all of you! Is that everyone? Please say that's everyone."]]
+    },
+    {
+      "id": "elvarg",
+      "name": "Elvarg",
+      "goal": "Kill the dragon of Crandor.",
+      "arena": "crandor_dungeon",
+      "intro": "Everything before this was the road. Under the volcano lies the dragon who ended a city in one night. Dragonfire fills a whole corridor at once, and armour only means you cook more slowly. One thing has ever stopped it: a shield from Lumbridge, and somebody brave enough to hold it up.",
+      "outro": "The mountain is quiet. On the beach Ned has built something that resembles a ship. In the Champions' Guild a place at the table stands empty, and in Edgeville Oziach is already cleaning the armour he swore nobody would ever earn.",
+      "patron": "saradomin",
+      "champion": "vannaka",
+      "champion_tier": 1,
+      "level": 6,
+      "gold": 16,
+      "income": 5,
+      "stage": 4,
+      "items": ["component", "component"],
+      "favor": {"round": 3, "tier": "rune"},
+      "power_pm": 1000,
+      "legend_pm": 1050,
+      "units": [["saradomin_knight", 2, 2, 0], ["saradomin_ranger", 2, 3, 3], ["saradomin_priest", 1, 5, 3], ["starlight", 1, 5, 0]],
+      "twists": [
+        {
+          "id": "treasures",
+          "name": "Her hoard",
+          "text": "Other people's treasures, and no time to count them. Take one for the fight with Elvarg.",
+          "rounds": [7],
+          "items": ["dinhs_bulwark", "twisted_bow", "kodai_wand", "phoenix_necklace"]
+        },
+        {
+          "id": "guests",
+          "name": "The shield bearer",
+          "text": "A bearer of the anti-dragon shield fights for you and takes no place in your army. Move him where the fire comes.",
+          "units": [["camp_shield_bearer", 2, 3, 0]]
+        },
+        {
+          "id": "dragonfire",
+          "name": "Dragonfire",
+          "text": "Every {interval s} fire sweeps the row where most of your units stand, for {damage_pm%} of their health. Units next to the shield bearer are safe.",
+          "rounds": [2, 4, 5, 6],
+          "values": {"interval": 120, "damage_pm": 150},
+          "units": [["camp_shield_bearer", 1, 3, 0]]
+        },
+        {"id": "dragonfire", "rounds": [7], "values": {"interval": 100, "damage_pm": 180}, "units": [["camp_shield_bearer", 1, 3, 0]], "holder": "camp_elvarg"}
+      ],
+      "challenge": {"id": "no_guest_lost", "text": "The shield bearer falls at most once in the rounds you win.", "values": {"guests": 1}},
+      "rounds": [
+        {
+          "name": "The lava tunnel",
+          "power_pm": 1550,
+          "units": [
+            ["lesser_demon", 1, 0, 0], ["lesser_demon", 1, 1, 0], ["lesser_demon", 1, 2, 0], ["lesser_demon", 1, 4, 0], ["camp_skeleton", 2, 5, 0], ["camp_skeleton", 2, 6, 0]
+          ],
+          "before": [["oziach", "Remember what I told you. Breath first, teeth second. And she's never as asleep as she looks."]]
+        },
+        {
+          "name": "A distant glow",
+          "power_pm": 1338,
+          "items": ["component"],
+          "units": [
+            ["camp_skeleton", 2, 1, 0], ["camp_skeleton", 2, 2, 0], ["camp_skeleton", 2, 3, 0], ["camp_skeleton", 2, 4, 0], ["camp_skeleton", 2, 5, 0],
+            ["camp_ghost", 2, 1, 3], ["camp_ghost", 2, 3, 3], ["camp_ghost", 2, 5, 3]
+          ],
+          "before": [["elvarg", "Hhhhhh."], ["bearer", "That was her breathing out. Stay close to me when she breathes IN."]],
+          "hints": [{"text": "Fire hits the row with most of your units. Spread out, or stand next to the shield.", "until": "ready"}]
+        },
+        {
+          "name": "Bone pit",
+          "power_pm": 1403,
+          "units": [
+            ["camp_giant_skeleton", 1, 1, 0], ["camp_giant_skeleton", 1, 2, 0], ["camp_giant_skeleton", 1, 3, 0], ["camp_giant_skeleton", 1, 4, 0], ["camp_skeleton", 2, 5, 0],
+            ["camp_ghost", 2, 1, 3], ["camp_ghost", 2, 3, 3], ["camp_ghost", 2, 5, 3]
+          ]
+        },
+        {
+          "name": "Those who tried before",
+          "power_pm": 1410,
+          "items": ["rune_kiteshield", "component"],
+          "units": [
+            ["camp_animated_armour", 2, 1, 0], ["camp_animated_armour", 2, 2, 0], ["camp_animated_armour", 2, 3, 0], ["camp_animated_armour", 2, 4, 0], ["camp_undead_hero", 1, 5, 0],
+            ["camp_undead_mage", 1, 2, 3], ["camp_undead_mage", 1, 4, 3]
+          ],
+          "before": [["bearer", "Those are Guild colours. The Guildmaster never told us how many he sent."]]
+        },
+        {
+          "name": "The demon gate",
+          "power_pm": 1735,
+          "items": ["component"],
+          "units": [
+            ["lesser_demon", 1, 1, 0], ["lesser_demon", 1, 2, 0], ["lesser_demon", 1, 3, 0], ["lesser_demon", 1, 4, 0], ["lesser_demon", 1, 5, 0],
+            ["dark_wizard", 3, 1, 3], ["dark_wizard", 3, 3, 3], ["dark_wizard", 3, 5, 3]
+          ]
+        },
+        {
+          "name": "Her hoard",
+          "power_pm": 1840,
+          "units": [
+            ["moss_giant", 1, 0, 0], ["moss_giant", 1, 1, 0], ["moss_giant", 1, 2, 0], ["moss_giant", 1, 4, 0], ["lesser_demon", 1, 5, 0], ["lesser_demon", 1, 6, 0],
+            ["camp_giant_skeleton", 1, 2, 1], ["camp_giant_skeleton", 1, 4, 1]
+          ],
+          "after": [["elvarg", "Little Crandorian. I can smell the island on you."], ["bearer", "She talks? Nobody said she talks."]]
+        },
+        {
+          "name": "Elvarg",
+          "boss": true,
+          "power_pm": 1945,
+          "units": [["camp_elvarg", 1, 3, 0]],
+          "before": [["elvarg", "I left three wizards alive. It seems I was careless."], ["bearer", "Shields up! Everyone behind me!"]]
+        }
+      ],
+      "won": [
+        ["bearer", "It's dented. It's only dented!"],
+        ["guildmaster", "Elvarg is dead, and you walked out. Sit down. That seat has been empty for a long time."],
+        ["oziach", "A dragon slayer, in my shop. I suppose I'll have to sell you the armour now."]
+      ],
+      "lost": [["elvarg", "Next."]]
+    }
+  ]
+}

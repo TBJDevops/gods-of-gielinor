@@ -1,0 +1,9 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+/play/Build/*
+  Cache-Control: public, max-age=31536000, immutable
+/play/StreamingAssets/*
+  Cache-Control: public, max-age=86400

@@ -1,0 +1,54 @@
+[Unit]
+Description=Gods of Gielinor platform (accounts, matchmaking, match servers)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pantheon
+Group=pantheon
+EnvironmentFile=/etc/pantheon/platform.env
+Environment=Platform__StateDir=/var/lib/pantheon
+Environment=Platform__KeepMatchesOnExit=true
+Environment=DOTNET_EnableDiagnostics=0
+Environment=DOTNET_CLI_TELEMETRY_OPTOUT=1
+StateDirectory=pantheon
+StateDirectoryMode=0700
+# The real folder, not the link: matches that are still running must keep their own version during an update.
+ExecStart=/bin/sh -c 'exec /usr/bin/dotnet "$(readlink -f /opt/pantheon/current)/Pantheon.Platform.dll"'
+Restart=always
+RestartSec=2
+# Only the platform itself is stopped. Running matches go on, and the next start takes them over.
+KillMode=process
+TimeoutStopSec=20
+TasksMax=4096
+
+# The process needs the network, its state folder and nothing else.
+NoNewPrivileges=true
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+# Everything it talks to is on this machine (Caddy, the matches), so a break-in can't send the database anywhere directly.
+# Moving matches to other machines needs an exception here.
+IPAddressDeny=any
+IPAddressAllow=localhost
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictRealtime=true
+ProtectProc=invisible
+ProtectClock=true
+ProtectHostname=true
+ProtectKernelLogs=true
+SystemCallArchitectures=native
+# No memory dumps: they would hold the key.
+LimitCORE=0
+LockPersonality=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

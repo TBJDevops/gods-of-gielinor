@@ -1,0 +1,600 @@
+{
+  "id": "the_empty_lord",
+  "name": "The Empty Lord",
+  "era": "End of the Second Age",
+  "god": "zamorak",
+  "order": 2,
+  "intro": "Zaros rules the greatest empire the world has known, through generals who win his wars and are told to win the next. One of them has had enough. Little is written about what happened, and every telling differs; this is the one Zamorak's followers prefer.",
+  "outro": "The empire fell apart within a generation. The staff was lost again in the confusion, as it always is. And somewhere that isn't anywhere, something without a shape began to wait.",
+  "lives": 3,
+  "legend_lives": 1,
+  "retry_gold": 4,
+  "speakers": [
+    {"id": "zamorak", "name": "Zamorak", "npc": 0, "portrait": ""},
+    {"id": "zaros", "name": "Zaros", "npc": 0, "portrait": ""},
+    {"id": "kharrim", "name": "Kharrim", "npc": 0, "portrait": ""},
+    {"id": "viggora", "name": "Viggora", "npc": 0, "portrait": ""},
+    {"id": "thammaron", "name": "Thammaron", "npc": 0, "portrait": ""},
+    {"id": "enakhra", "name": "Enakhra", "npc": 12310},
+    {"id": "azzanadra", "name": "Azzanadra", "npc": 12308},
+    {"id": "icthlarin", "name": "Icthlarin", "npc": 4199},
+    {"id": "hazeel", "name": "Hazeel", "npc": 0, "portrait": "camp_hazeel"},
+    {"id": "zemouregal", "name": "Zemouregal", "npc": 0, "portrait": "camp_zemouregal"},
+    {"id": "drakan", "name": "Lowerniel Drakan", "npc": 0, "portrait": "camp_drakan"},
+    {"id": "desert_champion", "name": "The Desert's Champion", "npc": 0, "portrait": "camp_desert_champion"},
+    {"id": "keeper", "name": "Keeper of the Relic", "npc": 0, "portrait": "camp_relic_keeper"},
+    {"id": "inquisitor", "name": "The Suspicious Commander", "npc": 0, "portrait": "camp_inquisitor"},
+    {"id": "praetor", "name": "Captain of the Guard", "npc": 0, "portrait": "camp_praetor"},
+    {"id": "bodyguard", "name": "Bodyguard of Zaros", "npc": 0, "portrait": "camp_bodyguard"}
+  ],
+  "rewards": [
+    {"when": "chapter", "slot": "icon", "id": "bodyguard_of_zaros", "chapter": 3},
+    {"when": "finish", "slot": "title", "id": "usurper"},
+    {"when": "finish", "slot": "board", "id": "senntisten_ruins"},
+    {"when": "all_stars", "slot": "frame", "id": "empty_shadow"},
+    {"when": "legend", "slot": "icon", "id": "gilded_bodyguard"}
+  ],
+  "chapters": [
+    {
+      "id": "the_kharidian_front",
+      "name": "The Kharidian Front",
+      "goal": "Break the Menaphite armies for your lord, Zaros.",
+      "arena": "duel_arena",
+      "intro": "The empire of Zaros covers half the known world, and tonight its eastern border is a line of torches in the sand. Its best general is Zamorak, a Mahjarrat who has won every battle he was sent to and received thanks for none of them. He still kneels when the Empty Lord speaks. For now.",
+      "outro": "The desert gods pull back behind the river. A messenger brings the Empty Lord's reply to the news of victory. It is a list of the next cities.",
+      "patron": "zaros",
+      "champion_round": 99,
+      "level": 4,
+      "gold": 10,
+      "income": 5,
+      "stage": 2,
+      "favor": {"round": 4, "tier": "steel"},
+      "power_pm": 895,
+      "legend_pm": 1140,
+      "units": [["zaros_warrior", 1, 2, 0], ["zaros_warrior", 1, 4, 0]],
+      "challenge": {"id": "few_losses", "text": "Lose no more than 10 units in the rounds you win.", "values": {"units": 10}},
+      "rounds": [
+        {
+          "name": "Scouts in the dunes",
+          "power_pm": 1200,
+          "units": [["camp_menaphite", 1, 1, 0], ["camp_menaphite", 1, 2, 0], ["camp_menaphite", 1, 3, 0], ["camp_menaphite", 1, 4, 0], ["camp_jackal", 1, 5, 0]],
+          "before": [["zaros", "General. The river cities still pray to others. Correct this."], ["zamorak", "It will be done, my lord. As it was the last nine times."]]
+        },
+        {
+          "name": "Things under the sand",
+          "power_pm": 1228,
+          "items": ["component"],
+          "units": [
+            ["camp_scarab", 1, 0, 0], ["camp_scarab", 1, 1, 0], ["camp_scarab", 1, 2, 0], ["camp_scarab", 1, 4, 0], ["camp_scarab", 1, 5, 0], ["camp_scarab", 1, 6, 0],
+            ["camp_scarab_mage", 1, 2, 3], ["camp_scarab_mage", 1, 4, 3]
+          ],
+          "before": [["enakhra", "Scarabs. I'm a sculptor, Zamorak. I was promised marble."]]
+        },
+        {
+          "name": "The caravan road",
+          "power_pm": 1099,
+          "units": [
+            ["camp_menaphite", 1, 1, 0], ["camp_menaphite", 1, 2, 0], ["camp_menaphite", 1, 3, 0], ["camp_menaphite", 1, 4, 0], ["camp_menaphite", 1, 5, 0],
+            ["camp_scarab_mage", 1, 2, 3], ["camp_scarab_mage", 1, 4, 3]
+          ],
+          "before": [
+            ["icthlarin", "Mahjarrat! I brought your people to this world. Is this how you repay me, by serving HIM?"],
+            ["azzanadra", "We serve the one who deserves it, jackal. You had your chance."]
+          ]
+        },
+        {
+          "name": "The jackals' hour",
+          "power_pm": 1525,
+          "items": ["component"],
+          "units": [
+            ["camp_jackal", 1, 0, 0], ["camp_jackal", 1, 1, 0], ["camp_jackal", 1, 2, 0], ["camp_jackal", 1, 4, 0], ["camp_jackal", 1, 5, 0], ["camp_jackal", 1, 6, 0],
+            ["camp_menaphite", 1, 2, 1], ["camp_menaphite", 1, 4, 1]
+          ]
+        },
+        {
+          "name": "Tombs along the river",
+          "power_pm": 1855,
+          "items": ["component"],
+          "units": [["camp_mummy", 1, 1, 0], ["camp_mummy", 1, 3, 0], ["camp_mummy", 1, 5, 0], ["camp_scarab_mage", 1, 2, 3], ["camp_scarab_mage", 1, 4, 3]],
+          "before": [["enakhra", "They are raising their dead to stop us. I do admire the craftsmanship."]]
+        },
+        {
+          "name": "The last line",
+          "power_pm": 1840,
+          "units": [["camp_menaphite", 2, 1, 0], ["camp_menaphite", 2, 3, 0], ["camp_mummy", 1, 5, 0], ["camp_scarab_mage", 1, 2, 3], ["camp_scarab_mage", 1, 4, 3]],
+          "after": [["zamorak", "Write it down: the line broke at noon. And write down who broke it. Nobody else will."]]
+        },
+        {
+          "name": "The desert's champion",
+          "boss": true,
+          "power_pm": 1610,
+          "units": [
+            ["camp_menaphite", 1, 1, 0], ["camp_desert_champion", 1, 2, 0], ["camp_menaphite", 1, 4, 0], ["camp_menaphite", 1, 5, 0],
+            ["camp_scarab_mage", 1, 2, 3], ["camp_scarab_mage", 1, 4, 3]
+          ],
+          "before": [
+            ["desert_champion", "You fight well for a slave, general."],
+            ["zamorak", "I am nobody's slave."],
+            ["desert_champion", "Then tell me: whose name will they carve on the monument?"]
+          ]
+        }
+      ],
+      "won": [["desert_champion", "Not yours... I thought so."], ["zaros", "Adequate. There is more."], ["zamorak", "...Yes, my lord."]],
+      "lost": [["zaros", "I do not send generals to lose."]]
+    },
+    {
+      "id": "valdezs_burden",
+      "name": "Valdez's Burden",
+      "goal": "Take the Staff of Armadyl before its keepers can carry it away.",
+      "arena": "saradomin_encampment",
+      "intro": "A god has left something behind. In a lonely temple the explorer Valdez found a staff that once belonged to Armadyl, and he meant to carry it to his own lord, Saradomin. He was robbed and killed on the road. Now the staff is moving from hand to hand, with armed believers hurrying after it, and Zamorak's friend Kharrim knows where it will be tonight.",
+      "outro": "It weighs almost nothing. When Zamorak closes his hand around it, every torch in the room leans towards him. Nobody says what they are all thinking.",
+      "patron": "zaros",
+      "champion": "lucien",
+      "level": 5,
+      "gold": 12,
+      "income": 5,
+      "stage": 3,
+      "items": ["component"],
+      "favor": {"round": 3, "tier": "rune"},
+      "power_pm": 960,
+      "legend_pm": 1110,
+      "units": [["blood_reaver", 1, 2, 0], ["zaros_warrior", 2, 4, 0]],
+      "twists": [
+        {
+          "id": "time_limit",
+          "name": "Before the alarm",
+          "text": "Win each fight within {ticks s}, or the staff is carried off and the round is lost.",
+          "values": {"ticks": 700}
+        }
+      ],
+      "challenge": {"id": "swift", "text": "Beat the keeper within 27 seconds.", "values": {"ticks": 540}},
+      "rounds": [
+        {
+          "name": "The trail",
+          "power_pm": 1421,
+          "items": ["component"],
+          "units": [["thief", 1, 1, 0], ["thief", 1, 2, 0], ["thief", 1, 3, 0], ["thief", 1, 4, 0], ["saradomin_knight", 1, 5, 0]],
+          "before": [
+            ["kharrim", "Valdez found it. A thief called Rennard killed him for it, and is looking for a buyer. I have offered to be that buyer."],
+            ["zamorak", "And the believers?"],
+            ["kharrim", "Are also looking. We should walk faster."]
+          ]
+        },
+        {
+          "name": "Pilgrims with swords",
+          "power_pm": 1674,
+          "units": [["saradomin_knight", 1, 2, 0], ["saradomin_knight", 1, 4, 0], ["saradomin_ranger", 1, 2, 3], ["saradomin_ranger", 1, 4, 3]]
+        },
+        {
+          "name": "Watchfires",
+          "power_pm": 1366,
+          "items": ["component"],
+          "units": [["saradomin_knight", 1, 1, 0], ["saradomin_knight", 1, 3, 0], ["saradomin_knight", 1, 5, 0], ["saradomin_ranger", 1, 2, 3], ["saradomin_priest", 1, 4, 3]],
+          "before": [["kharrim", "If one bell rings, the staff is on a ship by morning. No bells, please."]]
+        },
+        {
+          "name": "The chapel",
+          "power_pm": 1420,
+          "items": ["prayer_potion"],
+          "units": [["saradomin_knight", 2, 2, 0], ["saradomin_knight", 2, 4, 0], ["saradomin_priest", 1, 2, 3], ["saradomin_priest", 1, 4, 3]]
+        },
+        {
+          "name": "The bridge",
+          "power_pm": 1695,
+          "units": [
+            ["saradomin_knight", 1, 1, 0], ["saradomin_knight", 1, 2, 0], ["starlight", 1, 4, 0], ["starlight", 1, 5, 0],
+            ["saradomin_ranger", 1, 2, 3], ["saradomin_ranger", 1, 4, 3]
+          ],
+          "before": [["kharrim", "They've brought unicorns. I do wish people would stop bringing unicorns."]]
+        },
+        {
+          "name": "Keepers of the relic",
+          "boss": true,
+          "power_pm": 1485,
+          "units": [["camp_relic_keeper", 1, 1, 0, ["justiciar_armour"]], ["saradomin_knight", 2, 3, 0], ["saradomin_knight", 2, 5, 0], ["saradomin_priest", 1, 2, 3], ["saradomin_ranger", 1, 4, 3]],
+          "before": [["keeper", "You don't know what this is. It was made to be held by a god."], ["zamorak", "Then we shall see what it makes of me."]]
+        }
+      ],
+      "won": [
+        ["kharrim", "A weapon that can wound a god. Just imagine how that might be used. Hypothetically."],
+        ["zamorak", "Find me the others, Kharrim. The ones who are tired."]
+      ],
+      "lost": [["kharrim", "Bells. I can hear bells."]]
+    },
+    {
+      "id": "conspirators",
+      "name": "Conspirators",
+      "goal": "Gather allies and silence the patrols that hear of it.",
+      "arena": "chaos_temple",
+      "intro": "A conspiracy is a list of people who can have you killed. Zamorak keeps his in his head. Hazeel, who is owed. Zemouregal, who enjoys it. Viggora, the human who wants to be feared. Thammaron, who brings demons, and Drakan, who brings himself. They meet in ruins, never twice in the same one, and each time somebody has followed them.",
+      "outro": "The commander is buried under the temple floor. There is no more list to hide: by morning they will all be traitors or all be dead. Zamorak tells them where to stand.",
+      "patron": "zamorak",
+      "champion": "lucien",
+      "level": 5,
+      "gold": 14,
+      "income": 5,
+      "stage": 3,
+      "items": ["component"],
+      "favor": {"round": 2, "tier": "rune"},
+      "power_pm": 970,
+      "legend_pm": 1115,
+      "units": [["bloodveld", 2, 2, 0], ["zamorak_ranger", 1, 3, 3]],
+      "twists": [
+        {
+          "id": "choice",
+          "name": "An ally for tonight",
+          "text": "Pick who joins you this round. Each comes only once.",
+          "values": {"once": 1},
+          "options": [
+            {"id": "hazeel", "name": "Hazeel", "text": "He fights beside you and heals those near him.", "guests": [["camp_hazeel", 1, 3, 2]]},
+            {"id": "zemouregal", "name": "Zemouregal", "text": "He fights beside you and sets groups on fire.", "guests": [["camp_zemouregal", 1, 3, 2]]},
+            {
+              "id": "viggora",
+              "name": "Viggora",
+              "text": "He sends no one. His planning makes your units attack {attack_speed_pm%} faster.",
+              "effect": "team_bonus",
+              "values": {"attack_speed_pm": 300}
+            },
+            {"id": "thammaron", "name": "Thammaron", "text": "He sends a demon.", "guests": [["camp_avernic_demon", 1, 3, 1]]},
+            {"id": "drakan", "name": "Drakan", "text": "He comes himself and drinks from the living.", "guests": [["camp_drakan", 1, 3, 0]]}
+          ]
+        }
+      ],
+      "challenge": {"id": "survivors", "text": "Have at least 5 units left after the last fight.", "values": {"units": 5}},
+      "rounds": [
+        {
+          "name": "The first meeting",
+          "power_pm": 1081,
+          "items": ["component"],
+          "units": [["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 2, 0], ["camp_legionary", 2, 3, 0], ["camp_legionary", 2, 4, 0], ["camp_legionary", 2, 5, 0]],
+          "before": [["hazeel", "You ask me to betray a god."], ["zamorak", "I ask you how often he has said your name."]],
+          "hints": [{"text": "Pick an ally for this round. You can change your mind until the fight starts.", "until": "choose"}]
+        },
+        {
+          "name": "The second meeting",
+          "power_pm": 1375,
+          "units": [["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 3, 0], ["camp_legionary", 2, 5, 0], ["camp_ancient_mage", 1, 2, 3], ["camp_ancient_mage", 1, 4, 3]],
+          "before": [["zemouregal", "Do we get to hurt anyone, or is it all talking?"]]
+        },
+        {
+          "name": "The third meeting",
+          "power_pm": 1449,
+          "items": ["component"],
+          "units": [
+            ["camp_legionary", 1, 1, 0], ["camp_legionary", 1, 2, 0], ["camp_legionary", 1, 3, 0], ["camp_legionary", 1, 4, 0], ["camp_legionary", 1, 5, 0],
+            ["camp_ancient_mage", 1, 1, 3], ["camp_ancient_mage", 1, 3, 3], ["camp_ancient_mage", 1, 5, 3]
+          ],
+          "before": [["thammaron", "My kind were his soldiers before yours were born, Mahjarrat. We are tired of his wars. We should like one of our own."]]
+        },
+        {
+          "name": "The fourth meeting",
+          "power_pm": 1800,
+          "items": ["component"],
+          "units": [["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 3, 0], ["camp_legionary", 2, 5, 0], ["camp_ancient_mage", 1, 2, 3], ["camp_ancient_mage", 1, 4, 3]],
+          "before": [["viggora", "I am only human, as you all keep saying. And I have studied every guard post in the palace. As you all have not."]]
+        },
+        {
+          "name": "The fifth meeting",
+          "power_pm": 1870,
+          "units": [["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 3, 0], ["camp_bodyguard", 1, 5, 0], ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]],
+          "before": [["drakan", "I want land. Somewhere dark, by a river. Put that in your speech, general."]]
+        },
+        {
+          "name": "A suspicious commander",
+          "boss": true,
+          "power_pm": 1680,
+          "units": [["camp_inquisitor", 1, 1, 0], ["camp_legionary", 2, 3, 0], ["camp_legionary", 2, 5, 0], ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]],
+          "before": [
+            ["inquisitor", "General. A late hour for prayer, and such interesting company."],
+            ["zamorak", "Commander. You were always thorough."],
+            ["inquisitor", "I will have all your names."]
+          ]
+        }
+      ],
+      "won": [["inquisitor", "He will know... He always knows..."], ["zamorak", "Then we go now."]],
+      "lost": [["inquisitor", "Take them alive. The Empty Lord will want to ask them himself."]]
+    },
+    {
+      "id": "the_road_to_senntisten",
+      "name": "The Road to Senntisten",
+      "goal": "Fight your way into the capital.",
+      "arena": "senntisten_ruins",
+      "intro": "Senntisten is the heart of the empire: a city of black stone with a god living in the middle. The road into it is straight, wide and lined with legionaries. There is no clever way. The largest army any traitor ever gathered marches down the middle of it, banners up, hoping to look as if it has been sent for.",
+      "outro": "The gates stand open. Beyond them the streets are empty, and all the lamps burn without flickering. He has sent everybody away. He wants to talk.",
+      "patron": "zamorak",
+      "champion": "lucien",
+      "champion_tier": 1,
+      "level": 7,
+      "gold": 16,
+      "income": 5,
+      "stage": 4,
+      "items": ["component", "component"],
+      "favor": {"round": 3, "tier": "rune"},
+      "power_pm": 980,
+      "legend_pm": 1140,
+      "units": [["bloodveld", 2, 1, 0], ["bloodveld", 2, 5, 0], ["zamorak_ranger", 2, 2, 1], ["tstanon_karlak", 1, 3, 0], ["zamorak_monk", 1, 4, 1], ["imp", 1, 0, 0]],
+      "twists": [
+        {
+          "id": "closed_hexes",
+          "name": "On the open road",
+          "text": "There is no cover and no rear: only your two front rows can be used until you reach the wall.",
+          "rounds": [1, 2, 3, 4],
+          "cells": [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [6, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3]]
+        }
+      ],
+      "challenge": {"id": "swift", "text": "Beat the captain of the guard within 25 seconds.", "values": {"ticks": 500}},
+      "rounds": [
+        {
+          "name": "The milestone",
+          "power_pm": 1191,
+          "items": ["component"],
+          "units": [
+            ["camp_legionary", 2, 0, 0], ["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 2, 0], ["camp_legionary", 2, 4, 0], ["camp_legionary", 2, 5, 0], ["camp_legionary", 2, 6, 0],
+            ["camp_ancient_mage", 1, 2, 3], ["camp_ancient_mage", 1, 4, 3]
+          ],
+          "before": [["zamorak", "Walk as if you were expected."], ["zemouregal", "And if they ask?"], ["zamorak", "Then stop walking."]]
+        },
+        {
+          "name": "The toll fort",
+          "power_pm": 1412,
+          "units": [
+            ["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 2, 0], ["camp_legionary", 2, 4, 0], ["camp_bodyguard", 1, 5, 0],
+            ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
+          ]
+        },
+        {
+          "name": "Archers on the wall",
+          "power_pm": 1462,
+          "items": ["component"],
+          "units": [
+            ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 4, 0],
+            ["camp_ancient_mage", 2, 1, 3], ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3], ["camp_ancient_mage", 2, 5, 3]
+          ],
+          "before": [["hazeel", "They have seen us. All of them have seen us."]]
+        },
+        {
+          "name": "The gate",
+          "power_pm": 1545,
+          "items": ["grimy_herb_sack", "component"],
+          "units": [
+            ["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 2, 0], ["camp_legionary", 2, 3, 0], ["camp_legionary", 2, 4, 0], ["camp_bodyguard", 1, 5, 0],
+            ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
+          ],
+          "after": [["viggora", "The gate guard changes at dusk. It is dusk. You're welcome."]]
+        },
+        {
+          "name": "The street of temples",
+          "power_pm": 1675,
+          "units": [
+            ["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 2, 0], ["camp_bodyguard", 1, 4, 0], ["camp_bodyguard", 1, 5, 0],
+            ["camp_ancient_mage", 2, 1, 3], ["camp_ancient_mage", 2, 3, 3], ["camp_ancient_mage", 2, 5, 3]
+          ],
+          "before": [
+            ["azzanadra", "Zamorak. I hoped the reports were wrong. Turn around, and I will tell him nothing."],
+            ["zamorak", "You were always the best of us, Azzanadra. Stay out of the palace tonight."]
+          ]
+        },
+        {
+          "name": "The city guard",
+          "boss": true,
+          "power_pm": 1615,
+          "units": [
+            ["camp_praetor", 1, 1, 0, ["dinhs_bulwark"]], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 3, 0], ["camp_legionary", 2, 4, 0], ["camp_legionary", 2, 5, 0],
+            ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
+          ],
+          "before": [["praetor", "By order of the Empty Lord, lay down your arms. He adds that he is not angry."], ["drakan", "That is the worst thing I have ever heard."]]
+        }
+      ],
+      "won": [["praetor", "He's waiting for you. He said you'd win."]],
+      "lost": [["praetor", "Back behind the milestone, traitors. All the way back."]]
+    },
+    {
+      "id": "the_throne_room",
+      "name": "The Throne Room",
+      "goal": "Defeat the bodyguards before the doors give way.",
+      "arena": "senntisten_ruins",
+      "intro": "The throne room has two doors. Zamorak came in by one with his friends around him. Now the palace guard is hammering at the other. Between them stand the bodyguards, who do not shout or threaten. They have simply moved closer together.",
+      "outro": "The last bodyguard falls across the steps. There is only one left in the room who has not fought yet, and he has not moved at all.",
+      "patron": "zamorak",
+      "champion": "lucien",
+      "champion_tier": 2,
+      "level": 7,
+      "gold": 18,
+      "income": 5,
+      "stage": 4,
+      "items": ["component", "component", "component"],
+      "favor": {"round": 3, "tier": "dragon"},
+      "power_pm": 990,
+      "legend_pm": 1075,
+      "units": [["bloodveld", 2, 2, 0], ["zamorak_ranger", 2, 3, 3], ["tstanon_karlak", 1, 3, 0], ["zakln_gritch", 1, 2, 3], ["imp", 1, 5, 0]],
+      "twists": [
+        {
+          "id": "late_arrivals",
+          "name": "The second door",
+          "text": "When the first guards fall, or after {at_tick s}, a second group breaks in.",
+          "rounds": [2, 4],
+          "values": {"at_tick": 300},
+          "units": [["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 5, 0], ["camp_ancient_mage", 1, 3, 3]]
+        },
+        {
+          "id": "late_arrivals",
+          "rounds": [6],
+          "values": {"at_tick": 0},
+          "units": [["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 5, 0], ["camp_ancient_mage", 2, 3, 3]]
+        }
+      ],
+      "challenge": {"id": "upgraded", "text": "Have three units of two stars or more against the last bodyguards.", "values": {"star": 2, "count": 3}},
+      "rounds": [
+        {
+          "name": "The antechamber",
+          "power_pm": 1150,
+          "items": ["component"],
+          "units": [
+            ["camp_bodyguard", 1, 0, 0], ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 4, 0], ["camp_legionary", 2, 5, 0], ["camp_legionary", 2, 6, 0],
+            ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
+          ],
+          "before": [
+            ["zaros", "You have brought my own gift to the empire into my house, general. My army."],
+            ["zamorak", "I have brought a question, my lord. Did you ever mean to share any of it?"]
+          ]
+        },
+        {
+          "name": "Both doors",
+          "power_pm": 1288,
+          "units": [
+            ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 3, 0], ["camp_bodyguard", 1, 4, 0], ["camp_legionary", 2, 5, 0],
+            ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
+          ],
+          "before": [["kharrim", "There's another door! Who builds a throne room with another door?"]]
+        },
+        {
+          "name": "The long carpet",
+          "power_pm": 1177,
+          "items": ["component"],
+          "units": [
+            ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 3, 0], ["camp_bodyguard", 1, 4, 0], ["camp_bodyguard", 1, 5, 0],
+            ["camp_ancient_mage", 2, 1, 3], ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 3, 3], ["camp_ancient_mage", 2, 4, 3], ["camp_ancient_mage", 2, 5, 3]
+          ],
+          "after": [["zemouregal", "Thammaron's down to his last demons. He is enjoying himself far too much."]]
+        },
+        {
+          "name": "Both doors again",
+          "power_pm": 1440,
+          "units": [
+            ["camp_bodyguard", 1, 0, 0], ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 4, 0], ["camp_legionary", 2, 5, 0], ["camp_legionary", 2, 6, 0],
+            ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
+          ]
+        },
+        {
+          "name": "The steps",
+          "power_pm": 1545,
+          "items": ["component"],
+          "units": [
+            ["camp_bodyguard", 1, 0, 0], ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 4, 0], ["camp_bodyguard", 1, 5, 0], ["camp_bodyguard", 1, 6, 0],
+            ["camp_ancient_mage", 2, 1, 3], ["camp_ancient_mage", 2, 3, 3], ["camp_ancient_mage", 2, 5, 3]
+          ],
+          "before": [["hazeel", "Hold the steps! If we lose the steps, we lose our heads!"]]
+        },
+        {
+          "name": "The last bodyguards",
+          "boss": true,
+          "power_pm": 1905,
+          "units": [
+            ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 3, 0], ["camp_bodyguard", 1, 5, 0],
+            ["camp_bodyguard", 2, 3, 1],
+            ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
+          ],
+          "before": [["bodyguard", "We swore an oath, general. You were standing next to us when we did."], ["zamorak", "I know. I'm sorry that it has to be you."]]
+        }
+      ],
+      "won": [["bodyguard", "He... let us... Why did he not..."], ["zaros", "Because I wished to see whether he would. Come here, Zamorak."]],
+      "lost": [["zaros", "Is that all it was?"]]
+    },
+    {
+      "id": "betrayal",
+      "name": "Betrayal",
+      "goal": "You can't defeat him. Endure until the staff strikes.",
+      "arena": "senntisten_ruins",
+      "intro": "There is nothing on the throne but a shape the light refuses to enter. The Empty Lord has no body to cut. Swords pass through him, and wherever he looks, someone falls. But the staff was made by gods, against gods. It needs one moment, and one man close enough to use it. All the others are there to buy that moment.",
+      "outro": "They both went through the stairs, the staff through Zaros and Zaros through Zamorak, until nobody could say who was falling. One of them faded like a word you have forgotten. The other got up, and he was no longer a Mahjarrat. The other gods called it murder and banished him. His followers called it a beginning. It took the next age and most of the world to settle who was right, and it isn't settled yet.",
+      "patron": "zamorak",
+      "champion": "lucien",
+      "champion_tier": 2,
+      "level": 8,
+      "gold": 22,
+      "income": 5,
+      "stage": 5,
+      "items": ["component", "component", "component", "component"],
+      "favor": {"round": 2, "tier": "dragon"},
+      "power_pm": 980,
+      "legend_pm": 1105,
+      "units": [["bloodveld", 2, 2, 0], ["bloodveld", 2, 4, 0], ["zamorak_ranger", 2, 3, 3], ["tstanon_karlak", 2, 3, 0], ["zakln_gritch", 1, 2, 3], ["balfrug_kreeyath", 1, 5, 3]],
+      "twists": [
+        {
+          "id": "shadow_presence",
+          "name": "The Empty Lord",
+          "text": "Every {interval s} the shadow strikes your healthiest units, harder each time. Nothing you do can hurt him.",
+          "rounds": [2, 3, 5],
+          "values": {"interval": 80, "damage": 140, "growth": 20, "targets": 1}
+        },
+        {"id": "shadow_presence", "rounds": [6], "values": {"interval": 70, "damage": 160, "growth": 30, "targets": 2}},
+        {"id": "hold_out", "name": "One moment", "text": "Hold out for {ticks s} and the staff strikes: you win.", "rounds": [6], "values": {"ticks": 700}},
+        {
+          "id": "late_arrivals",
+          "rounds": [6],
+          "values": {"at_tick": 160, "every": 160, "times": 4},
+          "units": [["camp_shade", 2, 1, 0], ["camp_shade", 2, 3, 0], ["camp_shade", 2, 5, 0]]
+        }
+      ],
+      "challenge": {"id": "survivors", "text": "Have at least 4 units standing when the staff strikes.", "values": {"units": 4}},
+      "rounds": [
+        {
+          "name": "What the shadow keeps",
+          "power_pm": 1384,
+          "items": ["component"],
+          "units": [["camp_shade", 3, 1, 0], ["camp_shade", 3, 2, 0], ["camp_shade", 3, 4, 0], ["camp_shade", 3, 5, 0], ["camp_ancient_mage", 3, 3, 3]],
+          "before": [
+            ["zaros", "I was not made, as the others were. I have no shape that can be broken. What did you imagine would happen?"],
+            ["zamorak", "Something. After all this time: something."]
+          ]
+        },
+        {
+          "name": "He looks at you",
+          "power_pm": 1789,
+          "units": [
+            ["camp_shade", 2, 0, 0], ["camp_shade", 2, 1, 0], ["camp_shade", 2, 2, 0], ["camp_shade", 2, 4, 0], ["camp_shade", 2, 5, 0], ["camp_bodyguard", 1, 6, 0],
+            ["camp_ancient_mage", 2, 1, 3], ["camp_ancient_mage", 2, 3, 3], ["camp_ancient_mage", 2, 5, 3]
+          ],
+          "before": [["kharrim", "Don't stand in front of him! Don't stand anywhere he can... he can see everywhere, can't he."]]
+        },
+        {
+          "name": "The fallen rise",
+          "power_pm": 1817,
+          "items": ["component"],
+          "units": [
+            ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_legionary", 3, 4, 0], ["camp_legionary", 3, 5, 0],
+            ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
+          ],
+          "before": [["viggora", "They were dead. We saw them dead!"]]
+        },
+        {
+          "name": "Kin against kin",
+          "power_pm": 1570,
+          "items": ["grimy_herb_sack", "component"],
+          "units": [
+            ["camp_bodyguard", 1, 0, 0], ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 4, 0], ["camp_shade", 2, 5, 0], ["camp_shade", 2, 6, 0],
+            ["camp_ancient_mage", 3, 1, 3], ["camp_ancient_mage", 3, 3, 3], ["camp_ancient_mage", 3, 5, 3]
+          ],
+          "before": [["azzanadra", "I can't let you pass. You knew that I couldn't."], ["enakhra", "Go, Zamorak. I'll keep him busy. I've wanted to all century."]]
+        },
+        {
+          "name": "The lamps go out",
+          "power_pm": 1760,
+          "units": [
+            ["camp_shade", 2, 0, 0], ["camp_shade", 2, 1, 0], ["camp_shade", 2, 2, 0], ["camp_shade", 2, 4, 0], ["camp_shade", 2, 5, 0], ["camp_shade", 2, 6, 0],
+            ["camp_bodyguard", 2, 2, 1], ["camp_bodyguard", 2, 4, 1],
+            ["camp_ancient_mage", 2, 1, 3], ["camp_ancient_mage", 2, 3, 3], ["camp_ancient_mage", 2, 5, 3]
+          ],
+          "after": [["drakan", "General. If you're going to do it, do it while there are still some of us."]]
+        },
+        {
+          "name": "Zaros",
+          "boss": true,
+          "power_pm": 2375,
+          "units": [
+            ["camp_shade", 2, 0, 0], ["camp_shade", 2, 1, 0], ["camp_shade", 2, 2, 0], ["camp_shade", 2, 4, 0], ["camp_shade", 2, 5, 0], ["camp_shade", 2, 6, 0],
+            ["camp_bodyguard", 1, 2, 1], ["camp_bodyguard", 1, 4, 1]
+          ],
+          "before": [["zaros", "Lay it down, and you may kneel again."], ["zamorak", "Everyone! I need to reach him. Give me one moment. Just one!"]]
+        }
+      ],
+      "won": [
+        ["zamorak", "I asked you for a seat at your table, my lord. I'd have settled for a chair."],
+        ["zaros", "You will... regret... the throne..."],
+        ["kharrim", "What are you now?"]
+      ],
+      "lost": [["zaros", "Kneel."]]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "_comment": "PvE (monster) rounds. A round listed more than once has variants: the lobby meets one of them, the same for everyone. Placements use the monster side's own coordinates (row 0 = front). 'late' is for every x-6 round without an entry of its own. Every monster slain earns gold_per_kill.",
+  "gold_per_kill": 1,
+  "rounds": [
+    { "round": "1-1", "units": [ ["goblin", 1, 2, 0], ["goblin", 1, 4, 0] ] },
+    { "round": "1-1", "units": [ ["giant_rat", 1, 2, 0], ["giant_rat", 1, 4, 0] ] },
+    { "round": "1-2", "units": [ ["goblin", 1, 2, 0], ["goblin", 1, 4, 0], ["dark_wizard", 1, 3, 3] ] },
+    { "round": "1-2", "units": [ ["giant_rat", 1, 2, 0], ["giant_spider", 1, 3, 0], ["giant_rat", 1, 4, 0] ] },
+    { "round": "1-3", "units": [ ["cow", 1, 3, 0], ["goblin", 1, 1, 0], ["dark_wizard", 1, 2, 3], ["dark_wizard", 1, 4, 3] ] },
+    { "round": "1-3", "units": [ ["giant_spider", 1, 2, 0], ["giant_spider", 1, 3, 0], ["giant_spider", 1, 4, 0], ["dark_wizard", 1, 3, 3] ] },
+    { "round": "2-6", "units": [ ["aviansie", 2, 1, 2], ["aviansie", 2, 3, 2], ["aviansie", 2, 5, 2], ["cow", 2, 3, 0] ] },
+    { "round": "2-6", "units": [ ["giant_spider", 2, 1, 0], ["giant_spider", 2, 3, 0], ["giant_spider", 2, 5, 0], ["dark_wizard", 2, 2, 3], ["dark_wizard", 2, 4, 3] ] },
+    { "round": "3-6", "units": [ ["hill_giant", 2, 3, 0], ["goblin", 3, 1, 0], ["goblin", 3, 5, 0], ["dark_wizard", 3, 2, 3], ["dark_wizard", 3, 4, 3] ] },
+    { "round": "3-6", "units": [ ["ice_troll", 2, 2, 0], ["ice_troll", 2, 4, 0], ["ice_troll", 1, 3, 0], ["aviansie", 2, 2, 3], ["aviansie", 2, 4, 3] ] },
+    { "round": "3-6", "units": [ ["lesser_demon", 2, 2, 0], ["lesser_demon", 2, 4, 0], ["dark_wizard", 3, 2, 3], ["dark_wizard", 3, 4, 3] ] },
+    { "round": "4-6", "units": [ ["king_black_dragon", 2, 3, 1], ["cow", 3, 2, 0], ["cow", 3, 4, 0], ["aviansie", 3, 1, 3], ["aviansie", 3, 5, 3] ] },
+    { "round": "4-6", "units": [ ["giant_mole", 2, 3, 0], ["giant_rat", 3, 1, 0], ["giant_rat", 3, 2, 0], ["giant_rat", 3, 4, 0], ["giant_rat", 3, 5, 0] ] },
+    { "round": "4-6", "units": [ ["abyssal_demon", 2, 1, 0], ["abyssal_demon", 2, 3, 0], ["abyssal_demon", 2, 5, 0], ["lesser_demon", 3, 2, 1], ["lesser_demon", 2, 4, 1] ] }
+  ],
+  "late": [
+    [ ["king_black_dragon", 3, 3, 1], ["hill_giant", 3, 2, 0], ["hill_giant", 3, 4, 0], ["aviansie", 3, 1, 3], ["aviansie", 3, 3, 3], ["aviansie", 3, 5, 3] ],
+    [ ["cerberus", 3, 3, 0], ["lesser_demon", 3, 1, 0], ["lesser_demon", 3, 5, 0], ["abyssal_demon", 3, 2, 1], ["abyssal_demon", 3, 4, 1] ],
+    [ ["giant_mole", 3, 3, 0], ["ice_troll", 3, 1, 0], ["ice_troll", 3, 5, 0], ["giant_spider", 3, 2, 1], ["giant_spider", 3, 4, 1], ["aviansie", 3, 3, 3] ]
+  ]
+}

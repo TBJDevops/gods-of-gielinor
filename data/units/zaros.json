@@ -1,0 +1,93 @@
+{
+  "_comment": "Zaros units. Stats are 1-star; 'as' is attack speed in per-mille attacks per second. Ability value arrays are per star [1,2,3]; texts take their numbers from them.",
+  "units": [
+    {
+      "id": "zaros_warrior", "name": "Zarosian Warrior", "category": "god", "cost": 1,
+      "domains": ["shadow"], "classes": ["knight"], "kin": "human",
+      "attack_style": "slash",
+      "stats": { "hp": 690, "ad": 50, "as": 500, "windup": 8, "armor": 40, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "deathless_ward", "name": "Deathless Ward",
+        "text": "Takes {reduction_pm%} less damage for {duration s}.",
+        "values": { "reduction_pm": [400, 450, 550], "duration": 80 }
+      }
+    },
+    {
+      "id": "blood_reaver", "name": "Blood Reaver", "category": "god", "cost": 1,
+      "domains": ["shadow"], "classes": ["brute"], "kin": "demon",
+      "attack_style": "claws",
+      "stats": { "hp": 580, "ad": 36, "as": 820, "windup": 4, "armor": 25, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "blood_bite", "name": "Blood Bite",
+        "text": "Bites its target for {damage} magic damage and heals for what it deals.",
+        "values": { "damage": [160, 240, 360] }
+      }
+    },
+    {
+      "id": "fumus", "name": "Fumus", "category": "god", "cost": 2,
+      "domains": ["shadow"], "classes": ["mage"], "kin": "human",
+      "attack_style": "magic",
+      "stats": { "hp": 510, "ad": 72, "as": 560, "windup": 6, "armor": 30, "mr": 30, "range": 4, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "smoke_barrage", "name": "Smoke Barrage",
+        "text": "Chokes his target and enemies next to it: {damage} magic damage, and {poison_per_second} a second over {poison_ticks s}.",
+        "values": { "damage": [120, 180, 270], "poison_per_second": [20, 30, 45], "poison_ticks": 80 }
+      }
+    },
+    {
+      "id": "umbra", "name": "Umbra", "category": "god", "cost": 2,
+      "domains": ["shadow"], "classes": ["mage", "rogue"], "kin": "human",
+      "attack_style": "magic",
+      "stats": { "hp": 740, "ad": 77, "as": 650, "windup": 5, "armor": 30, "mr": 30, "range": 2, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "shadow_barrage", "name": "Shadow Barrage",
+        "text": "Hits the enemy with the most attack damage for {damage} magic damage. It deals {weaken_pm%} less damage for {weaken_ticks s}.",
+        "values": { "damage": [220, 330, 500], "weaken_pm": [200, 250, 350], "weaken_ticks": 80 }
+      }
+    },
+    {
+      "id": "cruor", "name": "Cruor", "category": "god", "cost": 3,
+      "domains": ["shadow"], "classes": ["mage", "priest"], "kin": "human",
+      "attack_style": "magic",
+      "stats": { "hp": 640, "ad": 81, "as": 600, "windup": 6, "armor": 35, "mr": 35, "range": 4, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "blood_barrage", "name": "Blood Barrage",
+        "text": "Drains his target and enemies next to it for {damage} magic damage and heals the {targets} most wounded allies for {heal}.",
+        "values": { "damage": [140, 210, 320], "targets": 2, "heal": [150, 225, 340] }
+      }
+    },
+    {
+      "id": "glacies", "name": "Glacies", "category": "god", "cost": 3,
+      "domains": ["shadow"], "classes": ["mage", "knight"], "kin": "human",
+      "attack_style": "magic",
+      "stats": { "hp": 880, "ad": 74, "as": 560, "windup": 6, "armor": 50, "mr": 45, "range": 2, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "ice_barrage", "name": "Ice Barrage",
+        "text": "Freezes her target and enemies next to it: {damage} magic damage, rooted for {root_ticks s} and attacking {slow_pm%} slower for {slow_ticks s}.",
+        "values": { "damage": [130, 195, 290], "root_ticks": [40, 50, 60], "slow_pm": [300, 350, 450], "slow_ticks": 60 }
+      }
+    },
+    {
+      "id": "azzanadra", "name": "Azzanadra", "category": "god", "cost": 4,
+      "domains": ["shadow"], "classes": ["mage", "priest"], "kin": "mahjarrat",
+      "attack_style": "magic",
+      "stats": { "hp": 860, "ad": 107, "as": 560, "windup": 6, "armor": 45, "mr": 45, "range": 4, "mana_start": 30, "mana_max": 100 },
+      "ability": {
+        "id": "judgement_of_zaros", "name": "Judgement of Zaros",
+        "text": "Strikes the healthiest enemy for {damage} magic damage. If that leaves it below {execute_pm%} health, it dies.",
+        "values": { "damage": [380, 570, 1050], "execute_pm": [120, 150, 200] }
+      }
+    },
+    {
+      "id": "nex", "name": "Nex", "category": "god", "cost": 5,
+      "domains": ["shadow"], "classes": ["mage", "commander"], "kin": "winged",
+      "attack_style": "magic",
+      "stats": { "hp": 1210, "ad": 101, "as": 700, "windup": 6, "armor": 55, "mr": 55, "range": 2, "mana_start": 40, "mana_max": 120 },
+      "ability": {
+        "id": "ancient_magicks", "name": "Ancient Magicks",
+        "text": "Hits the {targets} nearest enemies for {damage} magic damage. In turn: smoke poisons ({poison_per_second} a second over {poison_ticks s}), shadow weakens by {weaken_pm%} for {weaken_ticks s}, blood heals her for what she deals, ice stuns for {stun_ticks s}.",
+        "values": { "targets": [3, 3, 5], "damage": [230, 345, 850], "poison_per_second": [30, 45, 90], "poison_ticks": 80, "weaken_pm": 250, "weaken_ticks": 80, "stun_ticks": [25, 30, 40] }
+      }
+    }
+  ]
+}

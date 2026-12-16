@@ -1,0 +1,93 @@
+{
+  "_comment": "Zamorak units. Stats are 1-star; 'as' is attack speed in per-mille attacks per second. Ability value arrays are per star [1,2,3]; texts take their numbers from them.",
+  "units": [
+    {
+      "id": "bloodveld", "name": "Bloodveld", "category": "god", "cost": 1,
+      "domains": ["chaos"], "classes": ["brute"], "kin": "demon",
+      "attack_style": "lash",
+      "stats": { "hp": 700, "ad": 43, "as": 850, "windup": 4, "armor": 25, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "blood_frenzy", "name": "Blood Frenzy",
+        "text": "Attacks {attack_speed_pm%} faster for {duration s}; twice that while below half health.",
+        "values": { "attack_speed_pm": [400, 600, 900], "duration": [100, 100, 100], "low_hp_multiplier_pm": [2000, 2000, 2000] }
+      }
+    },
+    {
+      "id": "zamorak_ranger", "name": "Zamorak Ranger", "category": "god", "cost": 1,
+      "domains": ["chaos"], "classes": ["ranger"], "kin": "human",
+      "attack_style": "bow",
+      "stats": { "hp": 450, "ad": 43, "as": 750, "windup": 4, "armor": 25, "mr": 25, "range": 4, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "unholy_volley", "name": "Unholy Volley",
+        "text": "Fires {arrows} arrows at random enemies for {damage} physical damage each.",
+        "values": { "arrows": [3, 3, 4], "damage": [120, 180, 270] }
+      }
+    },
+    {
+      "id": "imp", "name": "Imp", "category": "god", "cost": 2,
+      "domains": ["chaos"], "classes": ["rogue"], "kin": "demon",
+      "attack_style": "claws",
+      "stats": { "hp": 810, "ad": 49, "as": 1200, "windup": 3, "armor": 30, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "imp_ambush", "name": "Imp Ambush",
+        "text": "Strikes its target for {damage} physical damage. Always a critical hit.",
+        "values": { "damage": [220, 330, 500] }
+      }
+    },
+    {
+      "id": "zamorak_monk", "name": "Monk of Zamorak", "category": "god", "cost": 2,
+      "domains": ["chaos"], "classes": ["priest"], "kin": "human",
+      "attack_style": "magic",
+      "stats": { "hp": 740, "ad": 53, "as": 600, "windup": 6, "armor": 30, "mr": 30, "range": 3, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "dark_prayer", "name": "Dark Prayer",
+        "text": "Heals the most wounded ally for {heal} and makes it attack {attack_speed_pm%} faster for {duration s}.",
+        "values": { "heal": [220, 330, 500], "attack_speed_pm": [300, 450, 700], "duration": [80, 80, 80] }
+      }
+    },
+    {
+      "id": "zakln_gritch", "name": "Zakl'n Gritch", "category": "god", "cost": 3,
+      "domains": ["chaos"], "classes": ["ranger"], "kin": "demon",
+      "attack_style": "bow",
+      "stats": { "hp": 720, "ad": 53, "as": 850, "windup": 4, "armor": 30, "mr": 30, "range": 3, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "demonic_barrage", "name": "Demonic Barrage",
+        "text": "Hits his target and enemies next to it for {damage} physical damage. They bleed for {bleed_per_second} a second over {bleed_ticks s}.",
+        "values": { "damage": [160, 240, 360], "bleed_per_second": [20, 30, 45], "bleed_ticks": [80, 80, 80] }
+      }
+    },
+    {
+      "id": "tstanon_karlak", "name": "Tstanon Karlak", "category": "god", "cost": 3,
+      "domains": ["chaos"], "classes": ["brute", "commander"], "kin": "demon",
+      "attack_style": "crush",
+      "stats": { "hp": 870, "ad": 86, "as": 500, "windup": 8, "armor": 40, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "infernal_command", "name": "Infernal Command",
+        "text": "Allies within {radius} hexes deal {damage_pm%} more damage and heal for {lifesteal_pm%} of it for {duration s}.",
+        "values": { "radius": [2, 2, 2], "damage_pm": [150, 250, 400], "lifesteal_pm": [100, 150, 250], "duration": [100, 100, 100] }
+      }
+    },
+    {
+      "id": "balfrug_kreeyath", "name": "Balfrug Kreeyath", "category": "god", "cost": 4,
+      "domains": ["chaos"], "classes": ["mage"], "kin": "demon",
+      "attack_style": "magic",
+      "stats": { "hp": 810, "ad": 100, "as": 600, "windup": 6, "armor": 45, "mr": 45, "range": 3, "mana_start": 30, "mana_max": 100 },
+      "ability": {
+        "id": "hellfire", "name": "Hellfire",
+        "text": "Hurls {fireballs} fireballs at random enemies: {damage} magic damage each, and {burn_per_second} a second over {burn_ticks s}.",
+        "values": { "fireballs": [4, 4, 5], "damage": [190, 285, 540], "burn_per_second": [25, 40, 75], "burn_ticks": 80 }
+      }
+    },
+    {
+      "id": "kril_tsutsaroth", "name": "K'ril Tsutsaroth", "category": "god", "cost": 5,
+      "domains": ["chaos"], "classes": ["brute", "commander"], "kin": "demon",
+      "attack_style": "slash",
+      "stats": { "hp": 1140, "ad": 145, "as": 480, "windup": 9, "armor": 55, "mr": 55, "range": 1, "mana_start": 40, "mana_max": 120 },
+      "ability": {
+        "id": "prayer_smash", "name": "Prayer Smash",
+        "text": "Smashes his target and enemies next to it for {damage} damage that ignores resistances. They lose {drain_pm%} of their mana and are healed {heal_cut_pm%} less for {duration s}.",
+        "values": { "damage": [220, 330, 850], "drain_pm": 500, "heal_cut_pm": 500, "duration": 100 }
+      }
+    }
+  ]
+}

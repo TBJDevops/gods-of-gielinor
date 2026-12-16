@@ -1,0 +1,20 @@
+{
+  "_comment": "Boards (cosmetic: the place your games are played in) and the points that unlock them. Each id has its layout in the client (ArenaView.Boards.cs). Points: win_points per won player fight, plus placement_points by final place (1st..8th). Boards never affect combat. \"source\": \"campaign\" = only won in the campaign, has no price.",
+  "win_points": 5,
+  "placement_points": [100, 75, 55, 40, 30, 20, 15, 10],
+  "boards": [
+    { "id": "duel_arena", "name": "Duel Arena", "price": 0 },
+    { "id": "lumbridge_castle", "name": "Lumbridge Castle", "price": 150 },
+    { "id": "varrock_square", "name": "Varrock Square", "price": 300 },
+    { "id": "chaos_temple", "name": "Chaos Temple", "price": 500 },
+    { "id": "kbd_lair", "name": "King Black Dragon Lair", "price": 750 },
+    { "id": "fight_caves", "name": "TzHaar Fight Cave", "price": 1000 },
+    { "id": "saradomin_encampment", "name": "Temple of Saradomin", "price": 1500 },
+    { "id": "infernal_temple", "name": "Infernal Temple", "price": 2000 },
+    { "id": "crandor_dungeon", "name": "Crandor Dungeon", "source": "campaign" },
+    { "id": "senntisten_ruins", "name": "Ruins of Senntisten", "source": "campaign" },
+    { "id": "ancient_prison", "name": "Ancient Prison", "source": "campaign" },
+    { "id": "ancient_pyramid", "name": "Ancient Pyramid", "source": "campaign" },
+    { "id": "stone_of_jas", "name": "Chamber of the Stone", "source": "campaign" }
+  ]
+}

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Pure C# rules library shared by server, client (Unity), bots, tests and tools.
+    netstandard2.1 + C# 9 so Unity 6 can load the built DLL.
+    No package dependencies on purpose: see CLAUDE.md "Simulation rules".
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Pantheon.Sim</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!--
+    Post-build: copy the DLL into the Unity client (which loads it as a plugin) and /data into its StreamingAssets,
+    so the client always runs the same rules and numbers as the server. Skipped when the client folder is absent.
+  -->
+  <PropertyGroup>
+    <UnityClientAssets>$(MSBuildThisFileDirectory)..\..\client\Assets\</UnityClientAssets>
+  </PropertyGroup>
+  <Target Name="CopyToUnityClient" AfterTargets="Build" Condition="Exists('$(UnityClientAssets)')">
+    <ItemGroup>
+      <SimDataFiles Include="$(MSBuildThisFileDirectory)..\..\data\**\*.json" />
+    </ItemGroup>
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(UnityClientAssets)Plugins\Pantheon.Sim" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(SimDataFiles)" DestinationFolder="$(UnityClientAssets)StreamingAssets\data\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

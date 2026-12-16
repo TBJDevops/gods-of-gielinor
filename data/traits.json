@@ -1,0 +1,297 @@
+{
+  "_comment": "Every trait and what each god does. Arrays are indexed by tier (1st breakpoint reached = index 0). Percentages are per-mille (1000 = 100%). Durations are ticks (20 per second). 'text' says what the trait is about, 'tiers' what each breakpoint gives; numbers in them come from 'values' (see Describe.cs).",
+  "traits": [
+    {
+      "id": "holy_light", "name": "Holy Light", "type": "domain", "god": "saradomin",
+      "breakpoints": [2, 4, 6],
+      "text": "When a Holy Light unit's ability deals damage, lightning jumps on to other enemies.",
+      "tiers": [
+        "Jumps to {chains} enemy for {chain_damage_pm%} of the damage",
+        "{chains} enemies for {chain_damage_pm%}, which also lose {mr_shred_pm%} magic resist",
+        "{chains} enemies for {chain_damage_pm%} and {mr_shred_pm%} magic resist. The fight opens with {opening_bolt_damage} damage bolts on the {opening_bolt_targets} healthiest enemies"
+      ],
+      "values": {
+        "chains": [1, 2, 3],
+        "chain_damage_pm": [520, 450, 270],
+        "mr_shred_pm": [0, 100, 150],
+        "mr_shred_ticks": 60,
+        "opening_bolt_damage": [0, 0, 110],
+        "opening_bolt_targets": [0, 0, 2]
+      }
+    },
+    {
+      "id": "chaos", "name": "Chaos", "type": "domain", "god": "zamorak",
+      "breakpoints": [2, 4, 6],
+      "text": "Chaos units attack faster and heal from their damage for each enemy they kill (up to {max_stacks} times).",
+      "tiers": [
+        "+{attack_speed_pm_per_stack%} attack speed and {lifesteal_pm_per_stack%} lifesteal per kill",
+        "+{attack_speed_pm_per_stack%} and {lifesteal_pm_per_stack%}. At {max_stacks} kills, +{max_stack_damage_pm%} damage",
+        "+{attack_speed_pm_per_stack%} and {lifesteal_pm_per_stack%}, and every kill by your team counts for all Chaos units"
+      ],
+      "values": {
+        "attack_speed_pm_per_stack": [440, 480, 210],
+        "lifesteal_pm_per_stack": [90, 110, 80],
+        "max_stacks": 5,
+        "max_stack_damage_pm": [0, 250, 150],
+        "team_takedowns": [0, 0, 1]
+      }
+    },
+    {
+      "id": "warfare", "name": "Warfare", "type": "domain", "god": "bandos",
+      "breakpoints": [2, 4, 6],
+      "text": "Warfare units start with a shield that grows back every {interval s}.",
+      "tiers": [
+        "{shield} shield, {regrow} grows back",
+        "{shield} shield, {regrow} grows back. The first time it breaks, enemies next to the unit are thrown back and stunned for {stun_ticks s}",
+        "{shield} shield, {regrow} grows back, {stun_ticks s} stun. Other allies start with a {ally_shield} shield"
+      ],
+      "values": {
+        "shield": [400, 490, 790],
+        "regrow": [35, 55, 95],
+        "interval": 60,
+        "stun_ticks": [0, 20, 30],
+        "ally_shield": [0, 0, 200]
+      }
+    },
+    {
+      "id": "shadow", "name": "Shadow", "type": "domain", "god": "zaros",
+      "breakpoints": [2, 4, 6],
+      "text": "Shadow units that die rise once more as shades.",
+      "tiers": [
+        "Shades have {shade_pm%} of their health and attack damage",
+        "Shades have {shade_pm%}",
+        "Shades have {shade_pm%}, and all other allies rise with {ally_pm%}"
+      ],
+      "values": { "shade_pm": [290, 340, 385], "ally_pm": [0, 0, 200] }
+    },
+    {
+      "id": "tempest", "name": "Tempest", "type": "domain", "god": "armadyl",
+      "breakpoints": [2, 4, 6],
+      "text": "Every few attacks, a Tempest unit sends a cutting wind: magic damage to its target, and half to enemies next to it.",
+      "tiers": [
+        "Every {attacks} attacks, {wind_pm%} of attack damage",
+        "Every {attacks} attacks, {wind_pm%}",
+        "Every {attacks} attacks, {wind_pm%}"
+      ],
+      "values": { "attacks": [4, 4, 3], "wind_pm": [880, 1100, 1330] }
+    },
+
+    {
+      "id": "knight", "name": "Knight", "type": "class",
+      "breakpoints": [2, 4, 6],
+      "text": "Knights have more armor.",
+      "tiers": ["+{armor} armor", "+{armor} armor", "+{armor} armor. Next to another Knight, {reduction_pm%} less damage taken"],
+      "values": { "armor": [25, 50, 90], "reduction_pm": [0, 0, 150] }
+    },
+    {
+      "id": "brute", "name": "Brute", "type": "class",
+      "breakpoints": [2, 4, 6],
+      "text": "Your whole team has {team_hp} more health, and Brutes have even more.",
+      "tiers": ["Brutes get another {brute_hp} health", "Brutes get another {brute_hp} health", "Brutes get another {brute_hp} health"],
+      "values": { "team_hp": 150, "brute_hp": [200, 450, 800] }
+    },
+    {
+      "id": "berserker", "name": "Berserker", "type": "class",
+      "breakpoints": [2, 4],
+      "text": "Berserkers deal more damage the more health they have lost.",
+      "tiers": ["Up to +{damage_pm%} damage", "Up to +{damage_pm%} damage"],
+      "values": { "damage_pm": [350, 700] }
+    },
+    {
+      "id": "ranger", "name": "Ranger", "type": "class",
+      "breakpoints": [2, 4, 6],
+      "text": "Rangers attack faster, and {attack_speed_pm_per_hex%} faster still for each hex to their target (up to {max_hexes}).",
+      "tiers": ["+{attack_speed_pm%} attack speed", "+{attack_speed_pm%} attack speed", "+{attack_speed_pm%} attack speed"],
+      "values": { "attack_speed_pm": [100, 250, 450], "attack_speed_pm_per_hex": 50, "max_hexes": 4 }
+    },
+    {
+      "id": "rogue", "name": "Rogue", "type": "class",
+      "breakpoints": [2, 4],
+      "text": "When the fight starts, Rogues leap behind the enemy. They land more and harder critical hits.",
+      "tiers": ["+{crit_chance_pm%} critical chance and +{crit_damage_pm%} critical damage", "+{crit_chance_pm%} and +{crit_damage_pm%}"],
+      "values": { "crit_chance_pm": [230, 450], "crit_damage_pm": [300, 500] }
+    },
+    {
+      "id": "mage", "name": "Mage", "type": "class",
+      "breakpoints": [2, 4, 6],
+      "text": "Your whole team's abilities are {team_power_pm%} stronger. Mages' are stronger still, and they start with {start_mana} more mana.",
+      "tiers": ["Mages' abilities +{mage_power_pm%}", "Mages' abilities +{mage_power_pm%}", "Mages' abilities +{mage_power_pm%}"],
+      "values": { "team_power_pm": 100, "mage_power_pm": [200, 400, 600], "start_mana": 20 }
+    },
+    {
+      "id": "priest", "name": "Priest", "type": "class",
+      "breakpoints": [2, 4],
+      "text": "Every {interval s}, each Priest heals the most wounded ally and frees it from harmful effects.",
+      "tiers": ["{heal} health per Priest", "{heal} health per Priest"],
+      "values": { "interval": 80, "heal": [60, 90] }
+    },
+    {
+      "id": "commander", "name": "Commander", "type": "class",
+      "breakpoints": [2, 3],
+      "text": "Allies within {radius} hexes of a Commander fight better.",
+      "tiers": ["+{damage_pm%} damage, +{resist} armor and magic resist", "+{damage_pm%} damage, +{resist} armor and magic resist"],
+      "values": { "radius": 2, "damage_pm": [100, 200], "resist": [10, 20] }
+    },
+    {
+      "id": "beast", "name": "Beast", "type": "class",
+      "breakpoints": [2, 4],
+      "text": "Beasts have more health, and their attacks also hit enemies next to their target.",
+      "tiers": ["+{hp_pm%} health, {cleave_pm%} damage to enemies next to the target", "+{hp_pm%} health, {cleave_pm%} damage"],
+      "values": { "hp_pm": [200, 400], "cleave_pm": [300, 500] }
+    },
+    {
+      "id": "slayer", "name": "Slayer", "type": "class",
+      "breakpoints": [2, 4],
+      "text": "Slayers deal more damage to enemies with more max health than they have.",
+      "tiers": ["+{damage_pm%} damage", "+{damage_pm%} damage"],
+      "values": { "damage_pm": [350, 650] }
+    },
+
+    {
+      "id": "human", "name": "Human", "type": "kin",
+      "breakpoints": [3, 6],
+      "text": "Protection prayers: Humans take less damage.",
+      "tiers": ["{reduction_pm%} less damage", "{reduction_pm%} less damage"],
+      "values": { "reduction_pm": [100, 220] }
+    },
+    {
+      "id": "demon", "name": "Demon", "type": "kin",
+      "breakpoints": [2, 4, 6],
+      "text": "Demons' attacks burn for extra magic damage.",
+      "tiers": ["{magic_pm%} of attack damage", "{magic_pm%} of attack damage", "{magic_pm%} of attack damage"],
+      "values": { "magic_pm": [200, 350, 500] }
+    },
+    {
+      "id": "goblinoid", "name": "Goblinoid", "type": "kin",
+      "breakpoints": [2, 4],
+      "text": "When a Goblinoid dies, the others get angry and attack faster.",
+      "tiers": ["+{attack_speed_pm%} attack speed per death", "+{attack_speed_pm%} attack speed per death"],
+      "values": { "attack_speed_pm": [150, 300] }
+    },
+    {
+      "id": "giant", "name": "Giant", "type": "kin",
+      "breakpoints": [2, 3],
+      "text": "Giants have more health, and can't be stunned or thrown back for the first {steady_ticks s}.",
+      "tiers": ["+{hp_pm%} health", "+{hp_pm%} health"],
+      "values": { "hp_pm": [150, 300], "steady_ticks": 100 }
+    },
+    {
+      "id": "winged", "name": "Winged", "type": "kin",
+      "breakpoints": [2, 4, 6],
+      "text": "Winged units start the fight in the air, where melee attacks can't hit them.",
+      "tiers": ["In the air for the first {airborne_ticks s}", "In the air for the first {airborne_ticks s}", "In the air for the first {airborne_ticks s}"],
+      "values": { "airborne_ticks": [40, 70, 100] }
+    },
+    {
+      "id": "undead", "name": "Undead", "type": "kin",
+      "breakpoints": [2, 4, 6],
+      "text": "Attacks of the Undead slow the attacks of their target for {slow_ticks s}.",
+      "tiers": ["{slow_pm%} slower", "{slow_pm%} slower", "{slow_pm%} slower"],
+      "values": { "slow_pm": [340, 390, 400], "slow_ticks": 40 }
+    },
+    {
+      "id": "mahjarrat", "name": "Mahjarrat", "type": "kin",
+      "breakpoints": [1, 2],
+      "text": "Mahjarrat have more health and stronger abilities.",
+      "tiers": ["+{power_pm%} health and ability power", "+{power_pm%} health and ability power"],
+      "values": { "power_pm": [100, 250] }
+    },
+    {
+      "id": "dragonkin", "name": "Dragonkin", "type": "faction",
+      "breakpoints": [2, 4],
+      "text": "Dragonfire: what Dragonkin hit burns for {burn_ticks s}, whatever its armor.",
+      "tiers": ["{burn_pm%} of its max health a second", "{burn_pm%} of its max health a second"],
+      "values": { "burn_pm": [9, 13], "burn_ticks": 60 }
+    },
+    {
+      "id": "wilderness", "name": "Wilderness", "type": "faction",
+      "breakpoints": [2, 4],
+      "text": "Skulled: Wilderness units deal more damage but take {taken_pm%} more, and enemies they kill may drop gold.",
+      "tiers": ["+{damage_pm%} damage, {gold_pm%} chance of 1 gold per kill", "+{damage_pm%} damage, {gold_pm%} chance of 1 gold per kill"],
+      "values": { "damage_pm": [210, 250], "taken_pm": 100, "gold_pm": [250, 500] }
+    },
+    {
+      "id": "varrock", "name": "Varrock", "type": "faction",
+      "breakpoints": [2, 4],
+      "text": "A city stands together: units take less damage for each ally next to them (up to {max_allies}).",
+      "tiers": ["Varrock units: {reduction_pm%} less per ally", "Your whole team: {reduction_pm%} less per ally"],
+      "values": { "reduction_pm": [120, 120], "max_allies": 3, "whole_team": [0, 1] }
+    },
+    {
+      "id": "morytania", "name": "Morytania", "type": "faction",
+      "breakpoints": [2, 4],
+      "text": "Blood: Morytania's units heal for part of all the damage they deal.",
+      "tiers": ["{lifesteal_pm%} of their damage", "{lifesteal_pm%} of their damage"],
+      "values": { "lifesteal_pm": [130, 280] }
+    },
+    {
+      "id": "fremennik", "name": "Fremennik", "type": "faction",
+      "breakpoints": [2, 4],
+      "text": "Glory: each enemy that falls heals your Fremennik and makes them stronger for the rest of the fight.",
+      "tiers": ["+{damage_pm%} damage and {heal_pm%} of max health per enemy", "+{damage_pm%} damage and {heal_pm%} of max health per enemy"],
+      "values": { "damage_pm": [130, 220], "heal_pm": [50, 90] }
+    },
+    {
+      "id": "kharidian", "name": "Kharidian Desert", "type": "faction",
+      "breakpoints": [2, 4],
+      "text": "Desert heat: every {interval s}, all enemies get weaker for the rest of the fight.",
+      "tiers": ["They deal {weaken_pm%} less damage each time, down to {max_pm%} less", "They deal {weaken_pm%} less damage each time, down to {max_pm%} less"],
+      "values": { "interval": 60, "weaken_pm": [40, 75], "max_pm": [160, 300] }
+    },
+    {
+      "id": "tzhaar", "name": "TzHaar", "type": "faction",
+      "breakpoints": [2, 4],
+      "text": "Obsidian skin: TzHaar have more armor, and attacking them hurts.",
+      "tiers": ["+{armor} armor, attackers take {reflect_pm%} of their damage back", "+{armor} armor, attackers take {reflect_pm%} of their damage back"],
+      "values": { "armor": [32, 52], "reflect_pm": [300, 520] }
+    },
+    {
+      "id": "elves", "name": "Elves", "type": "faction",
+      "breakpoints": [2, 4],
+      "text": "Singing crystal: every {hits} hits by your Elves together, a crystal shot strikes the enemy with the most health.",
+      "tiers": ["{hp_pm%} of its max health as magic damage", "{hp_pm%} of max health as magic damage, to the {shots} healthiest enemies"],
+      "values": { "hits": 6, "hp_pm": [160, 190], "shots": [1, 2] }
+    },
+    {
+      "id": "dwarves", "name": "Dwarves", "type": "faction",
+      "breakpoints": [2, 4],
+      "text": "Engineering: a cannon joins your back row, as strong as the Dwarves who built it.",
+      "tiers": ["{hp_pm%} of their health and {damage_pm%} of their attack damage together", "{hp_pm%} of their health and {damage_pm%} of their attack damage together"],
+      "values": { "hp_pm": [250, 360], "damage_pm": [260, 380] }
+    },
+    {
+      "id": "gnomes", "name": "Gnomes", "type": "faction",
+      "breakpoints": [2, 4],
+      "text": "Small and quick: Gnomes dodge attacks, and after a dodge they attack faster for {haste_ticks s}.",
+      "tiers": ["{dodge_pm%} dodged, +{attack_speed_pm%} attack speed", "{dodge_pm%} dodged, +{attack_speed_pm%} attack speed"],
+      "values": { "dodge_pm": [260, 370], "attack_speed_pm": [350, 650], "haste_ticks": 40 }
+    }
+  ],
+  "gods": [
+    {
+      "id": "saradomin", "name": "Saradomin",
+      "text": "After {at_tick s}, lightning strikes the healthiest enemy for {damage_pm%} of its max health.",
+      "values": { "at_tick": 100, "damage_pm": [150, 280] }
+    },
+    {
+      "id": "zamorak", "name": "Zamorak",
+      "text": "Your whole team attacks {attack_speed_pm%} faster for every enemy that dies.",
+      "values": { "attack_speed_pm": [75, 140] }
+    },
+    {
+      "id": "bandos", "name": "Bandos",
+      "text": "Units in your front row start with a shield of {shield_pm%} of their max health.",
+      "values": { "shield_pm": [100, 200] }
+    },
+    {
+      "id": "zaros", "name": "Zaros",
+      "text": "The first ally to die rises as a shade with {shade_pm%} of its health and attack damage.",
+      "values": { "shade_pm": [250, 550] }
+    },
+    {
+      "id": "armadyl", "name": "Armadyl",
+      "text": "Attacks each ally avoids at the start of a fight: {attacks}.",
+      "values": { "attacks": [1, 2] }
+    }
+  ]
+}

@@ -1,0 +1,599 @@
+{
+  "id": "while_the_world_sleeps",
+  "name": "While the World Sleeps",
+  "era": "Fifth Age, year 169",
+  "god": "armadyl",
+  "order": 5,
+  "intro": "The god of balance sleeps, and the world gets along without him. Then a man with no eyelashes offers you money for a staff. In the old records the hero sometimes takes it. In this one you don't, and it costs more.",
+  "outro": "Somewhere a Mahjarrat sits beside a stone and listens to the world. He'll make his mistake: they always do, with stones. Until then there are Guardians again. Twelve of them, on a good day.",
+  "lives": 3,
+  "legend_lives": 1,
+  "retry_gold": 4,
+  "speakers": [
+    {"id": "lucien_man", "name": "Lucien", "npc": 13607},
+    {"id": "winelda", "name": "Winelda", "npc": 3447},
+    {"id": "ivy", "name": "Ivy Sophista", "npc": 13510},
+    {"id": "thaerisk", "name": "Thaerisk", "npc": 13511},
+    {"id": "movario", "name": "Movario", "npc": 13567},
+    {"id": "darve", "name": "Darve", "npc": 13570},
+    {"id": "squall", "name": "Dark Squall", "npc": 13565},
+    {"id": "akrisae", "name": "Akrisae", "npc": 13543},
+    {"id": "silif", "name": "Silif", "npc": 13519},
+    {"id": "idria", "name": "Idria", "npc": 13540},
+    {"id": "turael", "name": "Turael", "npc": 13560},
+    {"id": "hazelmere", "name": "Hazelmere", "npc": 13563},
+    {"id": "harrallak", "name": "Harrallak Menarous", "npc": 13557},
+    {"id": "mazchna", "name": "Mazchna", "npc": 13561},
+    {"id": "druid_spirit", "name": "Druid spirit", "npc": 13575},
+    {"id": "guardian", "name": "Guardian of Armadyl", "npc": 0, "portrait": "camp_guardian"},
+    {"id": "lucien", "name": "Lucien", "npc": 0, "portrait": "camp_lucien_staff"},
+    {"id": "fire_warrior", "name": "Fire Warrior of Lesarkus", "npc": 0, "portrait": "camp_fire_warrior"},
+    {"id": "surok", "name": "Surok Magis", "npc": 0, "portrait": "camp_surok"},
+    {"id": "duradel", "name": "Duradel", "npc": 0, "portrait": "camp_duradel"},
+    {"id": "cyrisus", "name": "Cyrisus", "npc": 0, "portrait": "camp_cyrisus"},
+    {"id": "ghommal", "name": "Ghommal", "npc": 0, "portrait": "camp_ghommal"},
+    {"id": "sloane", "name": "Sloane", "npc": 0, "portrait": "camp_sloane"}
+  ],
+  "rewards": [
+    {"when": "chapter", "slot": "icon", "id": "lucien_the_thief", "chapter": 3},
+    {"when": "finish", "slot": "title", "id": "guardian_of_armadyl"},
+    {"when": "finish", "slot": "board", "id": "stone_of_jas"},
+    {"when": "all_stars", "slot": "frame", "id": "armadylean"},
+    {"when": "legend", "slot": "icon", "id": "gilded_lucien"}
+  ],
+  "chapters": [
+    {
+      "id": "the_temple_of_ikov",
+      "name": "The Temple of Ikov",
+      "goal": "Fight down through the temple to the room where the staff is kept.",
+      "arena": "kbd_lair",
+      "intro": "In an Ardougne inn a pale man called Lucien offers you a fortune for a short job: an old staff, in an old temple, guarded by nobody who matters. He gives you a pendant so his friends will know you. He doesn't blink, and you only notice that on the way there.",
+      "outro": "Behind the fire there's a quiet room. A few old men in plain robes stand around a staff, looking at you not with anger but with a terrible sort of patience. 'He sent you,' one of them says. 'Did he tell you what he is?'",
+      "patron": "armadyl",
+      "champion_round": 3,
+      "champion_offer": ["vannaka", "commander_montai"],
+      "level": 4,
+      "gold": 10,
+      "income": 5,
+      "stage": 2,
+      "favor": {"round": 5, "tier": "steel"},
+      "power_pm": 895,
+      "legend_pm": 1155,
+      "units": [["guardian_of_armadyl", 1, 2, 0], ["armadyl_ranger", 1, 3, 3]],
+      "twists": [
+        {
+          "id": "light_units",
+          "name": "The thin bridge",
+          "text": "The bridge over the lava carries only light units: those that cost more than {max_cost} gold wait behind this round.",
+          "rounds": [4],
+          "values": {"max_cost": 2}
+        },
+        {
+          "id": "ranged_weakness",
+          "name": "Arrows of ice",
+          "text": "The Fire Warrior takes {reduction_pm%} less damage from anyone who fights within 2 hexes. Bring bows.",
+          "rounds": [7],
+          "values": {"reduction_pm": 450},
+          "holder": "camp_fire_warrior"
+        }
+      ],
+      "challenge": {"id": "no_sales", "text": "Finish the chapter without selling a unit."},
+      "rounds": [
+        {
+          "name": "The trapped stair",
+          "power_pm": 989,
+          "items": ["component"],
+          "units": [["giant_spider", 2, 1, 0], ["giant_spider", 2, 2, 0], ["giant_spider", 2, 3, 0], ["giant_spider", 2, 4, 0], ["giant_spider", 2, 5, 0]],
+          "before": [["lucien_man", "A staff. Old, not valuable to anyone but me. Bring it here and you'll never need to work again."], ["lucien_man", "I do mean that."]]
+        },
+        {
+          "name": "The dark gallery",
+          "power_pm": 1269,
+          "units": [
+            ["camp_skeleton", 1, 1, 0], ["camp_skeleton", 1, 2, 0], ["camp_skeleton", 1, 3, 0], ["camp_skeleton", 1, 4, 0], ["giant_spider", 1, 5, 0],
+            ["camp_ghost", 1, 2, 3], ["camp_ghost", 1, 4, 3]
+          ]
+        },
+        {
+          "name": "The lever room",
+          "power_pm": 1550,
+          "items": ["component"],
+          "units": [["camp_skeleton", 2, 1, 0], ["camp_skeleton", 2, 3, 0], ["camp_skeleton", 2, 5, 0], ["camp_ghost", 1, 1, 3], ["camp_ghost", 1, 3, 3], ["camp_ghost", 1, 5, 3]],
+          "before": [["winelda", "Looking for the way across the lava, dearie? Give old Winelda twenty limpwurt roots and you'll fly."]]
+        },
+        {
+          "name": "Over the lava",
+          "power_pm": 1770,
+          "units": [["camp_pyrefiend", 1, 1, 0], ["camp_pyrefiend", 1, 2, 0], ["camp_pyrefiend", 1, 3, 0], ["camp_pyrefiend", 1, 4, 0], ["camp_skeleton", 2, 5, 0]],
+          "before": [["winelda", "Off you pop! Only the light ones first, mind. I haven't done a heavy one in years."]]
+        },
+        {
+          "name": "The hall of ice arrows",
+          "power_pm": 1400,
+          "items": ["bow_string"],
+          "units": [
+            ["giant_spider", 2, 0, 0], ["giant_spider", 2, 1, 0], ["giant_spider", 2, 2, 0], ["giant_spider", 2, 4, 0], ["giant_spider", 2, 5, 0], ["camp_skeleton", 2, 6, 0],
+            ["camp_ghost", 2, 2, 3], ["camp_ghost", 2, 4, 3]
+          ]
+        },
+        {
+          "name": "The warded door",
+          "power_pm": 1545,
+          "units": [
+            ["camp_pyrefiend", 1, 1, 0], ["camp_pyrefiend", 1, 2, 0], ["camp_pyrefiend", 1, 3, 0], ["camp_pyrefiend", 1, 4, 0], ["camp_pyrefiend", 1, 5, 0],
+            ["camp_ghost", 2, 1, 3], ["camp_ghost", 2, 3, 3], ["camp_ghost", 2, 5, 3]
+          ],
+          "before": [["guardian", "Turn back. The one you work for can't pass this door himself. Ask yourself why."]]
+        },
+        {
+          "name": "The Fire Warrior of Lesarkus",
+          "boss": true,
+          "power_pm": 1760,
+          "units": [["camp_fire_warrior", 1, 1, 0], ["camp_pyrefiend", 2, 3, 0], ["camp_pyrefiend", 2, 5, 0]],
+          "before": [["fire_warrior", "Who dares? I have burned three hundred years of people who thought it was only a staff."]]
+        }
+      ],
+      "won": [["fire_warrior", "The flame... goes out... Run, fool. Not from me."], ["guardian", "Sit down, child. There's something you should hear about your employer."]],
+      "lost": [["fire_warrior", "Three hundred and one."]]
+    },
+    {
+      "id": "the_guardians",
+      "name": "The Guardians",
+      "goal": "Side with the Guardians and drive Lucien off.",
+      "arena": "duel_arena",
+      "intro": "Lucien is a Mahjarrat: older than the kingdom, and hungry for more than a fortune. The staff you were sent for belonged to a god, and it has killed one, nearly. The Guardians swore to keep it until Armadyl comes back for it. There are very few of them left. You take off the pendant. Outside, somebody notices.",
+      "outro": "He fled, but he was smiling. Weeks later you'll learn why: while he held your eyes at the front of the temple, his agents went in at the back. The staff is gone, and the Guardians who were with it are dead. You won the fight. It was the wrong fight.",
+      "patron": "armadyl",
+      "champion": "vannaka",
+      "level": 5,
+      "gold": 12,
+      "income": 5,
+      "stage": 3,
+      "items": ["component"],
+      "favor": {"round": 4, "tier": "rune"},
+      "power_pm": 1025,
+      "legend_pm": 1010,
+      "units": [["guardian_of_armadyl", 2, 2, 0], ["armadyl_ranger", 1, 3, 3], ["armadyl_warrior", 1, 4, 0]],
+      "twists": [
+        {
+          "id": "guests",
+          "name": "The last Guardians",
+          "text": "Two Guardians of Armadyl fight beside you. At least one must be alive at the end of each fight.",
+          "values": {"protect": 1},
+          "units": [["camp_guardian", 1, 2, 1], ["camp_guardian", 1, 4, 1]]
+        },
+        {
+          "id": "flees",
+          "name": "Not today",
+          "text": "Lucien won't die here. He flees at {at_pm%} of his health, and that is victory.",
+          "rounds": [6],
+          "values": {"at_pm": 300},
+          "holder": "camp_lucien"
+        }
+      ],
+      "challenge": {"id": "no_guest_lost", "text": "Guardians fall at most twice in the rounds you win.", "values": {"guests": 2}},
+      "rounds": [
+        {
+          "name": "Hired swords",
+          "power_pm": 1177,
+          "items": ["component"],
+          "units": [["camp_mercenary", 1, 1, 0], ["camp_mercenary", 1, 2, 0], ["camp_mercenary", 1, 3, 0], ["camp_mercenary", 1, 4, 0], ["thief", 2, 5, 0]],
+          "before": [["guardian", "We were twelve when I was young. Now we are whoever is in this room."]]
+        },
+        {
+          "name": "The side entrance",
+          "power_pm": 1297,
+          "units": [
+            ["camp_mercenary", 1, 1, 0], ["camp_mercenary", 1, 3, 0], ["camp_mercenary", 1, 5, 0],
+            ["camp_assassin", 1, 1, 3], ["camp_assassin", 1, 3, 3], ["camp_assassin", 1, 5, 3]
+          ],
+          "before": [["guardian", "Assassins. He used to come himself. It seems he's doing well."]]
+        },
+        {
+          "name": "Friends of the pendant",
+          "power_pm": 1104,
+          "items": ["component"],
+          "units": [
+            ["camp_mercenary", 1, 1, 0], ["camp_mercenary", 1, 2, 0], ["camp_mercenary", 1, 3, 0], ["camp_mercenary", 1, 4, 0], ["camp_mercenary", 1, 5, 0],
+            ["dark_wizard", 3, 1, 3], ["dark_wizard", 3, 3, 3], ["dark_wizard", 3, 5, 3]
+          ]
+        },
+        {
+          "name": "The long night",
+          "power_pm": 1285,
+          "items": ["component"],
+          "units": [
+            ["camp_mercenary", 2, 0, 0], ["camp_mercenary", 2, 1, 0], ["camp_mercenary", 2, 2, 0], ["camp_mercenary", 2, 4, 0], ["camp_assassin", 1, 5, 0], ["camp_assassin", 1, 6, 0]
+          ]
+        },
+        {
+          "name": "The broken gate",
+          "power_pm": 1035,
+          "units": [
+            ["camp_mercenary", 2, 1, 0], ["camp_mercenary", 2, 2, 0], ["camp_mercenary", 2, 3, 0], ["camp_mercenary", 2, 4, 0], ["camp_mercenary", 2, 5, 0],
+            ["camp_assassin", 2, 2, 3], ["camp_assassin", 2, 4, 3]
+          ],
+          "after": [["lucien", "I offered you gold. I even meant it, more or less."]]
+        },
+        {
+          "name": "Lucien",
+          "boss": true,
+          "power_pm": 1750,
+          "units": [["camp_mercenary", 2, 1, 0], ["camp_mercenary", 2, 3, 0], ["camp_mercenary", 2, 5, 0], ["camp_lucien", 1, 3, 2, ["occult_necklace"]]],
+          "before": [["lucien", "You had one errand. ONE."], ["guardian", "You'll not have it, Lucien. Not while we stand."], ["lucien", "Well, yes. That's how it usually works."]]
+        }
+      ],
+      "won": [["lucien", "Keep your temple. I've got what I came for: your full attention."], ["guardian", "What did he mean by that?"]],
+      "lost": [["lucien", "Was it worth it? For a stick?"]]
+    },
+    {
+      "id": "movarios_base",
+      "name": "Movario's Base",
+      "goal": "Break into the hidden base and take Movario's notes.",
+      "arena": "fight_caves",
+      "intro": "A year of silence, then two druids come to your door: one worried, one wearing a false beard. Assassins have been hunting everyone who studies old relics. The trail leads to a waste-paper basket, then a bookshelf, and then to a stair under the Khazard battlefield, where a nervous scholar named Movario is working something out for a patron he won't name.",
+      "outro": "The notes are in a cipher, then in another, and finally in plain words so terrible that you wish they were still in cipher. Lucien isn't looking for the staff. He has the staff. He is looking for the stone.",
+      "patron": "armadyl",
+      "champion": "dharok",
+      "level": 5,
+      "gold": 14,
+      "income": 5,
+      "stage": 3,
+      "items": ["component"],
+      "favor": {"round": 3, "tier": "rune"},
+      "power_pm": 1015,
+      "legend_pm": 1000,
+      "units": [["guardian_of_armadyl", 2, 2, 0], ["armadyl_ranger", 1, 3, 3], ["armadyl_warrior", 2, 4, 0], ["armadyl_mage", 1, 5, 3]],
+      "twists": [
+        {
+          "id": "late_arrivals",
+          "name": "The alarm",
+          "text": "The alarm is ringing. Two more guards join every fight after {at_tick s}. Be quick.",
+          "rounds": [3, 4, 5],
+          "values": {"at_tick": 200},
+          "units": [["camp_khazard_guard", 1, 1, 0], ["camp_khazard_guard", 1, 5, 0]]
+        },
+        {
+          "id": "late_arrivals",
+          "rounds": [6],
+          "values": {"at_tick": 160, "every": 200, "times": 2},
+          "units": [["camp_khazard_guard", 1, 1, 0], ["camp_khazard_guard", 1, 5, 0], ["camp_khazard_bowman", 1, 3, 3]]
+        }
+      ],
+      "challenge": {"id": "swift", "text": "Beat Darve's company within 32 seconds.", "values": {"ticks": 640}},
+      "rounds": [
+        {
+          "name": "Druids with daggers",
+          "power_pm": 1122,
+          "items": ["component"],
+          "units": [["camp_assassin", 1, 1, 0], ["camp_assassin", 1, 2, 0], ["camp_assassin", 1, 3, 0], ["camp_assassin", 1, 4, 0], ["camp_assassin", 1, 5, 0]],
+          "before": [
+            ["ivy", "We found a note in his bin. It's in six languages, and two of them are rude."],
+            ["thaerisk", "Those druids at the gate: one has his robe on backwards. Get behind me."]
+          ]
+        },
+        {
+          "name": "The bookshelf stair",
+          "power_pm": 1288,
+          "units": [["camp_khazard_guard", 2, 2, 0], ["camp_khazard_guard", 2, 4, 0], ["camp_khazard_bowman", 2, 3, 3]],
+          "before": [["thaerisk", "Careful. Scholars set better traps than soldiers do. They've got more imagination and less fresh air."]]
+        },
+        {
+          "name": "The alarm",
+          "power_pm": 1596,
+          "items": ["component"],
+          "units": [["camp_khazard_guard", 1, 2, 0], ["camp_khazard_guard", 1, 4, 0], ["camp_khazard_bowman", 1, 2, 3], ["camp_khazard_bowman", 1, 4, 3]],
+          "before": [["darve", "Intruders! Wake the second watch!"]]
+        },
+        {
+          "name": "The machine room",
+          "power_pm": 1295,
+          "items": ["component"],
+          "units": [
+            ["camp_khazard_guard", 1, 1, 0], ["camp_khazard_guard", 1, 2, 0], ["camp_khazard_guard", 1, 3, 0], ["camp_khazard_guard", 1, 4, 0], ["camp_khazard_guard", 1, 5, 0],
+            ["camp_khazard_bowman", 1, 2, 3], ["camp_khazard_bowman", 1, 4, 3]
+          ]
+        },
+        {
+          "name": "Movario's study",
+          "power_pm": 1800,
+          "units": [["camp_khazard_guard", 2, 2, 0], ["camp_khazard_guard", 2, 4, 0], ["camp_mercenary", 2, 2, 3], ["camp_mercenary", 2, 4, 3]],
+          "before": [["movario", "Not the notes! Take the furniture! Take Darve!"], ["darve", "Sir?"]]
+        },
+        {
+          "name": "Darve's company",
+          "boss": true,
+          "power_pm": 1440,
+          "units": [["camp_khazard_guard", 1, 1, 0], ["camp_khazard_guard", 1, 3, 0], ["camp_darve", 1, 5, 0, ["rune_kiteshield"]], ["camp_khazard_bowman", 1, 2, 3], ["camp_khazard_bowman", 1, 4, 3]],
+          "before": [["darve", "Nothing personal. I get paid by the intruder."]]
+        }
+      ],
+      "won": [["darve", "Contract says nothing about dying. I'm off."], ["movario", "You don't understand what he's going to do to me. Or to you. Or to, well, everybody."]],
+      "lost": [["darve", "Out. And wipe the blood off the stairs."]]
+    },
+    {
+      "id": "dark_squall",
+      "name": "Dark Squall",
+      "goal": "Enter the Black Knights' catacombs in disguise and unmask their commander.",
+      "arena": "lumbridge_castle",
+      "intro": "The notes name a helper: a fortress of elite Black Knights and their leader, Dark Squall. The plan is to walk in wearing their armour. Silif, who was their prisoner for a month, draws the map from memory, with notes on which guards snore.",
+      "outro": "Surok Magis. Varrock thought him safely locked up in his library. He had been Lucien's man for years, and before he disappeared in a puff of smoke he dropped an order with one line in it: 'Bring the creatures to the Chaos Temple.' There's no more time for disguises.",
+      "patron": "armadyl",
+      "champion": "commander_montai",
+      "champion_tier": 2,
+      "level": 6,
+      "gold": 16,
+      "income": 5,
+      "stage": 4,
+      "items": ["component", "component"],
+      "favor": {"round": 4, "tier": "rune"},
+      "power_pm": 990,
+      "legend_pm": 1040,
+      "units": [["guardian_of_armadyl", 2, 2, 0], ["armadyl_ranger", 1, 3, 3], ["wingman_skree", 1, 3, 1], ["armadyl_warrior", 2, 4, 0]],
+      "twists": [
+        {
+          "id": "scouting",
+          "name": "In disguise",
+          "text": "You walk among them unseen: besides this round's enemies you also see the next round's.",
+          "rounds": [1, 2, 3, 4, 5]
+        }
+      ],
+      "challenge": {"id": "few_rerolls", "text": "Buy at most 5 new shops in the whole chapter.", "values": {"rerolls": 5}},
+      "rounds": [
+        {
+          "name": "The changing room",
+          "power_pm": 1587,
+          "items": ["component"],
+          "units": [["camp_elite_knight", 2, 1, 0], ["camp_elite_knight", 2, 3, 0], ["camp_elite_knight", 2, 5, 0]],
+          "before": [
+            ["silif", "Walk as if you hate everyone. That's really all there is to it."],
+            ["akrisae", "I've put the kettle on for when you're back. I'm being optimistic."]
+          ]
+        },
+        {
+          "name": "The mess hall",
+          "power_pm": 1522,
+          "units": [
+            ["camp_elite_knight", 1, 1, 0], ["camp_elite_knight", 1, 3, 0], ["camp_elite_knight", 1, 5, 0],
+            ["camp_elite_ranger", 1, 1, 3], ["camp_elite_ranger", 1, 3, 3], ["camp_elite_ranger", 1, 5, 3]
+          ],
+          "before": [["silif", "The archers eat second. You don't want to be there at second lunch."]]
+        },
+        {
+          "name": "The shooting gallery",
+          "power_pm": 1168,
+          "items": ["component"],
+          "units": [
+            ["camp_elite_knight", 1, 2, 0], ["camp_elite_knight", 1, 4, 0],
+            ["camp_elite_ranger", 1, 0, 3], ["camp_elite_ranger", 1, 1, 3], ["camp_elite_ranger", 1, 2, 3], ["camp_elite_ranger", 1, 4, 3], ["camp_elite_ranger", 1, 5, 3], ["camp_elite_ranger", 1, 6, 3]
+          ]
+        },
+        {
+          "name": "The circle of mages",
+          "power_pm": 1475,
+          "units": [
+            ["camp_elite_knight", 1, 1, 0], ["camp_elite_knight", 1, 3, 0], ["camp_elite_knight", 1, 5, 0],
+            ["camp_elite_mage", 1, 1, 3], ["camp_elite_mage", 1, 2, 3], ["camp_elite_mage", 1, 3, 3], ["camp_elite_mage", 1, 4, 3], ["camp_elite_mage", 1, 5, 3]
+          ],
+          "before": [["squall", "New recruits? I don't remember any new recruits."]]
+        },
+        {
+          "name": "The catacombs",
+          "power_pm": 1785,
+          "items": ["grimy_herb_sack", "component"],
+          "units": [["camp_elite_knight", 2, 1, 0], ["camp_elite_knight", 2, 3, 0], ["camp_undead_hero", 1, 5, 0], ["camp_elite_mage", 1, 2, 3], ["camp_elite_ranger", 1, 4, 3]]
+        },
+        {
+          "name": "The inner guard",
+          "power_pm": 1895,
+          "units": [["camp_elite_knight", 2, 2, 0], ["camp_elite_knight", 2, 4, 0], ["camp_elite_mage", 1, 1, 3], ["camp_elite_mage", 1, 3, 3], ["camp_elite_ranger", 1, 5, 3]],
+          "after": [["squall", "Take off the helmet, 'recruit'. I shall do the same. It's only fair."]]
+        },
+        {
+          "name": "Surok Magis",
+          "boss": true,
+          "power_pm": 1685,
+          "units": [
+            ["camp_elite_knight", 2, 1, 0], ["camp_elite_knight", 2, 3, 0], ["camp_elite_knight", 2, 5, 0],
+            ["camp_elite_mage", 1, 2, 2], ["camp_elite_mage", 1, 4, 2],
+            ["camp_surok", 1, 3, 3, ["tome_of_fire"]]
+          ],
+          "before": [
+            ["surok", "Surprised? They gave me a library to rot in. I'm a fast reader."],
+            ["surok", "My master will have the stone by the end of the week. You'll have a lovely view."]
+          ]
+        }
+      ],
+      "won": [
+        ["surok", "You're too late in any case. You always are, you people."],
+        ["akrisae", "The Chaos Temple. I'll write letters. To everyone. Everyone who can hold a sword."]
+      ],
+      "lost": [["squall", "Throw them out. No, through the window."]]
+    },
+    {
+      "id": "the_chaos_temple",
+      "name": "The Chaos Temple",
+      "goal": "Fight beside Gielinor's heroes and endure Lucien.",
+      "arena": "chaos_temple",
+      "intro": "They came. The Slayer Masters, the champions of the guilds, an old gnome who can't have walked this far on foot, and Cyrisus, who a month ago couldn't leave his cave for fear. Idria has no rousing speech. 'Some of us won't go home,' she says. 'I'd like to say that now, while we're all here.'",
+      "outro": "When the light faded, he was simply gone. Duradel, Turael, Cyrisus, Sloane, Ghommal and Hazelmere didn't get up. Mazchna sat with them until morning. Harrallak counted the names twice, in case he'd made a mistake. Then they dug, and then they asked you where he'd gone.",
+      "patron": "armadyl",
+      "champion": "vannaka",
+      "champion_tier": 2,
+      "level": 6,
+      "gold": 16,
+      "income": 5,
+      "stage": 4,
+      "items": ["component", "component", "component"],
+      "favor": {"round": 2, "tier": "dragon"},
+      "power_pm": 1040,
+      "legend_pm": 1040,
+      "units": [["guardian_of_armadyl", 2, 2, 0], ["armadyl_ranger", 1, 3, 3], ["flight_kilisa", 1, 4, 0], ["armadyl_mage", 2, 5, 3]],
+      "twists": [
+        {
+          "id": "guests",
+          "name": "The heroes",
+          "text": "Five heroes fight beside you. Whoever falls in a round you win is gone for the rest of the chapter.",
+          "values": {"mortal": 1},
+          "units": [["camp_duradel", 1, 3, 0], ["camp_cyrisus", 1, 2, 1], ["camp_ghommal", 1, 4, 1], ["camp_sloane", 1, 5, 1], ["camp_idria", 1, 3, 3]]
+        },
+        {
+          "id": "hold_out",
+          "name": "Endure",
+          "text": "You can't win this. Hold out for {ticks s}, until Idria has the others away.",
+          "rounds": [6],
+          "values": {"ticks": 500}
+        }
+      ],
+      "challenge": {"id": "no_guest_lost", "text": "Lose no more than three of the five heroes.", "values": {"guests": 3}},
+      "rounds": [
+        {
+          "name": "The Elite break through",
+          "power_pm": 1927,
+          "items": ["component"],
+          "units": [["camp_elite_knight", 2, 1, 0], ["camp_elite_knight", 2, 3, 0], ["camp_mercenary", 2, 5, 0], ["camp_elite_mage", 1, 3, 3]],
+          "before": [["idria", "Form up! Slayers left, guilds right, gnome wherever he wants!"], ["hazelmere", "The gnome says: he'll stand at the back, thank you."]]
+        },
+        {
+          "name": "The dead get up",
+          "power_pm": 1499,
+          "units": [
+            ["camp_undead_hero", 1, 1, 0], ["camp_undead_hero", 1, 2, 0], ["camp_undead_hero", 1, 3, 0], ["camp_undead_hero", 1, 4, 0], ["camp_undead_hero", 1, 5, 0],
+            ["camp_undead_mage", 1, 2, 3], ["camp_undead_mage", 1, 4, 3]
+          ],
+          "before": [["duradel", "I trained that one. The tall one. He never did keep his guard up."], ["turael", "Then you know where to hit him."]]
+        },
+        {
+          "name": "Old champions",
+          "power_pm": 1430,
+          "items": ["component"],
+          "units": [["camp_undead_hero", 2, 1, 0], ["camp_undead_hero", 2, 3, 0], ["camp_undead_hero", 2, 5, 0], ["camp_undead_mage", 2, 3, 3]],
+          "before": [["ghommal", "Ghommal knew them too. Ghommal will be quick."]]
+        },
+        {
+          "name": "The broken altar",
+          "power_pm": 1320,
+          "items": ["component"],
+          "units": [["camp_undead_hero", 2, 1, 0], ["camp_undead_hero", 2, 3, 0], ["camp_elite_knight", 2, 5, 0], ["camp_undead_mage", 2, 2, 3], ["camp_undead_mage", 2, 4, 3]],
+          "before": [["cyrisus", "My hands are shaking. I'm still here, though. Is that how it works?"], ["sloane", "That's the whole trick, love."]]
+        },
+        {
+          "name": "The last of them",
+          "power_pm": 1315,
+          "units": [
+            ["camp_undead_hero", 2, 1, 0], ["camp_undead_hero", 2, 2, 0], ["camp_undead_hero", 2, 4, 0], ["camp_undead_hero", 2, 5, 0],
+            ["camp_undead_mage", 2, 2, 3], ["camp_undead_mage", 2, 4, 3]
+          ],
+          "after": [["idria", "It's quiet. Why is it quiet?"]]
+        },
+        {
+          "name": "Lucien",
+          "boss": true,
+          "power_pm": 2170,
+          "units": [["camp_undead_hero", 2, 1, 0], ["camp_undead_hero", 2, 3, 0], ["camp_undead_hero", 2, 5, 0], ["camp_lucien_staff", 1, 3, 2]],
+          "before": [["lucien", "All the heroes of the age in one place. You have saved me so much walking."], ["idria", "Get everyone out! Hold him, just for a moment!"]]
+        }
+      ],
+      "won": [
+        ["lucien", "I could finish this. But I have an appointment, and you're no longer interesting."],
+        ["harrallak", "Duradel? Get up, you stubborn... Duradel?"],
+        ["mazchna", "Leave him, Harrallak. Let him rest."]
+      ],
+      "lost": [["lucien", "And these were the good ones?"]]
+    },
+    {
+      "id": "the_stone_of_jas",
+      "name": "The Stone of Jas",
+      "goal": "Reach the Stone of Jas and survive what Lucien leaves behind.",
+      "arena": "stone_of_jas",
+      "intro": "Beneath the mountain, below the dolmens and older than the gods, lies the stone every one of them was made great by. Guthix hid it here and then went to sleep, so that the world could be boring and people could grow old in it. He left one guardian. It isn't alive. It's a promise, and it takes its work seriously.",
+      "outro": "Two demons lie on the floor of an empty chamber. The stone is gone, and the one who took it can hear the world the way you hear rain. The Guardians ask whether you'll stay. There's no staff to guard now and no stone, they admit. There's only everybody else. You put the pendant back on: the other one, theirs.",
+      "patron": "armadyl",
+      "champion_round": 1,
+      "champion_tier": 2,
+      "champion_offer": ["vannaka", "commander_montai", "dharok"],
+      "level": 7,
+      "gold": 18,
+      "income": 5,
+      "stage": 5,
+      "items": ["component", "component", "component", "component"],
+      "favor": {"round": 3, "tier": "dragon"},
+      "power_pm": 950,
+      "legend_pm": 1150,
+      "units": [["guardian_of_armadyl", 2, 2, 0], ["armadyl_ranger", 2, 3, 3], ["flight_kilisa", 1, 4, 0], ["wingman_skree", 1, 2, 3], ["armadyl_warrior", 2, 3, 0]],
+      "twists": [
+        {
+          "id": "team_bonus",
+          "name": "The Stone's power",
+          "text": "You have touched the Stone. This round your units deal {damage_pm%} more damage, attack {attack_speed_pm%} faster and have {hp_pm%} more health.",
+          "rounds": [5],
+          "values": {"damage_pm": 1000, "attack_speed_pm": 500, "hp_pm": 1000}
+        },
+        {
+          "id": "fire_shield",
+          "name": "Fire shields",
+          "text": "The demons take {reduction_pm%} less damage behind their shields. After {hits} attacks on a demon its shield drops for {down_ticks s}. Strike together.",
+          "rounds": [6],
+          "values": {"hits": 12, "reduction_pm": 600, "down_ticks": 100},
+          "holder": "camp_tormented_demon"
+        }
+      ],
+      "challenge": {"id": "survivors", "text": "Have at least 3 units left when the second demon falls.", "values": {"units": 3}},
+      "rounds": [
+        {
+          "name": "The druids' tunnels",
+          "power_pm": 1646,
+          "items": ["component"],
+          "units": [["camp_undead_hero", 2, 1, 0], ["camp_undead_hero", 2, 3, 0], ["camp_undead_hero", 2, 5, 0], ["camp_ghost", 2, 3, 3]],
+          "before": [["druid_spirit", "Walk softly. He's only asleep, and he asked us so nicely not to be woken."]]
+        },
+        {
+          "name": "The dolmen hall",
+          "power_pm": 1384,
+          "items": ["component"],
+          "units": [["camp_ice_warrior", 2, 1, 0], ["camp_ice_warrior", 2, 2, 0], ["camp_ice_warrior", 2, 4, 0], ["camp_giant_skeleton", 2, 5, 0], ["camp_undead_mage", 2, 3, 3]],
+          "before": [["druid_spirit", "Each dolmen is a thing he loved. Please don't lean on them."]]
+        },
+        {
+          "name": "Things that kept watch",
+          "power_pm": 1384,
+          "units": [
+            ["camp_giant_skeleton", 2, 1, 0], ["camp_giant_skeleton", 2, 2, 0], ["camp_shadow_spider", 2, 4, 0], ["camp_shadow_spider", 2, 5, 0],
+            ["camp_undead_mage", 2, 2, 3], ["camp_undead_mage", 2, 4, 3]
+          ]
+        },
+        {
+          "name": "The Balance Elemental",
+          "power_pm": 2115,
+          "items": ["grimy_herb_sack", "component"],
+          "units": [["camp_balance_elemental", 1, 3, 0]],
+          "before": [["idria", "There it is. It isn't evil. It just can't tell us apart from him."]],
+          "after": [["idria", "The way's open. Don't touch the stone. ...You've touched it, haven't you."]]
+        },
+        {
+          "name": "Borrowed power",
+          "power_pm": 1470,
+          "units": [
+            ["camp_elite_knight", 3, 1, 0], ["camp_elite_knight", 3, 2, 0], ["camp_elite_knight", 3, 4, 0], ["camp_elite_knight", 3, 5, 0],
+            ["camp_undead_hero", 3, 3, 1],
+            ["camp_elite_mage", 3, 2, 3], ["camp_elite_mage", 3, 4, 3]
+          ],
+          "before": [["lucien", "My guards will keep you busy. All of them. I've brought rather a lot."]],
+          "after": [["lucien", "Thank you for opening the door, little hero. I'd have been stuck on that elemental for days."]]
+        },
+        {
+          "name": "Two tormented demons",
+          "boss": true,
+          "power_pm": 2075,
+          "units": [["camp_tormented_demon", 1, 2, 0], ["camp_tormented_demon", 1, 4, 0]],
+          "before": [
+            ["lucien", "I could stay and kill you myself. But then who'd tell them?"],
+            ["lucien", "I'll leave you two friends instead. They've had a hard life. Be gentle."]
+          ]
+        }
+      ],
+      "won": [["idria", "He has the stone. He has the staff."], ["idria", "And we have you. I've known worse odds. No, I haven't, but it's something one says."]],
+      "lost": [["lucien", "They're only the small ones, you know."]]
+    }
+  ]
+}

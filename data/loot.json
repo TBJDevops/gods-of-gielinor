@@ -1,0 +1,20 @@
+{
+  "_comment": "Where items come from. See docs/11-items-and-favors.md. Every player gets the same number of components from a monster round, won or lost. 'extra' rolls once for the whole lobby. 'late' is for every monster round without an entry of its own.",
+  "rounds": [
+    { "round": "1-1", "components": 1 },
+    { "round": "1-2", "components": 0, "extra": true },
+    { "round": "1-3", "components": 1 },
+    { "round": "2-6", "components": 1, "extra": true },
+    { "round": "3-6", "components": 1, "extra": true },
+    { "round": "4-6", "components": 1, "extra": true }
+  ],
+  "late": { "components": 2, "extra": true },
+  "extras": [
+    { "id": "gold", "weight": 40, "min_stage": 1, "amount": 3 },
+    { "id": "unit", "weight": 30, "min_stage": 1 },
+    { "id": "component", "weight": 15, "min_stage": 2 },
+    { "id": "sack", "weight": 15, "min_stage": 2 },
+    { "id": "symbol", "weight": 20, "min_stage": 4 }
+  ],
+  "exchange": { "first_stage": 2, "round_in_stage": 4, "slots": 9, "group_size": 2, "combined_from_stage": 4 }
+}

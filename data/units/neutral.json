@@ -1,0 +1,93 @@
+{
+  "_comment": "Units any player can buy, whatever their god. They belong to no god and no faction (see docs/13-factions.md for those).",
+  "units": [
+    {
+      "id": "druid", "name": "Druid", "category": "neutral", "cost": 1,
+      "domains": [], "classes": ["priest"], "kin": "human",
+      "attack_style": "magic",
+      "stats": { "hp": 560, "ad": 49, "as": 600, "windup": 6, "armor": 25, "mr": 25, "range": 3, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "herbal_brew", "name": "Herbal Brew",
+        "text": "Gives the most wounded ally {heal} health and {mana} mana.",
+        "values": { "heal": [170, 255, 380], "mana": [10, 15, 20] }
+      }
+    },
+    {
+      "id": "thief", "name": "Thief", "category": "neutral", "cost": 1,
+      "domains": [], "classes": ["rogue"], "kin": "human",
+      "attack_style": "stab",
+      "stats": { "hp": 760, "ad": 44, "as": 950, "windup": 3, "armor": 25, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "pickpocket", "name": "Pickpocket",
+        "text": "Stabs his target for {damage} physical damage and steals {mana} mana.",
+        "values": { "damage": [160, 240, 360], "mana": [15, 20, 30] }
+      }
+    },
+    {
+      "id": "skeleton", "name": "Skeleton", "category": "neutral", "cost": 2,
+      "domains": [], "classes": ["knight"], "kin": "undead",
+      "attack_style": "slash",
+      "stats": { "hp": 890, "ad": 52, "as": 680, "windup": 5, "armor": 45, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "reassemble", "name": "Reassemble",
+        "text": "Recovers {heal} health and gains {armor} armor for {duration s}.",
+        "values": { "heal": [190, 285, 430], "armor": [30, 40, 60], "duration": 80 }
+      }
+    },
+    {
+      "id": "barbarian", "name": "Barbarian", "category": "neutral", "cost": 2,
+      "domains": [], "classes": ["berserker"], "kin": "human",
+      "attack_style": "slash",
+      "stats": { "hp": 1140, "ad": 104, "as": 650, "windup": 5, "armor": 30, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "battle_rage", "name": "Battle Rage",
+        "text": "Attacks {attack_speed_pm%} faster and heals for {lifesteal_pm%} of the damage dealt for {duration s}.",
+        "values": { "attack_speed_pm": [350, 500, 750], "lifesteal_pm": [150, 200, 300], "duration": 80 }
+      }
+    },
+    {
+      "id": "moss_giant", "name": "Moss Giant", "category": "neutral", "cost": 3,
+      "domains": [], "classes": ["brute"], "kin": "giant",
+      "attack_style": "crush",
+      "stats": { "hp": 1030, "ad": 137, "as": 380, "windup": 10, "armor": 35, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "mossy_slam", "name": "Mossy Slam",
+        "text": "Hits its target and enemies next to it for {damage} physical damage, then recovers {heal_pm%} of its max health.",
+        "values": { "damage": [150, 225, 340], "heal_pm": [150, 180, 220] }
+      }
+    },
+    {
+      "id": "duradel", "name": "Duradel", "category": "neutral", "cost": 3,
+      "domains": [], "classes": ["slayer", "commander"], "kin": "human",
+      "attack_style": "slash",
+      "stats": { "hp": 880, "ad": 68, "as": 750, "windup": 5, "armor": 35, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "slayers_dart", "name": "Slayer's Dart",
+        "text": "Hits the healthiest enemy for {damage} plus {hp_pm%} of its max health as magic damage.",
+        "values": { "damage": [180, 270, 400], "hp_pm": [80, 100, 120] }
+      }
+    },
+    {
+      "id": "wise_old_man", "name": "Wise Old Man", "category": "neutral", "cost": 4,
+      "domains": [], "classes": ["mage"], "kin": "human",
+      "attack_style": "magic",
+      "stats": { "hp": 760, "ad": 100, "as": 600, "windup": 6, "armor": 45, "mr": 45, "range": 4, "mana_start": 30, "mana_max": 100 },
+      "ability": {
+        "id": "old_tricks", "name": "Old Tricks",
+        "text": "Lightning hits his target and jumps {jumps} times to the next nearest enemy: {damage} magic damage each.",
+        "values": { "damage": [260, 390, 740], "jumps": [3, 3, 5] }
+      }
+    },
+    {
+      "id": "corporeal_beast", "name": "Corporeal Beast", "category": "neutral", "cost": 5,
+      "domains": [], "classes": ["beast", "brute"],
+      "attack_style": "crush",
+      "stats": { "hp": 1380, "ad": 169, "as": 430, "windup": 10, "armor": 55, "mr": 55, "range": 1, "mana_start": 40, "mana_max": 120 },
+      "ability": {
+        "id": "dark_core", "name": "Dark Energy Core",
+        "text": "Drains the {targets} nearest enemies for {damage} magic damage and heals for {heal_pm%} of it. Takes {reduction_pm%} less damage for {duration s}.",
+        "values": { "targets": [3, 3, 5], "damage": [220, 330, 800], "heal_pm": 500, "reduction_pm": [300, 350, 500], "duration": 80 }
+      }
+    }
+  ]
+}

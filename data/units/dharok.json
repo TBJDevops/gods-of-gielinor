@@ -1,0 +1,82 @@
+{
+  "_comment": "Dharok and the other Barrows brothers (Saradomin / Zaros).",
+  "units": [
+    {
+      "id": "dharok", "name": "Dharok the Wretched", "category": "hero", "cost": 5,
+      "domains": ["holy_light", "shadow"], "classes": ["berserker", "knight"], "kin": "undead",
+      "attack_style": "slash",
+      "stats": { "hp": 1120, "ad": 154, "as": 450, "windup": 9, "armor": 50, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "wretched_strength", "name": "Wretched Strength",
+        "text": "Hits his target for {damage} physical damage, and up to {missing_hp_pm%} more the less health he has.",
+        "values": { "damage": [240, 380, 650], "missing_hp_pm": 1500 }
+      }
+    },
+    {
+      "id": "crypt_spider", "name": "Crypt Spider", "category": "follower", "cost": 1,
+      "domains": ["holy_light", "shadow"], "classes": ["beast", "rogue"],
+      "attack_style": "bite",
+      "stats": { "hp": 1330, "ad": 80, "as": 900, "windup": 3, "armor": 25, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "sticky_web", "name": "Sticky Web",
+        "text": "Bites its target for {damage} physical damage. It can't move for {root_ticks s}.",
+        "values": { "damage": [170, 255, 380], "root_ticks": [50, 60, 70] }
+      }
+    },
+    {
+      "id": "torag", "name": "Torag the Corrupted", "category": "follower", "cost": 2,
+      "domains": ["holy_light", "shadow"], "classes": ["knight", "brute"], "kin": "undead",
+      "attack_style": "crush",
+      "stats": { "hp": 890, "ad": 58, "as": 640, "windup": 6, "armor": 40, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "corruption", "name": "Corruption",
+        "text": "Hammers his target and enemies next to it for {damage} physical damage. They attack {slow_pm%} slower for {slow_ticks s}.",
+        "values": { "damage": [120, 180, 270], "slow_pm": [350, 400, 500], "slow_ticks": 70 }
+      }
+    },
+    {
+      "id": "verac", "name": "Verac the Defiled", "category": "follower", "cost": 3,
+      "domains": ["holy_light", "shadow"], "classes": ["berserker", "priest"], "kin": "undead",
+      "attack_style": "crush",
+      "stats": { "hp": 890, "ad": 81, "as": 640, "windup": 6, "armor": 35, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "defiler", "name": "Defiler",
+        "text": "His flail hits for {damage} damage that ignores armor and magic resist.",
+        "values": { "damage": [250, 375, 570] }
+      }
+    },
+    {
+      "id": "karil", "name": "Karil the Tainted", "category": "follower", "cost": 3,
+      "domains": ["holy_light", "shadow"], "classes": ["ranger"], "kin": "undead",
+      "attack_style": "bow",
+      "stats": { "hp": 650, "ad": 59, "as": 900, "windup": 4, "armor": 35, "mr": 35, "range": 4, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "tainted_bolts", "name": "Tainted Bolts",
+        "text": "Fires {bolts} bolts at his target for {damage} physical damage. Each takes {mana} mana.",
+        "values": { "bolts": 5, "damage": [65, 100, 145], "mana": 5 }
+      }
+    },
+    {
+      "id": "guthan", "name": "Guthan the Infested", "category": "follower", "cost": 4,
+      "domains": ["holy_light", "shadow"], "classes": ["knight"], "kin": "undead",
+      "attack_style": "stab",
+      "stats": { "hp": 1050, "ad": 87, "as": 600, "windup": 6, "armor": 60, "mr": 45, "range": 1, "mana_start": 30, "mana_max": 100 },
+      "ability": {
+        "id": "infestation", "name": "Infestation",
+        "text": "Runs through enemies up to {length} hexes in front of him for {damage} physical damage and heals for what he deals.",
+        "values": { "damage": [260, 390, 720], "length": 2 }
+      }
+    },
+    {
+      "id": "ahrim", "name": "Ahrim the Blighted", "category": "follower", "cost": 5,
+      "domains": ["holy_light", "shadow"], "classes": ["mage"], "kin": "undead",
+      "attack_style": "magic",
+      "stats": { "hp": 720, "ad": 108, "as": 560, "windup": 6, "armor": 55, "mr": 55, "range": 4, "mana_start": 40, "mana_max": 120 },
+      "ability": {
+        "id": "blighted_aura", "name": "Blighted Aura",
+        "text": "Blights enemies within {radius} hexes in the tightest group: {damage} magic damage. They deal {weaken_pm%} less damage for {weaken_ticks s}.",
+        "values": { "damage": [280, 420, 980], "radius": 2, "weaken_pm": [250, 300, 450], "weaken_ticks": 100 }
+      }
+    }
+  ]
+}

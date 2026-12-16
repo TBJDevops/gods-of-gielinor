@@ -1,0 +1,885 @@
+{
+  "_comment": "Foes, bosses and helpers of the single-player campaign (data/campaigns). They are creeps: never in a shop, no traits. Their abilities are in Abilities/CampaignAbilities.cs. Ability value arrays are per star. Units with the ability 'fixture' stand still.",
+  "units": [
+    {
+      "id": "camp_wormbrain", "name": "Wormbrain", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "stab",
+      "stats": { "hp": 2300, "ad": 78, "as": 800, "windup": 5, "armor": 25, "mr": 20, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "goblin_gang", "name": "Oi, Get Them!",
+        "text": "Stabs his target for {damage} magic damage and calls a goblin, up to {max} at a time.",
+        "values": { "damage": [40, 80, 168], "count": 1, "max": 3, "minion_hp": [220, 440, 924], "minion_ad": [16, 32, 67] }
+      }
+    },
+    {
+      "id": "camp_zombie", "name": "Zombie", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "claws",
+      "stats": { "hp": 560, "ad": 34, "as": 550, "windup": 7, "armor": 10, "mr": 10, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "grave_claw", "name": "Grave Claw",
+        "text": "Claws its target for {damage} physical damage and heals for {heal_pm%} of it.",
+        "values": { "damage": [60, 120, 252], "heal_pm": 600 }
+      }
+    },
+    {
+      "id": "camp_skeleton", "name": "Skeleton", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 480, "ad": 42, "as": 650, "windup": 5, "armor": 25, "mr": 10, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "bone_cleave", "name": "Bone Cleave",
+        "text": "Slashes everyone next to it for {damage} physical damage.",
+        "values": { "damage": [55, 110, 231] }
+      }
+    },
+    {
+      "id": "camp_ghost", "name": "Ghost", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 400, "ad": 40, "as": 650, "windup": 5, "armor": 35, "mr": 5, "range": 2, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "chilling_touch", "name": "Chilling Touch",
+        "text": "Deals {damage} magic damage to its target, which attacks {slow_pm%} slower for {slow_ticks s}.",
+        "values": { "damage": [70, 140, 294], "slow_pm": 200, "slow_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_melzar", "name": "Melzar the Mad", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 2020, "ad": 72, "as": 600, "windup": 5, "armor": 30, "mr": 35, "range": 3, "mana_start": 20, "mana_max": 60 },
+      "ability": {
+        "id": "melzars_madness", "name": "Cabbages!",
+        "text": "In turn: a Fire Strike for {damage} magic damage that burns for {burn_per_second} a second, or {cabbages} cabbages at random enemies, each dealing {cabbage_damage} physical damage and stunning for {stun_ticks s}.",
+        "values": { "damage": [120, 240, 504], "burn_per_second": [15, 30, 63], "burn_ticks": 80, "cabbages": [3, 4, 5], "cabbage_damage": [40, 80, 168], "stun_ticks": 20 }
+      }
+    },
+    {
+      "id": "camp_animated_armour", "name": "Animated Armour", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 780, "ad": 44, "as": 550, "windup": 7, "armor": 60, "mr": 10, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "shield_bash", "name": "Shield Bash",
+        "text": "Bashes its target for {damage} physical damage and stuns it for {stun_ticks s}.",
+        "values": { "damage": [50, 100, 210], "stun_ticks": 20 }
+      }
+    },
+    {
+      "id": "camp_magic_axe", "name": "Magic Axe", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 420, "ad": 56, "as": 900, "windup": 3, "armor": 20, "mr": 20, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "axe_spin", "name": "Spin",
+        "text": "Spins and cuts everyone next to it for {damage} physical damage.",
+        "values": { "damage": [60, 120, 252] }
+      }
+    },
+    {
+      "id": "camp_chaos_dwarf", "name": "Chaos Dwarf", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "crush",
+      "stats": { "hp": 680, "ad": 50, "as": 600, "windup": 5, "armor": 35, "mr": 15, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "shield_bash", "name": "Headbutt",
+        "text": "Knocks its target for {damage} physical damage and stuns it for {stun_ticks s}.",
+        "values": { "damage": [60, 120, 252], "stun_ticks": 20 }
+      }
+    },
+    {
+      "id": "camp_door_guardian", "name": "The Vault's Guardian", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "crush",
+      "stats": { "hp": 4000, "ad": 117, "as": 420, "windup": 7, "armor": 60, "mr": 40, "range": 1, "mana_start": 0, "mana_max": 80 },
+      "ability": {
+        "id": "stone_guard", "name": "Sealed Stone",
+        "text": "Hits everyone next to it for {damage} physical damage. For {duration s} it takes {reduction_pm%} less damage and everyone within {taunt_radius} hexes must fight it.",
+        "values": { "damage": [80, 160, 336], "reduction_pm": 500, "duration": 60, "taunt_radius": 2, "taunt_ticks": 40 }
+      }
+    },
+    {
+      "id": "camp_pirate", "name": "Pirate", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 560, "ad": 44, "as": 750, "windup": 5, "armor": 20, "mr": 15, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "cutlass_flurry", "name": "Cutlass",
+        "text": "Cuts its target for {damage} physical damage; it bleeds for {bleed_per_second} a second over {bleed_ticks s}.",
+        "values": { "damage": [55, 110, 231], "bleed_per_second": [12, 24, 50], "bleed_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_seagull", "name": "Seagull", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "bite",
+      "stats": { "hp": 260, "ad": 30, "as": 1100, "windup": 3, "armor": 5, "mr": 5, "range": 1, "mana_start": 0, "mana_max": 50 },
+      "ability": {
+        "id": "swoop", "name": "Swoop",
+        "text": "Pecks the weakest enemy for {damage} physical damage.",
+        "values": { "damage": [55, 110, 231] }
+      }
+    },
+    {
+      "id": "camp_pirate_captain", "name": "Pirate Captain", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 1950, "ad": 80, "as": 750, "windup": 5, "armor": 35, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "all_hands", "name": "All Hands!",
+        "text": "Fires a pistol for {damage} magic damage and calls {count} pirates aboard, up to {max} at a time.",
+        "values": { "damage": [90, 180, 378], "count": 2, "max": 4, "minion_hp": [300, 600, 1260], "minion_ad": [24, 48, 100] }
+      }
+    },
+    {
+      "id": "camp_moss_king", "name": "King of the Ruins", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "crush",
+      "stats": { "hp": 3100, "ad": 152, "as": 420, "windup": 7, "armor": 40, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 80 },
+      "ability": {
+        "id": "ogre_slam", "name": "Falling Masonry",
+        "text": "Slams the ground: everyone within {radius} hexes takes {damage} physical damage and is stunned for {stun_ticks s}.",
+        "values": { "damage": [90, 180, 378], "radius": 2, "stun_ticks": 20 }
+      }
+    },
+    {
+      "id": "camp_elvarg", "name": "Elvarg", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "breath",
+      "stats": { "hp": 10800, "ad": 299, "as": 500, "windup": 7, "armor": 55, "mr": 45, "range": 2, "mana_start": 20, "mana_max": 70 },
+      "ability": {
+        "id": "elvargs_breath", "name": "Dragonfire",
+        "text": "Breathes fire in a line: {damage} magic damage and {burn_per_second} a second over {burn_ticks s}. Units next to an anti-dragon shield take a quarter and do not burn.",
+        "values": { "damage": [170, 340, 714], "burn_per_second": [20, 40, 84], "burn_ticks": 80 }
+      }
+    },
+    {
+      "id": "camp_shield_bearer", "name": "Anti-dragon Shield Bearer", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 900, "ad": 30, "as": 550, "windup": 7, "armor": 55, "mr": 45, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "stone_guard", "name": "Behind Me!",
+        "text": "Hits everyone next to him for {damage} physical damage. For {duration s} he takes {reduction_pm%} less damage and they must fight him. Dragonfire spares those next to him.",
+        "values": { "damage": [40, 80, 168], "reduction_pm": 400, "duration": 60, "taunt_radius": 1, "taunt_ticks": 40 }
+      }
+    },
+    {
+      "id": "camp_menaphite", "name": "Menaphite Soldier", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "crush",
+      "stats": { "hp": 720, "ad": 48, "as": 620, "windup": 5, "armor": 35, "mr": 20, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "khopesh_cut", "name": "Desert Discipline",
+        "text": "Strikes its target for {damage} physical damage and sunders {sunder_pm%} of its armor for {sunder_ticks s}.",
+        "values": { "damage": [70, 140, 294], "sunder_pm": 300, "sunder_ticks": 80 }
+      }
+    },
+    {
+      "id": "camp_scarab", "name": "Scarab Swarm", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "bite",
+      "stats": { "hp": 260, "ad": 24, "as": 1200, "windup": 3, "armor": 15, "mr": 5, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "venom_web", "name": "Burrowing Bite",
+        "text": "Bites its target for {damage} physical damage and poisons it for {poison_per_second} a second over {poison_ticks s}.",
+        "values": { "damage": [20, 40, 84], "poison_per_second": [12, 24, 50], "poison_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_scarab_mage", "name": "Scarab Mage", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 520, "ad": 52, "as": 560, "windup": 7, "armor": 20, "mr": 30, "range": 4, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "scarab_call", "name": "Scarab Call",
+        "text": "Hits its target for {damage} magic damage and calls a scarab swarm, up to {max} at a time.",
+        "values": { "damage": [60, 120, 252], "count": 1, "max": 3, "minion_hp": [200, 400, 840], "minion_ad": [18, 36, 75] }
+      }
+    },
+    {
+      "id": "camp_mummy", "name": "Mummy", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 900, "ad": 56, "as": 480, "windup": 7, "armor": 30, "mr": 10, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "grave_claw", "name": "Restless Dead",
+        "text": "Strikes its target for {damage} physical damage and heals for {heal_pm%} of it.",
+        "values": { "damage": [80, 160, 336], "heal_pm": 700 }
+      }
+    },
+    {
+      "id": "camp_jackal", "name": "Jackal", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "bite",
+      "stats": { "hp": 480, "ad": 42, "as": 1000, "windup": 3, "armor": 15, "mr": 15, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "swoop", "name": "Pack Hunt",
+        "text": "Bites the weakest enemy for {damage} physical damage.",
+        "values": { "damage": [70, 140, 294] }
+      }
+    },
+    {
+      "id": "camp_desert_champion", "name": "The Desert's Champion", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 2990, "ad": 114, "as": 620, "windup": 5, "armor": 45, "mr": 40, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "camp_sandstorm", "name": "Sandstorm",
+        "text": "Everyone within {radius} hexes takes {damage} magic damage and deals {weaken_pm%} less damage for {weaken_ticks s}.",
+        "values": { "damage": [90, 180, 378], "radius": 2, "weaken_pm": 250, "weaken_ticks": 80 }
+      }
+    },
+    {
+      "id": "camp_relic_keeper", "name": "Keeper of the Relic", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 2000, "ad": 84, "as": 600, "windup": 5, "armor": 60, "mr": 45, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "camp_shield_wall", "name": "Consecrated Ground",
+        "text": "Shields every ally within {radius} hexes for {shield} over {duration s}.",
+        "values": { "shield": [140, 280, 588], "radius": 2, "duration": 80 }
+      }
+    },
+    {
+      "id": "camp_legionary", "name": "Zarosian Legionary", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 780, "ad": 50, "as": 600, "windup": 5, "armor": 45, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "shield_bash", "name": "Shield Bash",
+        "text": "Bashes its target for {damage} physical damage and stuns it for {stun_ticks s}.",
+        "values": { "damage": [60, 120, 252], "stun_ticks": 20 }
+      }
+    },
+    {
+      "id": "camp_ancient_mage", "name": "Ancient Mage", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 520, "ad": 66, "as": 560, "windup": 7, "armor": 20, "mr": 35, "range": 4, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "shadow_bolt", "name": "Shadow Rush",
+        "text": "Hits {targets} random enemies for {damage} magic damage; they deal {weaken_pm%} less damage for {weaken_ticks s}.",
+        "values": { "damage": [70, 140, 294], "targets": 2, "weaken_pm": 150, "weaken_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_inquisitor", "name": "The Suspicious Commander", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 2300, "ad": 104, "as": 600, "windup": 5, "armor": 50, "mr": 40, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "expose_traitor", "name": "Traitor!",
+        "text": "Points at the healthiest enemy: {damage} magic damage, and it cannot use its ability for {silence_ticks s}.",
+        "values": { "damage": [190, 380, 798], "silence_ticks": 80 }
+      }
+    },
+    {
+      "id": "camp_praetor", "name": "Captain of the Guard", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 2500, "ad": 110, "as": 520, "windup": 7, "armor": 70, "mr": 40, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "forward_march", "name": "Close Ranks",
+        "text": "Every ally within {radius} hexes takes {reduction_pm%} less damage and attacks {attack_speed_pm%} faster for {duration s}.",
+        "values": { "radius": 2, "reduction_pm": 250, "attack_speed_pm": 250, "duration": 80 }
+      }
+    },
+    {
+      "id": "camp_bodyguard", "name": "Bodyguard of Zaros", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 1300, "ad": 92, "as": 560, "windup": 7, "armor": 60, "mr": 45, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "stone_guard", "name": "For the Empty Lord",
+        "text": "Hits everyone next to it for {damage} physical damage. For {duration s} it takes {reduction_pm%} less damage and they must fight it.",
+        "values": { "damage": [70, 140, 294], "reduction_pm": 350, "duration": 60, "taunt_radius": 1, "taunt_ticks": 40 }
+      }
+    },
+    {
+      "id": "camp_shade", "name": "Shade", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 620, "ad": 54, "as": 700, "windup": 5, "armor": 15, "mr": 15, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "chilling_touch", "name": "Touch of the Void",
+        "text": "Deals {damage} magic damage to its target, which attacks {slow_pm%} slower for {slow_ticks s}.",
+        "values": { "damage": [80, 160, 336], "slow_pm": 250, "slow_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_hazeel", "name": "Hazeel", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 1000, "ad": 96, "as": 560, "windup": 7, "armor": 45, "mr": 45, "range": 3, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "guards_prayer", "name": "Hazeel's Rite",
+        "text": "Heals every ally within {radius} hexes for {heal}.",
+        "values": { "radius": 2, "heal": [130, 260, 546] }
+      }
+    },
+    {
+      "id": "camp_zemouregal", "name": "Zemouregal", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 1000, "ad": 104, "as": 560, "windup": 7, "armor": 45, "mr": 45, "range": 3, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "fire_bolt", "name": "Cruelty",
+        "text": "Strikes the largest group for {damage} magic damage and sets it alight for {burn_per_second} a second over {burn_ticks s}.",
+        "values": { "damage": [120, 240, 504], "radius": 1, "burn_per_second": [15, 30, 63], "burn_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_drakan", "name": "Lowerniel Drakan", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "claws",
+      "stats": { "hp": 1250, "ad": 96, "as": 800, "windup": 5, "armor": 45, "mr": 45, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "blood_drain", "name": "Drink Deep",
+        "text": "Drains its target for {damage} magic damage and heals for {heal_pm%} of it.",
+        "values": { "damage": [190, 380, 798], "heal_pm": 1000 }
+      }
+    },
+    {
+      "id": "camp_avernic_demon", "name": "Thammaron's Demon", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "claws",
+      "stats": { "hp": 1250, "ad": 92, "as": 560, "windup": 7, "armor": 40, "mr": 35, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "great_fireball", "name": "Fireball",
+        "text": "Hurls fire at the largest group: {damage} magic damage and {burn_per_second} a second over {burn_ticks s}.",
+        "values": { "damage": [110, 220, 462], "radius": 1, "burn_per_second": [15, 30, 63], "burn_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_cart", "name": "Godsword Cart", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "crush",
+      "stats": { "hp": 2000, "ad": 0, "as": 300, "windup": 7, "armor": 40, "mr": 40, "range": 1, "mana_start": 0, "mana_max": 100 },
+      "ability": {
+        "id": "fixture", "name": "Precious Cargo",
+        "text": "Stands still. If it is destroyed, the fight is lost.",
+        "values": {}
+      }
+    },
+    {
+      "id": "camp_cruor", "name": "Cruor", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 1000, "ad": 84, "as": 600, "windup": 5, "armor": 35, "mr": 45, "range": 4, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "blood_drain", "name": "Blood Barrage",
+        "text": "Drains a group for {damage} magic damage each and heals for {heal_pm%} of it.",
+        "values": { "damage": [90, 180, 378], "radius": 1, "heal_pm": 700 }
+      }
+    },
+    {
+      "id": "camp_glacies", "name": "Glacies", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 1150, "ad": 80, "as": 600, "windup": 5, "armor": 45, "mr": 45, "range": 3, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "ice_shards", "name": "Ice Barrage",
+        "text": "Freezes the largest group for {root_ticks s} and deals {damage} magic damage to it.",
+        "values": { "damage": [80, 160, 336], "radius": 1, "root_ticks": 50 }
+      }
+    },
+    {
+      "id": "camp_umbra", "name": "Umbra", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 950, "ad": 84, "as": 650, "windup": 5, "armor": 35, "mr": 45, "range": 3, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "shadow_bolt", "name": "Shadow Barrage",
+        "text": "Hits {targets} random enemies for {damage} magic damage; they deal {weaken_pm%} less damage for {weaken_ticks s}.",
+        "values": { "damage": [90, 180, 378], "targets": 3, "weaken_pm": 250, "weaken_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_fumus", "name": "Fumus", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 950, "ad": 82, "as": 600, "windup": 5, "armor": 35, "mr": 45, "range": 4, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "fire_bolt", "name": "Smoke Barrage",
+        "text": "Chokes the largest group: {damage} magic damage and {poison_per_second} a second over {poison_ticks s}.",
+        "values": { "damage": [70, 140, 294], "radius": 1, "poison_per_second": [18, 36, 75], "poison_ticks": 80 }
+      }
+    },
+    {
+      "id": "camp_nex", "name": "Nex", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 5250, "ad": 135, "as": 700, "windup": 5, "armor": 60, "mr": 60, "range": 2, "mana_start": 20, "mana_max": 60 },
+      "ability": {
+        "id": "wrath_of_nex", "name": "Ancient Wrath",
+        "text": "Deals {damage} magic damage to the largest group, and more by phase: smoke poisons, shadow weakens, blood heals her, ice freezes, and at the end she heals again. Her death deals {wrath} to everyone within 2 hexes.",
+        "values": { "damage": [110, 220, 462], "poison_per_second": [15, 30, 63], "poison_ticks": 80, "weaken_pm": 300, "weaken_ticks": 60, "root_ticks": 40, "slow_pm": 300, "slow_ticks": 60, "wrath": [120, 240, 504] }
+      }
+    },
+    {
+      "id": "camp_bandit", "name": "Bandit", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 620, "ad": 52, "as": 750, "windup": 5, "armor": 20, "mr": 15, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "cutlass_flurry", "name": "Scimitar Flurry",
+        "text": "Cuts its target for {damage} physical damage; it bleeds for {bleed_per_second} a second over {bleed_ticks s}.",
+        "values": { "damage": [60, 120, 252], "bleed_per_second": [14, 28, 58], "bleed_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_stranger", "name": "The Stranger", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "stab",
+      "stats": { "hp": 2250, "ad": 137, "as": 1000, "windup": 3, "armor": 30, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 50 },
+      "ability": {
+        "id": "poisoned_dagger", "name": "Poisoned Dagger",
+        "text": "Appears next to the weakest enemy, stabs it for {damage} physical damage and poisons it for {poison_per_second} a second over {poison_ticks s}.",
+        "values": { "damage": [150, 300, 630], "poison_per_second": [25, 50, 105], "poison_ticks": 80 }
+      }
+    },
+    {
+      "id": "camp_ghoul", "name": "Ghoul", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "claws",
+      "stats": { "hp": 720, "ad": 52, "as": 700, "windup": 5, "armor": 20, "mr": 10, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "grave_claw", "name": "Feast",
+        "text": "Claws its target for {damage} physical damage and heals for {heal_pm%} of it.",
+        "values": { "damage": [80, 160, 336], "heal_pm": 800 }
+      }
+    },
+    {
+      "id": "camp_bat", "name": "Giant Bat", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "bite",
+      "stats": { "hp": 380, "ad": 40, "as": 1150, "windup": 3, "armor": 10, "mr": 10, "range": 1, "mana_start": 0, "mana_max": 50 },
+      "ability": {
+        "id": "blood_drain", "name": "Bite",
+        "text": "Bites its target for {damage} magic damage and heals for {heal_pm%} of it.",
+        "values": { "damage": [50, 100, 210], "heal_pm": 1000 }
+      }
+    },
+    {
+      "id": "camp_werewolf", "name": "Werewolf", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "claws",
+      "stats": { "hp": 980, "ad": 78, "as": 850, "windup": 3, "armor": 30, "mr": 20, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "cutlass_flurry", "name": "Rend",
+        "text": "Rends its target for {damage} physical damage; it bleeds for {bleed_per_second} a second over {bleed_ticks s}.",
+        "values": { "damage": [80, 160, 336], "bleed_per_second": [20, 40, 84], "bleed_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_dessous", "name": "Dessous", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "claws",
+      "stats": { "hp": 2880, "ad": 121, "as": 1100, "windup": 3, "armor": 35, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 60 },
+      "ability": {
+        "id": "hunt_in_the_dark", "name": "Hssss",
+        "text": "Turns to bats and strikes the weakest enemy for {damage} physical damage, healing for {heal_pm%} of it.",
+        "values": { "damage": [170, 340, 714], "heal_pm": 1000 }
+      }
+    },
+    {
+      "id": "camp_ice_troll", "name": "Ice Troll", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "crush",
+      "stats": { "hp": 1050, "ad": 92, "as": 480, "windup": 7, "armor": 35, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "frost_bite", "name": "Frozen Club",
+        "text": "Hits its target for {damage} physical damage; it attacks {slow_pm%} slower for {slow_ticks s}.",
+        "values": { "damage": [90, 180, 378], "slow_pm": 300, "slow_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_ice_wolf", "name": "Ice Wolf", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "bite",
+      "stats": { "hp": 620, "ad": 62, "as": 950, "windup": 3, "armor": 20, "mr": 20, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "frost_bite", "name": "Frost Bite",
+        "text": "Bites its target for {damage} physical damage; it attacks {slow_pm%} slower for {slow_ticks s}.",
+        "values": { "damage": [70, 140, 294], "slow_pm": 200, "slow_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_ice_warrior", "name": "Ice Warrior", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 900, "ad": 66, "as": 600, "windup": 5, "armor": 50, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "ice_shards", "name": "Shards",
+        "text": "Ice bursts around the largest group: {damage} magic damage and frozen for {root_ticks s}.",
+        "values": { "damage": [50, 100, 210], "radius": 1, "root_ticks": 30 }
+      }
+    },
+    {
+      "id": "camp_kamil", "name": "Kamil", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 3380, "ad": 121, "as": 700, "windup": 5, "armor": 50, "mr": 50, "range": 1, "mana_start": 20, "mana_max": 60 },
+      "ability": {
+        "id": "kamils_ice", "name": "Saradomin Will Not Help You",
+        "text": "Freezes the healthiest enemy and those next to it for {stun_ticks s} and deals {damage} magic damage.",
+        "values": { "damage": [120, 240, 504], "radius": 1, "stun_ticks": 40 }
+      }
+    },
+    {
+      "id": "camp_pyrefiend", "name": "Pyrefiend", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 760, "ad": 62, "as": 620, "windup": 5, "armor": 20, "mr": 30, "range": 2, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "cinder_breath", "name": "Cinders",
+        "text": "Burns its target for {damage} magic damage and {burn_per_second} a second over {burn_ticks s}.",
+        "values": { "damage": [70, 140, 294], "burn_per_second": [20, 40, 84], "burn_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_dust_devil", "name": "Dust Devil", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 980, "ad": 70, "as": 580, "windup": 7, "armor": 30, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "choking_dust", "name": "Choking Dust",
+        "text": "Everyone next to it takes {damage} magic damage and deals {weaken_pm%} less damage for {weaken_ticks s}.",
+        "values": { "damage": [80, 160, 336], "weaken_pm": 200, "weaken_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_fareed", "name": "Fareed", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 3380, "ad": 128, "as": 720, "windup": 5, "armor": 45, "mr": 45, "range": 1, "mana_start": 20, "mana_max": 60 },
+      "ability": {
+        "id": "fareeds_fire", "name": "Burning Grip",
+        "text": "Burns the {targets} nearest enemies for {damage} magic damage. The heat makes them drop their weapons: {weaken_pm%} less damage for {weaken_ticks s}.",
+        "values": { "damage": [130, 260, 546], "targets": 3, "weaken_pm": 500, "weaken_ticks": 70 }
+      }
+    },
+    {
+      "id": "camp_torch", "name": "Standing Torch", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 700, "ad": 0, "as": 300, "windup": 7, "armor": 30, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 100 },
+      "ability": {
+        "id": "fixture", "name": "Keep It Lit",
+        "text": "Stands still. While it is out, the smoke chokes your units.",
+        "values": {}
+      }
+    },
+    {
+      "id": "camp_brazier", "name": "Brazier", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 900, "ad": 0, "as": 300, "windup": 7, "armor": 40, "mr": 40, "range": 1, "mana_start": 0, "mana_max": 100 },
+      "ability": {
+        "id": "fixture", "name": "Warmth",
+        "text": "Stands still. Units next to it do not feel the ice.",
+        "values": {}
+      }
+    },
+    {
+      "id": "camp_giant_skeleton", "name": "Giant Skeleton", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 1200, "ad": 88, "as": 520, "windup": 7, "armor": 40, "mr": 15, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "bone_cleave", "name": "Sweep",
+        "text": "Slashes everyone next to it for {damage} physical damage.",
+        "values": { "damage": [100, 200, 420] }
+      }
+    },
+    {
+      "id": "camp_shadow_hound", "name": "Shadow Hound", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "bite",
+      "stats": { "hp": 620, "ad": 72, "as": 1000, "windup": 3, "armor": 20, "mr": 20, "range": 1, "mana_start": 0, "mana_max": 50 },
+      "ability": {
+        "id": "swoop", "name": "From the Dark",
+        "text": "Bites the weakest enemy for {damage} physical damage.",
+        "values": { "damage": [110, 220, 462] }
+      }
+    },
+    {
+      "id": "camp_shadow_spider", "name": "Shadow Spider", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "bite",
+      "stats": { "hp": 560, "ad": 58, "as": 850, "windup": 3, "armor": 20, "mr": 20, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "venom_web", "name": "Venom Web",
+        "text": "Bites for {damage} physical damage, roots for {root_ticks s} and poisons for {poison_per_second} a second over {poison_ticks s}.",
+        "values": { "damage": [40, 80, 168], "root_ticks": 30, "poison_per_second": [18, 36, 75], "poison_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_damis", "name": "Damis", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 2380, "ad": 120, "as": 750, "windup": 5, "armor": 40, "mr": 45, "range": 1, "mana_start": 20, "mana_max": 60 },
+      "ability": {
+        "id": "damis_shadow", "name": "Creeping Shadow",
+        "text": "Strikes the strongest attacker for {damage} magic damage. When he falls, his true form rises with {second_hp_pm%} of his health.",
+        "values": { "damage": [120, 240, 504], "second_hp_pm": 1200 }
+      }
+    },
+    {
+      "id": "camp_damis_shadow", "name": "Damis, Unbound", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 2800, "ad": 144, "as": 1000, "windup": 3, "armor": 50, "mr": 50, "range": 1, "mana_start": 0, "mana_max": 50 },
+      "ability": {
+        "id": "damis_shadow", "name": "Drain the Faithful",
+        "text": "Strikes the strongest attacker for {damage} magic damage and drains {mana_drain} of its mana.",
+        "values": { "damage": [140, 280, 588], "mana_drain": 40 }
+      }
+    },
+    {
+      "id": "camp_fire_warrior", "name": "Fire Warrior of Lesarkus", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 4370, "ad": 133, "as": 600, "windup": 5, "armor": 45, "mr": 40, "range": 2, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "wall_of_flame", "name": "Wall of Fire",
+        "text": "Everyone within {radius} hexes takes {damage} magic damage and burns for {burn_per_second} a second over {burn_ticks s}.",
+        "values": { "damage": [100, 200, 420], "radius": 2, "burn_per_second": [20, 40, 84], "burn_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_guardian", "name": "Guardian of Armadyl", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 1050, "ad": 46, "as": 650, "windup": 5, "armor": 45, "mr": 35, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "guards_prayer", "name": "Old Promise",
+        "text": "Heals every ally within {radius} hex for {heal}.",
+        "values": { "radius": 1, "heal": [70, 140, 294] }
+      }
+    },
+    {
+      "id": "camp_mercenary", "name": "Mercenary", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 780, "ad": 60, "as": 680, "windup": 5, "armor": 35, "mr": 20, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "khopesh_cut", "name": "Dirty Trick",
+        "text": "Strikes its target for {damage} physical damage and sunders {sunder_pm%} of its armor for {sunder_ticks s}.",
+        "values": { "damage": [80, 160, 336], "sunder_pm": 300, "sunder_ticks": 80 }
+      }
+    },
+    {
+      "id": "camp_assassin", "name": "Assassin", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "stab",
+      "stats": { "hp": 720, "ad": 84, "as": 950, "windup": 3, "armor": 25, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 50 },
+      "ability": {
+        "id": "poisoned_dagger", "name": "Druid in Disguise",
+        "text": "Appears next to the weakest enemy, stabs it for {damage} physical damage and poisons it for {poison_per_second} a second over {poison_ticks s}.",
+        "values": { "damage": [90, 180, 378], "poison_per_second": [15, 30, 63], "poison_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_lucien", "name": "Lucien", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 4480, "ad": 156, "as": 600, "windup": 5, "armor": 50, "mr": 50, "range": 3, "mana_start": 20, "mana_max": 70 },
+      "ability": {
+        "id": "stolen_staff", "name": "Stolen Power",
+        "text": "Lightning leaps between up to {jumps} enemies, starting at {damage} magic damage. Whoever is close is thrown back.",
+        "values": { "damage": [150, 300, 630], "jumps": [3, 4, 6] }
+      }
+    },
+    {
+      "id": "camp_lucien_staff", "name": "Lucien, Bearer of the Staff", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 9000, "ad": 200, "as": 700, "windup": 5, "armor": 90, "mr": 90, "range": 4, "mana_start": 20, "mana_max": 50 },
+      "ability": {
+        "id": "stolen_staff", "name": "Staff of Armadyl",
+        "text": "Lightning leaps between up to {jumps} enemies, starting at {damage} magic damage. Whoever is close is thrown back.",
+        "values": { "damage": [180, 360, 756], "jumps": [4, 5, 6] }
+      }
+    },
+    {
+      "id": "camp_khazard_guard", "name": "Elite Khazard Guard", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 900, "ad": 70, "as": 620, "windup": 5, "armor": 50, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "shield_bash", "name": "Pommel Strike",
+        "text": "Hits its target for {damage} physical damage and stuns it for {stun_ticks s}.",
+        "values": { "damage": [80, 160, 336], "stun_ticks": 20 }
+      }
+    },
+    {
+      "id": "camp_khazard_bowman", "name": "Elite Khazard Guard", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "bow",
+      "stats": { "hp": 560, "ad": 66, "as": 750, "windup": 5, "armor": 25, "mr": 20, "range": 4, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "camp_long_shot", "name": "Aimed Shot",
+        "text": "Shoots the farthest enemy for {damage} physical damage.",
+        "values": { "damage": [130, 260, 546] }
+      }
+    },
+    {
+      "id": "camp_darve", "name": "Darve", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 2600, "ad": 120, "as": 650, "windup": 5, "armor": 60, "mr": 40, "range": 1, "mana_start": 20, "mana_max": 70 },
+      "ability": {
+        "id": "forward_march", "name": "Company, Advance!",
+        "text": "Every ally within {radius} hexes takes {reduction_pm%} less damage and attacks {attack_speed_pm%} faster for {duration s}.",
+        "values": { "radius": 3, "reduction_pm": 200, "attack_speed_pm": 350, "duration": 80 }
+      }
+    },
+    {
+      "id": "camp_elite_knight", "name": "Elite Black Knight", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 1250, "ad": 88, "as": 560, "windup": 7, "armor": 65, "mr": 35, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "shield_bash", "name": "Black Guard",
+        "text": "Bashes its target for {damage} physical damage and stuns it for {stun_ticks s}.",
+        "values": { "damage": [100, 200, 420], "stun_ticks": 25 }
+      }
+    },
+    {
+      "id": "camp_elite_ranger", "name": "Elite Dark Ranger", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "bow",
+      "stats": { "hp": 700, "ad": 80, "as": 800, "windup": 5, "armor": 30, "mr": 30, "range": 4, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "camp_long_shot", "name": "Into the Back Row",
+        "text": "Shoots the farthest enemy for {damage} physical damage.",
+        "values": { "damage": [160, 320, 672] }
+      }
+    },
+    {
+      "id": "camp_elite_mage", "name": "Elite Dark Mage", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 660, "ad": 86, "as": 600, "windup": 5, "armor": 25, "mr": 40, "range": 4, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "fire_bolt", "name": "Dark Flames",
+        "text": "Strikes the largest group for {damage} magic damage and sets it alight for {burn_per_second} a second over {burn_ticks s}.",
+        "values": { "damage": [90, 180, 378], "radius": 1, "burn_per_second": [15, 30, 63], "burn_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_surok", "name": "Surok Magis", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 3250, "ad": 149, "as": 620, "windup": 5, "armor": 40, "mr": 60, "range": 4, "mana_start": 20, "mana_max": 60 },
+      "ability": {
+        "id": "fire_surge", "name": "Fire Surge",
+        "text": "Deals {damage} magic damage to the largest group and burns it for {burn_per_second} a second over {burn_ticks s}. Every third time he drags your farthest unit to him.",
+        "values": { "damage": [150, 300, 630], "burn_per_second": [20, 40, 84], "burn_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_undead_hero", "name": "Undead Hero", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 1050, "ad": 84, "as": 700, "windup": 5, "armor": 40, "mr": 20, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "bone_cleave", "name": "Remembered Skill",
+        "text": "Slashes everyone next to it for {damage} physical damage.",
+        "values": { "damage": [100, 200, 420] }
+      }
+    },
+    {
+      "id": "camp_undead_mage", "name": "Undead Mage", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 680, "ad": 80, "as": 620, "windup": 5, "armor": 20, "mr": 35, "range": 4, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "shadow_bolt", "name": "Remembered Spell",
+        "text": "Hits {targets} random enemies for {damage} magic damage; they deal {weaken_pm%} less damage for {weaken_ticks s}.",
+        "values": { "damage": [80, 160, 336], "targets": 2, "weaken_pm": 150, "weaken_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_duradel", "name": "Duradel", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "slash",
+      "stats": { "hp": 1500, "ad": 96, "as": 800, "windup": 5, "armor": 45, "mr": 40, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "camp_long_shot", "name": "Slayer's Dart",
+        "text": "Throws a dart at the farthest enemy for {damage} physical damage.",
+        "values": { "damage": [220, 440, 924] }
+      }
+    },
+    {
+      "id": "camp_cyrisus", "name": "Cyrisus", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "stab",
+      "stats": { "hp": 1500, "ad": 84, "as": 700, "windup": 5, "armor": 55, "mr": 40, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "stone_guard", "name": "No Longer Afraid",
+        "text": "Hits everyone next to him for {damage} physical damage. For {duration s} he takes {reduction_pm%} less damage and they must fight him.",
+        "values": { "damage": [70, 140, 294], "reduction_pm": 400, "duration": 60, "taunt_radius": 1, "taunt_ticks": 40 }
+      }
+    },
+    {
+      "id": "camp_ghommal", "name": "Ghommal", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "crush",
+      "stats": { "hp": 1900, "ad": 130, "as": 480, "windup": 7, "armor": 45, "mr": 35, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "ogre_slam", "name": "Ghommal Smash",
+        "text": "Slams the ground: everyone within {radius} hex takes {damage} physical damage and is stunned for {stun_ticks s}.",
+        "values": { "damage": [110, 220, 462], "radius": 1, "stun_ticks": 20 }
+      }
+    },
+    {
+      "id": "camp_sloane", "name": "Sloane", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "crush",
+      "stats": { "hp": 1400, "ad": 120, "as": 600, "windup": 5, "armor": 35, "mr": 35, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "axe_spin", "name": "Sweeping Maul",
+        "text": "Strikes everyone next to her for {damage} physical damage.",
+        "values": { "damage": [150, 300, 630] }
+      }
+    },
+    {
+      "id": "camp_idria", "name": "Idria", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 1100, "ad": 88, "as": 620, "windup": 5, "armor": 35, "mr": 45, "range": 4, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "guards_prayer", "name": "Leader's Blessing",
+        "text": "Heals every ally within {radius} hexes for {heal}.",
+        "values": { "radius": 2, "heal": [120, 240, 504] }
+      }
+    },
+    {
+      "id": "camp_balance_elemental", "name": "Balance Elemental", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 7560, "ad": 217, "as": 620, "windup": 5, "armor": 55, "mr": 55, "range": 2, "mana_start": 20, "mana_max": 60 },
+      "ability": {
+        "id": "shifting_balance", "name": "Shifting Balance",
+        "text": "In turn: a blow to everyone next to it, shots at {targets} enemies starting with the farthest, or magic on the largest group, each for {damage}. While it changes ({duration s}) it takes {reduction_pm%} less damage.",
+        "values": { "damage": [130, 260, 546], "targets": 3, "reduction_pm": 400, "duration": 50, "slow_pm": 250, "slow_ticks": 60 }
+      }
+    },
+    {
+      "id": "camp_tormented_demon", "name": "Tormented Demon", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "claws",
+      "stats": { "hp": 4500, "ad": 175, "as": 600, "windup": 5, "armor": 50, "mr": 50, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "tormented_blast", "name": "Tormented Blast",
+        "text": "Hits {targets} random enemies and those next to them for {damage} magic damage and burns them for {burn_per_second} a second over {burn_ticks s}.",
+        "values": { "damage": [90, 180, 378], "targets": 2, "radius": 1, "burn_per_second": [15, 30, 63], "burn_ticks": 60 }
+      }
+    }
+  ]
+}

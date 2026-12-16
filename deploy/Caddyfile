@@ -1,0 +1,30 @@
+# The only thing players can reach: TLS on 443 (Caddy gets and renews the certificate by itself).
+# After a change: systemctl restart caddy (reload needs the admin port, which is off).
+# DOMAIN and UPSTREAM come from the environment. UPSTREAM is the platform's host: 127.0.0.1 on a plain VPS.
+{
+	# Caddy's admin port has no login: any program on this machine could redirect players with it.
+	admin off
+}
+
+{$DOMAIN} {
+	# A match: /m/<port>/ws goes to that port of this machine, and nothing but match ports (5200-5299) and the socket.
+	# Keep the range equal to Platform__MatchPortMin and Platform__MatchPortMax.
+	@match path_regexp port ^/m/(52[0-9][0-9])/ws$
+	handle @match {
+		rewrite * /ws
+		reverse_proxy {$UPSTREAM:127.0.0.1}:{re.port.1}
+	}
+
+	# The platform's public API. The internal port (5101) is never proxied.
+	@api path /v1/* /healthz
+	handle @api {
+		request_body {
+			max_size 16KB
+		}
+		reverse_proxy {$UPSTREAM:127.0.0.1}:5100
+	}
+
+	handle {
+		respond 404
+	}
+}

@@ -1,0 +1,112 @@
+/* The website of Gods of Gielinor. Colours and fonts: brand/README.md */
+@font-face { font-family: Quill; src: url(fonts/quill.ttf); font-display: swap; }
+:root {
+  --night: #0e0b08; --earth: #1c1711; --stone: #3e3529; --edge: #7a6a50; --gold: #ff981f; --yellow: #ffe030; --text: #ddd3c2; --quiet: #a99c86;
+  --god: 255 152 31;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; background: var(--night); }
+body { margin: 0; color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+img { max-width: 100%; display: block; }
+a { color: var(--yellow); }
+h1, h2, h3, p { margin: 0; }
+h2 { font: 400 clamp(32px, 5vw, 48px)/1.1 Quill, Georgia, serif; color: var(--gold); text-shadow: 2px 2px 0 #000; text-align: center; -webkit-font-smoothing: none; }
+h3 { font: 400 24px/1.2 Quill, Georgia, serif; color: var(--yellow); text-shadow: 1px 1px 0 #000; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 10px; top: 10px; z-index: 20; background: #000; padding: 8px; }
+.wide { width: min(1120px, 100% - 40px); margin: 0 auto; }
+.lead { max-width: 680px; margin: 14px auto 34px; text-align: center; color: var(--text); }
+section { padding: 84px 0; position: relative; }
+.band { background: var(--earth); border-block: 1px solid #000; box-shadow: inset 0 1px 0 #3a3024, inset 0 -1px 0 #3a3024; }
+
+/* ---------- top ---------- */
+header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 8px max(16px, calc(50% - 600px)); background: #120e0af2; border-bottom: 2px solid #000; box-shadow: 0 1px 0 #3a3024; }
+.home { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 22px Quill, Georgia, serif; color: var(--gold); text-shadow: 1px 1px 0 #000; white-space: nowrap; }
+nav { display: flex; gap: 4px; margin: 0 auto; }
+nav a { color: var(--text); text-decoration: none; padding: 8px 12px; font-size: 16px; }
+nav a:hover { color: var(--yellow); }
+
+/* The game's stone button */
+.stone { display: inline-block; text-decoration: none; text-align: center; cursor: pointer; font: 22px Quill, Georgia, serif; color: var(--gold); text-shadow: 1px 1px 0 #000; padding: 10px 24px;
+  background: linear-gradient(#57503f, #463f31 55%, #3b3529); border: 2px solid #0d0a07; box-shadow: inset 0 0 0 1px var(--edge), inset 0 0 14px #0006, 0 2px 0 #0008; }
+.stone:hover { color: #fff; background: linear-gradient(#665e4b, #534b3b 55%, #463f31); }
+.stone.small { font-size: 19px; padding: 5px 16px; }
+
+/* ---------- hero ---------- */
+.hero { min-height: min(92vh, 860px); padding: 40px 20px 60px; display: flex; justify-content: center; text-align: center;
+  background: linear-gradient(#0e0b0800 55%, var(--night) 99%), url(img/hero.jpg) 50% 62% / cover no-repeat, var(--night); }
+.hero > div { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.hero h1 img { width: min(86vw, 500px); height: auto; filter: drop-shadow(0 4px 18px #000); }
+.pitch { font: clamp(21px, 2.6vw, 28px) Quill, Georgia, serif; color: #fff; text-shadow: 2px 2px 0 #000, 0 0 12px #000; margin-top: auto; padding-top: 260px; }
+.play { margin: 18px 0 14px; padding: 20px clamp(26px, 6vw, 62px); text-decoration: none; font: clamp(26px, 4vw, 36px) Quill, Georgia, serif; color: var(--yellow); text-shadow: 2px 2px 0 #000;
+  background: radial-gradient(ellipse at top, #a3260e, #6d1206 70%, #4b0c04); border: 3px solid #160301; outline: 2px solid #d79a35; outline-offset: -1px;
+  box-shadow: inset 0 0 0 3px #d79a35, inset 0 0 0 5px #3b0a03, inset 0 0 30px #0007, 0 0 34px #ff5a1f55, 0 6px 22px #000; transition: filter .15s, transform .15s; }
+.play:hover { filter: brightness(1.2); transform: translateY(-2px); }
+.also { text-shadow: 1px 1px 0 #000, 0 0 8px #000; } .quiet { color: var(--quiet); font-size: 15px; }
+#online { margin-top: 12px; color: #6fe36f; text-shadow: 1px 1px 0 #000; }
+#online::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: currentColor; margin-right: 8px; }
+
+/* ---------- pictures and steps ---------- */
+.frame { border: 3px solid #0a0806; outline: 1px solid var(--edge); box-shadow: 0 0 0 7px var(--stone), 0 0 0 8px #0a0806, 0 12px 40px #000a; margin: 8px; }
+.frame img, .frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 24px 4px 0; }
+.thumbs button { padding: 0; border: 2px solid #000; outline: 1px solid var(--stone); background: none; cursor: pointer; opacity: .6; }
+.thumbs button:hover, .thumbs [aria-pressed=true] { opacity: 1; outline: 2px solid var(--gold); }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+.steps li { counter-increment: s; } .steps h3::before { content: counter(s) ". "; color: var(--gold); } .steps p { margin-top: 6px; }
+
+/* ---------- gods ---------- */
+.gods { background: linear-gradient(#0e0b08c0, #0e0b0870 40%, var(--night)), var(--art, none) 50% 45% / cover no-repeat; transition: background-image .4s; }
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 28px 0 34px; }
+.tabs button { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 112px; padding: 10px 4px 6px; background: #17120dcc; border: 2px solid #000; box-shadow: inset 0 0 0 1px #4a3f30; color: var(--text); font: 19px Quill, Georgia, serif; cursor: pointer; }
+.tabs img { width: 60px; height: 60px; object-fit: contain; }
+.tabs [aria-selected=true] { color: rgb(var(--god)); box-shadow: inset 0 0 0 2px rgb(var(--god)), 0 0 24px rgb(var(--god) / .35); }
+#god .about { max-width: 640px; margin: 0 auto 30px; text-align: center; text-shadow: 0 0 10px #000, 1px 1px 0 #000; }
+#god .about h3 { font-size: 34px; color: rgb(var(--god)); } #god .about b { color: rgb(var(--god)); font-weight: 600; }
+.cards { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+.card { position: relative; border: 2px solid #000; box-shadow: inset 0 0 0 1px rgb(var(--god) / .7); background: radial-gradient(circle at 50% 40%, rgb(var(--god) / .42), #14100b 78%); transition: transform .15s; text-align: center; }
+.card:hover { transform: translateY(-6px); }
+.card img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; padding: 8px 4px 0; }
+.card span { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 3px 4px; font: 17px/1.05 Quill, Georgia, serif; color: #fff; background: #0c0906d0; }
+.card i { position: absolute; top: 6px; right: 6px; min-width: 24px; padding: 0 5px; font: 18px/24px Quill, Georgia, serif; color: #3b2400; background: radial-gradient(circle at 35% 30%, #ffe98a, #e0a11b 70%); border-radius: 12px; border: 1px solid #000; }
+
+/* ---------- champions, boards, stories ---------- */
+.champions { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; text-align: center; font-size: 15.5px; line-height: 1.45; }
+.champions img { height: 220px; width: 100%; object-fit: contain; filter: drop-shadow(0 8px 10px #000a); margin-bottom: 10px; }
+.champions p { margin-top: 4px; }
+.strip { display: flex; gap: 16px; overflow-x: auto; padding: 6px max(20px, calc(50% - 560px)) 20px; scroll-snap-type: x proximity; scrollbar-color: var(--edge) #14100b; }
+.strip figure { flex: 0 0 min(78vw, 460px); margin: 0; scroll-snap-align: center; border: 2px solid #000; outline: 1px solid var(--edge); background: #14100b; }
+.strip img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+.strip figcaption { display: flex; justify-content: space-between; gap: 10px; padding: 8px 14px; font: 20px Quill, Georgia, serif; color: var(--yellow); }
+.strip small { color: var(--quiet); font: 15px/1.7 "Segoe UI", system-ui, sans-serif; }
+.stories { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.stories article { grid-column: span 2; min-height: 290px; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; border: 2px solid #000; outline: 1px solid var(--edge);
+  background: linear-gradient(#0000 25%, #0c0906e8 72%), var(--art) center / cover; }
+.stories article:nth-child(n+4) { grid-column: span 3; }
+.stories p { margin-top: 6px; text-shadow: 1px 1px 2px #000; }
+
+/* ---------- ranks, news, end ---------- */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.two h2 { text-align: left; margin-bottom: 18px; } .two p + p { margin-top: 14px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px !important; }
+.panel { background: var(--stone); border: 3px solid #0a0806; outline: 1px solid var(--edge); padding: 22px 26px 26px; box-shadow: inset 0 0 40px #0005; }
+.panel h3 { text-align: center; margin-bottom: 14px; }
+table { width: 100%; border-collapse: collapse; } th { text-align: left; color: var(--gold); font-weight: 600; } th, td { padding: 6px 8px; } tbody tr:nth-child(odd) { background: #0003; } td:first-child { color: var(--yellow); }
+.news { display: grid; grid-template-columns: 340px 1fr; gap: 28px; align-items: center; margin-top: 34px; }
+.news img { border: 2px solid #000; outline: 1px solid var(--edge); aspect-ratio: 16 / 9; object-fit: cover; }
+.news time { color: var(--quiet); font-size: 15px; } .news p { margin-top: 6px; }
+footer { padding: 34px 0 50px; text-align: center; color: var(--quiet); font-size: 14.5px; } footer p + p { margin: 12px auto 0; max-width: 720px; } footer a { margin: 0 10px; }
+.text { max-width: 720px; } .text h2 { text-align: left; font-size: 34px; margin: 34px 0 8px; } .text h1 { font: 44px Quill, Georgia, serif; color: var(--gold); } .text p + p { margin-top: 10px; }
+
+@media (max-width: 980px) {
+  nav { display: none; } .home { margin-right: auto; }
+  .cards { grid-template-columns: repeat(4, 1fr); } .champions { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } .two { grid-template-columns: 1fr; }
+  .stories article, .stories article:nth-child(n+4) { grid-column: span 3; } .stories article:last-child { grid-column: span 6; }
+}
+@media (max-width: 620px) {
+  body { font-size: 16px; } section { padding: 58px 0; } .home span { display: none; }
+  .hero { min-height: 640px; background-size: auto 100%, auto 78%, auto; background-position: 0 0, 50% 0, 0 0; }
+  .tabs { gap: 6px; } .tabs button { width: 31%; } .stories article, .stories article:nth-child(n) { grid-column: span 6; min-height: 230px; } .news { grid-template-columns: 1fr; gap: 14px; } .champions { grid-template-columns: 1fr 1fr; } .champions img { height: 170px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

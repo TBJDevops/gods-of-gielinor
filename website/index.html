@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gods of Gielinor: a free Old School RuneScape auto battler</title>
+<meta name="description" content="Pick a god, raise an army and outlast seven rivals. A free fan-made auto battler set in Old School RuneScape's Gielinor. Play in your browser or on Windows.">
+<meta name="theme-color" content="#14100b">
+<meta property="og:title" content="Gods of Gielinor">
+<meta property="og:description" content="Pick a god. Raise an army. Outlast seven rivals. Free, in your browser or on Windows.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/quill.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header>
+  <a class="home" href="#top"><img src="img/icon.png" alt="" width="36" height="36"><span>Gods of Gielinor</span></a>
+  <nav aria-label="Main">
+    <a href="#how">How to play</a>
+    <a href="#gods">Gods</a>
+    <a href="#boards">Boards</a>
+    <a href="#campaign">Campaign</a>
+    <a href="#ranks">Ranks</a>
+    <a href="#news">News</a>
+  </nav>
+  <a class="stone small" data-link="discord" hidden>Discord</a>
+  <a class="stone small" data-link="play" href="play/">Play</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div>
+    <h1><img src="img/logo.png" alt="Gods of Gielinor" width="900" height="326"></h1>
+    <p class="pitch">Pick a god. Raise an army. Outlast seven rivals.</p>
+    <a class="play" data-link="play" href="play/">Play in your browser</a>
+    <p class="also"><a data-link="windows" hidden>Download for Windows</a> <span id="soon" hidden>The Windows version is coming soon</span></p>
+    <p class="also quiet">Free. No ads, nothing to buy. Also on phone and tablet.</p>
+    <p id="online" hidden></p>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wide">
+    <h2>An auto battler in Gielinor</h2>
+    <p class="lead">Eight players each build an army between rounds, and the armies fight on their own. Whoever still stands at the end wins. A game takes about half an hour.</p>
+    <div class="frame"><video id="film" src="trailer.mp4" poster="img/key.jpg" controls preload="none" playsinline></video><img id="shot" src="img/play/1.jpg" alt="" width="1600" height="900" hidden></div>
+    <div class="thumbs" role="group" aria-label="Pictures of the game">
+      <button aria-pressed="true" data-film><img src="img/key.jpg" alt="Show the trailer" loading="lazy"></button>
+      <button aria-pressed="false" data-alt="A fight on the board, with the shop below it"><img src="img/play/1.jpg" alt="Show picture 1" loading="lazy"></button>
+      <button aria-pressed="false" data-alt="Choosing the patron god"><img src="img/play/2.jpg" alt="Show picture 2" loading="lazy"></button>
+      <button aria-pressed="false" data-alt="Placing units before a fight"><img src="img/play/3.jpg" alt="Show picture 3" loading="lazy"></button>
+      <button aria-pressed="false" data-alt="A late fight with many units"><img src="img/play/4.jpg" alt="Show picture 4" loading="lazy"></button>
+    </div>
+    <ol class="steps">
+      <li><h3>Choose your god</h3><p>Your patron decides which followers come to your shop, and gives a power to every fight.</p></li>
+      <li><h3>Build the army</h3><p>Buy units, merge three into a stronger one, and combine what they share: class, kin, home.</p></li>
+      <li><h3>Take a champion</h3><p>In the second stage one of two champions joins you, with a second god and followers of their own.</p></li>
+      <li><h3>Outlast the rest</h3><p>Forge items, beat bosses and place your units well. Losing costs health; at zero you are out.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="gods" class="gods">
+  <div class="wide">
+    <h2>Five gods want you</h2>
+    <div class="tabs" role="tablist" aria-label="Gods"></div>
+    <div id="god" role="tabpanel" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="band" id="champions">
+  <div class="wide">
+    <h2>Champions link two gods</h2>
+    <p class="lead">A champion fights in your army, climbs from novice to master, and opens a second god's followers to you.</p>
+    <ul class="champions">
+      <li><img src="img/units/vannaka.webp" alt="" loading="lazy"><h3>Vannaka</h3><p>Saradomin and Zamorak. Grows with every Slayer task you complete.</p></li>
+      <li><img src="img/units/general_khazard.webp" alt="" loading="lazy"><h3>General Khazard</h3><p>Zamorak and Bandos. Challenges the biggest enemy to a duel.</p></li>
+      <li><img src="img/units/commander_montai.webp" alt="" loading="lazy"><h3>Commander Montai</h3><p>Bandos and Armadyl. Brings a ballista, and points it at whoever feels safest.</p></li>
+      <li><img src="img/units/lucien.webp" alt="" loading="lazy"><h3>Lucien</h3><p>Armadyl and Zaros. Grows stronger with every enemy your army kills.</p></li>
+      <li><img src="img/units/dharok.webp" alt="" loading="lazy"><h3>Dharok the Wretched</h3><p>Zaros and Saradomin. Every few fights, a follower joins him for free.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="boards">
+  <div class="wide">
+    <h2>Thirteen places to fight</h2>
+    <p class="lead">Every game earns points. Spend them on boards and avatars, and win the last five boards in the campaign. They change how the game looks and never who wins.</p>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Boards"></div>
+</section>
+
+<section class="band" id="campaign">
+  <div class="wide">
+    <h2>Five stories to play alone</h2>
+    <p class="lead">Thirty chapters with their own bosses, twists and rewards. No internet needed in the Windows version.</p>
+    <div class="stories">
+      <article style="--art:url(img/boards/crandor_dungeon.jpg)"><h3>The Dragon of Crandor</h3><p>Elvarg burned a city. Its survivors tore up the only safe map, so that nobody would ever go back. Somebody has to.</p></article>
+      <article style="--art:url(img/boards/ancient_pyramid.jpg)"><h3>The Diamonds of Azzanadra</h3><p>A forgotten god's high priest lies under a pyramid, behind four diamonds and four killers.</p></article>
+      <article style="--art:url(img/boards/stone_of_jas.jpg)"><h3>While the World Sleeps</h3><p>The god of balance sleeps. Then a man with no eyelashes offers you money for a staff.</p></article>
+      <article style="--art:url(img/boards/ancient_prison.jpg)"><h3>The Frozen Door</h3><p>The people who locked it told nobody why. So, naturally, somebody opened it.</p></article>
+      <article style="--art:url(img/boards/senntisten_ruins.jpg)"><h3>The Empty Lord</h3><p>Zaros rules the greatest empire the world has known. One of his generals has had enough.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="ranks">
+  <div class="wide two">
+    <div>
+      <h2>Play with friends, or climb</h2>
+      <p>Make an account in the game, add your friends and invite them to a party of up to eight. Search together, or start a private game where bots fill the empty seats.</p>
+      <p>Ranked games match you with players of your strength. Every place counts, so a fourth can still take you up.</p>
+      <p class="buttons"><a class="stone" data-link="play" href="play/">Find a game</a> <a class="stone" data-link="discord" hidden>Join the Discord</a></p>
+    </div>
+    <div class="panel">
+      <h3>Best players</h3>
+      <table id="top10" hidden><thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Rating</th><th scope="col">Wins</th></tr></thead><tbody></tbody></table>
+      <p id="notop">Nobody has played a ranked game yet. The first name here could be yours.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="news">
+  <div class="wide">
+    <h2>News</h2>
+    <!-- Copy an article for every new entry, newest first. -->
+    <article class="news">
+      <img src="img/share.jpg" alt="" loading="lazy">
+      <div>
+        <time datetime="2026-12-16">16 December 2026</time>
+        <h3>Accounts, friends and ranks</h3>
+        <p>You can now make an account, add friends, talk, form parties and climb the ranks. The game updates itself on Windows, and it runs in the browser, on phones and tablets too.</p>
+      </div>
+    </article>
+    <article class="news">
+      <img src="img/boards/infernal_temple.jpg" alt="" loading="lazy">
+      <div>
+        <time datetime="2026-12-15">15 December 2026</time>
+        <h3>Thirteen new boards</h3>
+        <p>Every board was built again by hand, from the sand of the Duel Arena to the lava of the Infernal Temple, with new light, grass, trees and water.</p>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wide">
+    <p><a data-link="play" href="play/">Play</a> <a data-link="discord" hidden>Discord</a> <a href="privacy.html">Privacy</a></p>
+    <p>Gods of Gielinor is not affiliated with, endorsed by or sponsored by Jagex Limited. RuneScape and Old School RuneScape are trademarks or registered trademarks of Jagex Limited in the United Kingdom and/or other countries.</p>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="content.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

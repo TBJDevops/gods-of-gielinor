@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gods of Gielinor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1c1711">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; background: #1c1711; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+  #load, #turn { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #1c1711 center/cover no-repeat; color: #ffe030; font: 18px Georgia, serif; text-align: center; transition: opacity .5s; }
+  #load { background-image: linear-gradient(#1c171180, #1c1711e0), url(splash.jpg); }
+  #load img { width: min(70vw, 560px); }
+  #bar { width: min(70vw, 460px); height: 18px; padding: 2px; background: #000; border: 2px solid #7a6a50; box-sizing: border-box; }
+  #fill { width: 0; height: 100%; background: #ff981f; transition: width .2s; }
+  #note { color: #fff; min-height: 1.4em; padding: 0 20px; }
+  #load small { position: absolute; bottom: 10px; color: #bbb; font-size: 12px; padding: 0 12px; }
+  #turn { display: none; z-index: 2; }
+  #full { position: fixed; left: max(8px, env(safe-area-inset-left)); bottom: 12px; z-index: 1; display: none; background: #3e3529cc; color: #ffe030; border: 2px solid #7a6a50; width: 40px; height: 40px; font-size: 20px; padding: 0; }
+  button.big { background: #3e3529; color: #ffe030; border: 2px solid #7a6a50; padding: 12px 28px; font: bold 18px Georgia, serif; cursor: pointer; }
+  @media (max-aspect-ratio: 17/10) { #full { bottom: 45%; } }
+  #tip { display: none; color: #ddd; font-size: 14px; padding: 0 20px; }
+  @media (orientation: portrait) and (max-width: 640px) { body.phone #turn { display: flex; } }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="-1"></canvas>
+<button id="full" aria-label="Full screen">&#x26F6;</button>
+<div id="load">
+  <img src="logo.png" alt="Gods of Gielinor">
+  <div id="bar"><div id="fill"></div></div>
+  <div id="note">Loading...</div>
+  <div id="tip">Tip: tap Share, then "Add to Home Screen", to play without the address bar.</div>
+  <small>Gods of Gielinor is not affiliated with, endorsed by or sponsored by Jagex Limited. RuneScape and Old School RuneScape are trademarks or registered trademarks of Jagex Limited in the United Kingdom and/or other countries.</small>
+</div>
+<div id="turn"><div style="font-size:64px">&#x21BB;</div>Turn your phone sideways to play</div>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  // An iPad calls itself a Mac. Unity would then leave out the on-screen keyboard and the bigger interface.
+  if (phone && !/Mobile|Android|iP(ad|hone)/.test(navigator.appVersion)) Object.defineProperty(navigator, 'appVersion', { value: navigator.appVersion + ' iPad Mobile' });
+  var installed = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+  if (phone) document.body.classList.add('phone');
+  if (phone && !installed && !document.documentElement.requestFullscreen) $('tip').style.display = 'block';
+  function stop(text) {
+    $('note').textContent = text;
+    if ($('again')) return;
+    var b = document.createElement('button'); b.id = 'again'; b.className = 'big'; b.textContent = 'Try again'; b.onclick = function () { location.reload(); };
+    $('load').appendChild(b);
+  }
+  function gacFailed() { stop('The game files could not be loaded.'); }
+  function gacReady() {
+    $('fill').style.width = '100%';
+    setTimeout(function () { $('load').style.opacity = 0; setTimeout(function () { $('load').remove(); }, 600); }, 300);
+    // Full screen needs a touch, so the first one in the game does it. The button brings it back later.
+    if (phone && !installed && document.documentElement.requestFullscreen) window.addEventListener('pointerup', function () { $('full').onclick(); }, { once: true });
+  }
+  $('full').onclick = function () {
+    document.documentElement.requestFullscreen().then(function () { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () { }); }).catch(function () { });
+  };
+  document.addEventListener('fullscreenchange', function () { $('full').style.display = phone && !installed && !document.fullscreenElement ? 'block' : 'none'; });
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  window.addEventListener('beforeunload', function (e) { if (window.gacPlaying) { e.preventDefault(); e.returnValue = ''; } });
+
+  var probe = document.createElement('canvas').getContext('webgl2');
+  if (!probe) stop('This browser cannot show the game: it has no WebGL 2. Try a current Chrome, Edge, Firefox or Safari.');
+  else {
+    var ext = probe.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext();
+    var config = {
+      dataUrl: 'Build/{{{ DATA_FILENAME }}}',
+      frameworkUrl: 'Build/{{{ FRAMEWORK_FILENAME }}}',
+      codeUrl: 'Build/{{{ CODE_FILENAME }}}',
+      streamingAssetsUrl: 'StreamingAssets',
+      companyName: '{{{ COMPANY_NAME }}}', productName: '{{{ PRODUCT_NAME }}}', productVersion: '{{{ PRODUCT_VERSION }}}',
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, phone ? 2 : 1.5),
+      // For tests on the own computer only: ?-autoplay&-autoplay-rounds&3
+      arguments: local && location.search.length > 1 ? decodeURIComponent(location.search.slice(1)).split('&') : []
+    };
+    var s = document.createElement('script');
+    s.src = 'Build/{{{ LOADER_FILENAME }}}';
+    s.onerror = gacFailed;
+    s.onload = function () {
+      createUnityInstance($('game'), config, function (p) { $('fill').style.width = p * 90 + '%'; })
+        .then(function (u) { if (local) window.unity = u; $('note').textContent = 'Opening the gates...'; })
+        .catch(function (e) { console.error(e); stop(phone ? 'The game did not start. Close other tabs and apps, then try again.' : 'The game did not start.'); });
+    };
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>

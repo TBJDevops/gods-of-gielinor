@@ -1,0 +1,1 @@
+{ "name": "Gods of Gielinor", "short_name": "Gielinor", "start_url": ".", "display": "fullscreen", "orientation": "landscape", "background_color": "#1c1711", "theme_color": "#1c1711", "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }] }

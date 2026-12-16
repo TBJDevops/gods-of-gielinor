@@ -1,0 +1,148 @@
+{
+  "_comment": "Monsters for PvE rounds. They have no traits and are never in a shop. Ability value arrays are per star.",
+  "units": [
+    {
+      "id": "goblin", "name": "Goblin", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "stab",
+      "stats": { "hp": 350, "ad": 22, "as": 950, "windup": 3, "armor": 10, "mr": 10, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "goblin_rage", "name": "Goblin Rage",
+        "text": "Attacks {attack_speed_pm%} faster for {duration s}.",
+        "values": { "attack_speed_pm": [300, 400, 600], "duration": 60 }
+      }
+    },
+    {
+      "id": "giant_rat", "name": "Giant Rat", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "bite",
+      "stats": { "hp": 300, "ad": 26, "as": 900, "windup": 3, "armor": 5, "mr": 5, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "gnaw", "name": "Gnaw",
+        "text": "Bites for {damage} physical damage, then {bleed_per_second} a second over {bleed_ticks s}.",
+        "values": { "damage": [40, 80, 160], "bleed_per_second": [10, 20, 40], "bleed_ticks": 60 }
+      }
+    },
+    {
+      "id": "dark_wizard", "name": "Dark Wizard", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "magic",
+      "stats": { "hp": 300, "ad": 33, "as": 550, "windup": 6, "armor": 10, "mr": 10, "range": 3, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "dark_curse", "name": "Dark Curse",
+        "text": "Hits its target for {damage} magic damage. It deals {weaken_pm%} less damage for {weaken_ticks s}.",
+        "values": { "damage": [60, 130, 280], "weaken_pm": [100, 150, 200], "weaken_ticks": 60 }
+      }
+    },
+    {
+      "id": "giant_spider", "name": "Giant Spider", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "bite",
+      "stats": { "hp": 420, "ad": 30, "as": 900, "windup": 3, "armor": 15, "mr": 15, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "spider_bite", "name": "Spider Bite",
+        "text": "Poisons its target for {poison_per_second} damage a second over {poison_ticks s}.",
+        "values": { "poison_per_second": [20, 35, 70], "poison_ticks": 80 }
+      }
+    },
+    {
+      "id": "cow", "name": "Cow", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "bite",
+      "stats": { "hp": 600, "ad": 48, "as": 500, "windup": 6, "armor": 30, "mr": 20, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "cow_kick", "name": "Kick",
+        "text": "Kicks its target {push} hex away for {damage} physical damage.",
+        "values": { "damage": [60, 120, 250], "push": 1 }
+      }
+    },
+    {
+      "id": "aviansie", "name": "Aviansie", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "bow",
+      "stats": { "hp": 450, "ad": 42, "as": 750, "windup": 4, "armor": 15, "mr": 15, "range": 3, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "gust_of_wind", "name": "Gust of Wind",
+        "text": "Throws its target {push} hex back and deals {damage} magic damage.",
+        "values": { "damage": [80, 150, 300], "push": 1 }
+      }
+    },
+    {
+      "id": "hill_giant", "name": "Hill Giant", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "crush",
+      "stats": { "hp": 1400, "ad": 126, "as": 350, "windup": 10, "armor": 40, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 90 },
+      "ability": {
+        "id": "ground_pound", "name": "Ground Pound",
+        "text": "Enemies next to it take {damage} physical damage and are stunned for {stun_ticks s}.",
+        "values": { "damage": [80, 130, 250], "stun_ticks": [15, 20, 25] }
+      }
+    },
+    {
+      "id": "ice_troll", "name": "Ice Troll", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "crush",
+      "stats": { "hp": 1000, "ad": 90, "as": 480, "windup": 8, "armor": 35, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 80 },
+      "ability": {
+        "id": "rock_throw", "name": "Rock Throw",
+        "text": "Throws a rock at the farthest enemy: {damage} physical damage, stunned for {stun_ticks s}.",
+        "values": { "damage": [100, 180, 350], "stun_ticks": [15, 20, 25] }
+      }
+    },
+    {
+      "id": "lesser_demon", "name": "Lesser Demon", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "claws",
+      "stats": { "hp": 1000, "ad": 80, "as": 600, "windup": 6, "armor": 30, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 80 },
+      "ability": {
+        "id": "demon_fireball", "name": "Fireball",
+        "text": "Hits its target and enemies next to it for {damage} magic damage, then {burn_per_second} a second over {burn_ticks s}.",
+        "values": { "damage": [70, 130, 260], "burn_per_second": [10, 20, 40], "burn_ticks": 80 }
+      }
+    },
+    {
+      "id": "abyssal_demon", "name": "Abyssal Demon", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "lash",
+      "stats": { "hp": 900, "ad": 85, "as": 800, "windup": 4, "armor": 30, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "abyssal_leap", "name": "Abyssal Leap",
+        "text": "Teleports to a random enemy and hits it for {damage} physical damage.",
+        "values": { "damage": [100, 190, 380] }
+      }
+    },
+    {
+      "id": "giant_mole", "name": "Giant Mole", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "claws",
+      "stats": { "hp": 2600, "ad": 140, "as": 450, "windup": 9, "armor": 50, "mr": 40, "range": 1, "mana_start": 0, "mana_max": 90 },
+      "ability": {
+        "id": "burrow", "name": "Burrow",
+        "text": "Digs down and comes up by the farthest enemy: {damage} physical damage to everyone around it, thrown back.",
+        "values": { "damage": [120, 200, 380] }
+      }
+    },
+    {
+      "id": "king_black_dragon", "name": "King Black Dragon", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "breath",
+      "stats": { "hp": 2000, "ad": 135, "as": 400, "windup": 10, "armor": 45, "mr": 45, "range": 2, "mana_start": 0, "mana_max": 90 },
+      "ability": {
+        "id": "dragon_breath", "name": "Dragon Breath",
+        "text": "Breathes on enemies within {radius} hex of its target for {damage} magic damage. In turn: fire ({burn_per_second} a second over {burn_ticks s}), poison ({poison_per_second} a second over {poison_ticks s}), ice (held for {root_ticks s} and {slow_pm%} slower attacks for {slow_ticks s}) and shock (stunned for {stun_ticks s}).",
+        "values": { "radius": 1, "damage": [110, 180, 340], "burn_per_second": [15, 30, 55], "burn_ticks": 80, "poison_per_second": [15, 30, 55], "poison_ticks": 80, "root_ticks": 40, "slow_pm": 300, "slow_ticks": 60, "stun_ticks": [15, 20, 25] }
+      }
+    },
+    {
+      "id": "cerberus", "name": "Cerberus", "category": "creep", "cost": 1,
+      "domains": [], "classes": [],
+      "attack_style": "bite",
+      "stats": { "hp": 2100, "ad": 120, "as": 600, "windup": 7, "armor": 45, "mr": 45, "range": 1, "mana_start": 0, "mana_max": 90 },
+      "ability": {
+        "id": "soul_leech", "name": "Soul Leech",
+        "text": "Each of its {heads} heads burns a random enemy for {damage} magic damage and {burn_per_second} a second over {burn_ticks s}. Cerberus heals for what it deals.",
+        "values": { "heads": 3, "damage": [100, 170, 320], "burn_per_second": [15, 30, 55], "burn_ticks": 60 }
+      }
+    }
+  ]
+}

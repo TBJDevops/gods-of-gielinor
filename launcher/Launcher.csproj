@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- One small .exe without anything beside it. .NET Framework 4.8 is part of Windows 10 and 11, so players need nothing else.
+       Not in Pantheon.sln: it builds on Windows only. tools/release/release.ps1 builds it with the real address and key. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>Gielinor.Launcher</RootNamespace>
+    <AssemblyName>Gods of Gielinor Setup</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('art/icon.ico')">art/icon.ico</ApplicationIcon>
+    <DebugType>none</DebugType>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <Version Condition="'$(Version)' == ''">1.0.0</Version>
+    <UpdateUrl Condition="'$(UpdateUrl)' == ''">http://127.0.0.1:5390/</UpdateUrl>
+    <ReleaseKey Condition="'$(ReleaseKey)' == ''">none</ReleaseKey>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\sim\Pantheon.Sim\Data\Json.cs" Link="Json.cs" />
+    <EmbeddedResource Include="art\splash.png" LogicalName="splash.png" Condition="Exists('art/splash.png')" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+
+  <Target Name="WriteBuilt" BeforeTargets="CoreCompile">
+    <PropertyGroup><BuiltFile>$(IntermediateOutputPath)Built.g.cs</BuiltFile></PropertyGroup>
+    <ItemGroup>
+      <BuiltLine Include="[assembly: System.Reflection.AssemblyMetadata(&quot;UpdateUrl&quot;, &quot;$(UpdateUrl)&quot;)]" />
+      <BuiltLine Include="[assembly: System.Reflection.AssemblyMetadata(&quot;ReleaseKey&quot;, &quot;$(ReleaseKey)&quot;)]" />
+      <BuiltLine Include="[assembly: System.Reflection.AssemblyVersion(&quot;$(Version)&quot;)]" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(BuiltFile)" Lines="@(BuiltLine)" Overwrite="true" />
+    <ItemGroup><Compile Include="$(BuiltFile)" /></ItemGroup>
+  </Target>
+
+</Project>

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- The entry point is HangingServer (TestSetup.cs), used to test the allocator. -->
+    <GenerateProgramFile>false</GenerateProgramFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Pantheon.Server\Pantheon.Server.csproj" />
+    <ProjectReference Include="..\Pantheon.Platform\Pantheon.Platform.csproj" />
+    <ProjectReference Include="..\Pantheon.LoadTest\Pantheon.LoadTest.csproj" />
+    <ProjectReference Include="..\..\tools\Pantheon.Release\Pantheon.Release.csproj" />
+    <!-- The launcher is for .NET Framework; its updater is plain enough to be tested here. -->
+    <Compile Include="..\..\launcher\Updater.cs" Link="Updater.cs" />
+  </ItemGroup>
+
+</Project>

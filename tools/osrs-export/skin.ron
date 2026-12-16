@@ -1,0 +1,642 @@
+// Which OSRS cache entity each unit, effect, arena and interface piece uses.
+// IDs only: no cache data lives here. Read by Gielinor Survivors' `cache-export` (see README.md).
+// Clip ids are Jagex's own sequence names (117 HD's gamevals.json), noted where they aren't obvious.
+{
+    // ---------------- Saradomin ----------------
+    "model.unit.saradomin_knight": NpcAnims(2214, {"attack": 390, "block": 388, "death": 836, "cast": 392}),
+    "model.unit.saradomin_ranger": Worn(1675, [10390, 10386, 10388, 10384, 861], {"attack": 426, "block": 424, "death": 836, "cast": 426}), // Saradomin d'hide; the Spiritual ranger is a ghost without a head
+    "model.unit.saradomin_priest": NpcAnims(2209, {"attack": 711, "block": 424, "death": 836, "cast": 811}),
+    "model.unit.starlight": NpcAnims(2206, {"attack": 6376, "block": 6375, "death": 6377}),
+    "model.unit.justiciar_zachariah": NpcAnims(5977, {"attack": 7853, "death": 7854}),
+    "model.unit.abbot_langley": NpcAnims(2577, {"attack": 711, "block": 424, "death": 836, "cast": 709}),
+    "model.unit.growler": NpcAnims(2207, {"attack": 7036, "block": 7035, "death": 7034, "cast": 7037}),
+    "model.unit.commander_zilyana": NpcAnims(2205, {"attack": 6967, "block": 6969, "death": 6968, "cast": 6970}),
+    // ---------------- Zamorak ----------------
+    "model.unit.bloodveld": NpcAnims(3138, {"attack": 1552, "block": 1550, "death": 1553}),
+    "model.unit.zamorak_ranger": NpcAnims(7420, {"attack": 426, "block": 424, "death": 836, "cast": 426}), // Zamorak ranger
+    "model.unit.imp": NpcAnims(3134, {"attack": 169, "block": 170, "death": 172}),
+    "model.unit.zamorak_monk": NpcAnims(529, {"attack": 711, "block": 424, "death": 836, "cast": 709}),
+    "model.unit.zakln_gritch": NpcAnims(3131, {"attack": 64, "block": 65, "death": 67, "cast": 69}),
+    "model.unit.tstanon_karlak": NpcAnims(3130, {"attack": 64, "block": 65, "death": 67, "cast": 69}),
+    "model.unit.balfrug_kreeyath": NpcAnims(3132, {"attack": 64, "block": 65, "death": 67, "cast": 4630}), // DEMON_UPDATE_FIREBALL_CAST
+    "model.unit.kril_tsutsaroth": NpcAnims(3129, {"attack": 6948, "block": 6947, "death": 6949, "cast": 6950}),
+    // ---------------- Bandos ----------------
+    "model.unit.hobgoblin": NpcAnims(3050, {"attack": 4784, "block": 165, "death": 167}),
+    "model.unit.goblin_priest": NpcAnims(11302, {"attack": 6184, "block": 6183, "death": 6182, "cast": 9298}),
+    "model.unit.ork_warrior": NpcAnims(2238, {"attack": 4320, "block": 4322, "death": 4321}), // Ork
+    "model.unit.cyclops": NpcAnims(2235, {"attack": 4652, "block": 4651, "death": 4653}),
+    "model.unit.sergeant_strongstack": NpcAnims(2216, {"attack": 6154, "block": 6155, "death": 6156}),
+    "model.unit.sergeant_steelwill": NpcAnims(2217, {"attack": 7071, "block": 6155, "death": 6156}),
+    "model.unit.sergeant_grimspike": NpcAnims(2218, {"attack": 7073, "block": 6155, "death": 6156}),
+    "model.unit.general_graardor": NpcAnims(2215, {"attack": 7018, "block": 7019, "death": 7020, "cast": 7021}),
+    // ---------------- Zaros ----------------
+    "model.unit.zaros_warrior": NpcAnims(11290, {"attack": 407, "block": 410, "death": 836, "cast": 406}),
+    "model.unit.blood_reaver": NpcAnims(11293, {"attack": 9194, "block": 9196, "death": 9192}),
+    "model.unit.fumus": NpcAnims(11283, {"attack": 1978, "block": 424, "death": 836, "cast": 1979}),
+    "model.unit.umbra": NpcAnims(11284, {"attack": 1978, "block": 424, "death": 836, "cast": 1979}),
+    "model.unit.cruor": NpcAnims(11285, {"attack": 1978, "block": 424, "death": 836, "cast": 1979}),
+    "model.unit.glacies": NpcAnims(11286, {"attack": 1978, "block": 424, "death": 836, "cast": 1979}),
+    "model.unit.azzanadra": NpcAnims(12305, {"attack": 9869, "block": 11412, "death": 9872, "cast": 9870}),
+    "model.unit.nex": NpcAnims(11278, {"attack": 9180, "block": 9185, "death": 9184, "cast": 9189}),
+    // ---------------- Armadyl ----------------
+    "model.unit.guardian_of_armadyl": NpcAnims(13538, {"attack": 390, "block": 388, "death": 836, "cast": 392}),
+    "model.unit.armadyl_ranger": NpcAnims(3180, {"attack": 6956, "block": 6958, "death": 6959, "cast": 6955}), // Aviansie
+    "model.unit.armadyl_warrior": NpcAnims(3174, {"attack": 6957, "block": 6958, "death": 6959}), // Aviansie with a short skirt: a long one (3175, 3176) tears apart in this attack
+    "model.unit.armadyl_mage": NpcAnims(3177, {"attack": 6975, "block": 6958, "death": 6959}), // Aviansie without body armour
+    "model.unit.wingman_skree": NpcAnims(3163, {"attack": 6975, "block": 6958, "death": 6959}),
+    "model.unit.flight_kilisa": NpcAnims(3165, {"attack": 6957, "block": 6958, "death": 6959}),
+    "model.unit.flockleader_geerin": NpcAnims(3164, {"attack": 6956, "block": 6958, "death": 6959, "cast": 6955}),
+    "model.unit.kreearra": NpcAnims(3162, {"attack": 6981, "block": 6978, "death": 6979, "cast": 6980}),
+    // ---------------- No god ----------------
+    "model.unit.druid": NpcAnims(3258, {"attack": 711, "block": 424, "death": 836, "cast": 709}),
+    "model.unit.thief": NpcAnims(3252, {"attack": 386, "block": 388, "death": 836, "cast": 390}),
+    "model.unit.skeleton": NpcAnims(77, {"attack": 5487, "block": 5489, "death": 5491, "cast": 5485}),
+    "model.unit.barbarian": NpcAnims(3055, {"attack": 395, "block": 424, "death": 836, "cast": 2067}),
+    "model.unit.moss_giant": NpcAnims(2090, {"attack": 4658, "block": 4657, "death": 4659}),
+    "model.unit.duradel": NpcAnims(13441, {"attack": 390, "block": 388, "death": 836, "cast": 392}),
+    "model.unit.wise_old_man": NpcAnims(8154, {"attack": 1162, "block": 415, "death": 836, "cast": 811}),
+    "model.unit.corporeal_beast": NpcAnims(319, {"attack": 1683, "block": 1677, "death": 1676, "cast": 1679}),
+    // ---------------- Vannaka and his followers ----------------
+    "model.unit.vannaka": NpcAnims(403, {"attack": 390, "block": 388, "death": 836, "cast": 392}),
+    "model.unit.basilisk": NpcAnims(417, {"attack": 1546, "block": 1547, "death": 1548}),
+    "model.unit.turael": NpcAnims(13434, {"attack": 711, "block": 424, "death": 836, "cast": 709}),
+    "model.unit.gargoyle": NpcAnims(412, {"attack": 1517, "block": 1519, "death": 1518}),
+    "model.unit.nieve": NpcAnims(7108, {"attack": 414, "block": 415, "death": 836, "cast": 811}),
+    "model.unit.aberrant_spectre": NpcAnims(2, {"attack": 1507, "block": 1509, "death": 1508}),
+    "model.unit.dark_beast": NpcAnims(4005, {"attack": 2731, "block": 2732, "death": 2733}),
+    // ---------------- General Khazard and his followers ----------------
+    "model.unit.general_khazard": NpcAnims(12026, {"attack": 9877, "block": 11412, "death": 9881, "cast": 9878}),
+    "model.unit.khazard_trooper": NpcAnims(4969, {"attack": 428, "block": 415, "death": 836, "cast": 429}),
+    "model.unit.khazard_scorpion": NpcAnims(1226, {"attack": 6254, "block": 6255, "death": 6256}),
+    "model.unit.khazard_ogre": NpcAnims(1225, {"attack": 359, "block": 360, "death": 361}),
+    "model.unit.khazard_warlord": NpcAnims(6390, {"attack": 401, "block": 424, "death": 836, "cast": 406}),
+    "model.unit.bouncer": NpcAnims(1224, {"attack": 6572, "block": 6573, "death": 6564}),
+    "model.unit.hazeel": NpcAnims(12050, {"attack": 9869, "block": 11412, "death": 9872, "cast": 9870}),
+    // ---------------- Dharok and his brothers: dressed in their armour, their NPC models are pink ghosts ----------------
+    "model.unit.dharok": Worn(1673, [4716, 4718, 4720, 4722], {"attack": 2067, "block": 424, "death": 836, "cast": 2066}),
+    "model.unit.crypt_spider": NpcAnims(1684, {"attack": 5327, "block": 5328, "death": 5329}),
+    "model.unit.torag": Worn(1676, [4745, 4747, 4749, 4751], {"attack": 2068, "block": 424, "death": 836}),
+    "model.unit.verac": Worn(1677, [4753, 4755, 4757, 4759], {"attack": 2062, "block": 2063, "death": 836}),
+    "model.unit.karil": Worn(1675, [4732, 4734, 4736, 4738], {"attack": 2075, "block": 424, "death": 836}),
+    "model.unit.guthan": Worn(1674, [4724, 4726, 4728, 4730], {"attack": 2080, "block": 424, "death": 836}),
+    "model.unit.ahrim": Worn(1672, [4708, 4710, 4712, 4714], {"attack": 2078, "block": 415, "death": 836}),
+    // ---------------- Commander Montai and his followers ----------------
+    "model.unit.commander_montai": NpcAnims(4964, {"attack": 12043, "block": 12046, "death": 12048}),
+    "model.unit.tortoise_archer": NpcAnims(6097, {"attack": 12043, "block": 12046, "death": 12048}),
+    "model.unit.tortoise_driver": NpcAnims(6098, {"attack": 12045, "block": 12046, "death": 12048}),
+    "model.unit.tortoise_mage": NpcAnims(6099, {"attack": 3968, "block": 12046, "death": 12048}),
+    "model.unit.terrorbird_rider": NpcAnims(2067, {"attack": 6790, "block": 6792, "death": 6791}),
+    "model.unit.hazelmere": NpcAnims(13448, {"attack": 3968, "block": 3966, "death": 12048}),
+    "model.unit.battle_tortoise": NpcAnims(6076, {"attack": 3960, "block": 3961, "death": 3962, "cast": 3957}),
+    // ---------------- Lucien and his followers ----------------
+    "model.unit.lucien": NpcAnims(13525, {"attack": 10123, "block": 11412, "death": 10127, "cast": 10125}),
+    "model.unit.mercenary_axeman": NpcAnims(13535, {"attack": 395, "block": 424, "death": 836, "cast": 2067}),
+    "model.unit.mercenary_mage": NpcAnims(13537, {"attack": 1162, "block": 415, "death": 836, "cast": 811}),
+    "model.unit.fire_warrior_of_lesarkus": NpcAnims(3448, {"attack": 711, "block": 424, "death": 836, "cast": 811}),
+    "model.unit.movario": NpcAnims(13569, {"attack": 711, "block": 424, "death": 836, "cast": 727}),
+    "model.unit.elite_black_knight": NpcAnims(13463, {"attack": 407, "block": 410, "death": 836, "cast": 406}),
+    "model.unit.tormented_demon": NpcAnims(13599, {"attack": 11392, "block": 11393, "death": 11394, "cast": 11388}),
+    // ---------------- Faction: Dragonkin ----------------
+    "model.unit.baby_blue_dragon": NpcAnims(241, {"attack": 25, "block": 26, "death": 28}),
+    "model.unit.rune_dragon": NpcAnims(8031, {"attack": 80, "block": 89, "death": 92, "cast": 84}),
+    "model.unit.zorgoth": NpcAnims(8176, {"attack": 7864, "block": 7866, "death": 7867, "cast": 7865}),
+    "model.unit.vorkath": NpcAnims(8061, {"attack": 7952, "death": 7949, "cast": 7960}),
+    // ---------------- Faction: Wilderness ----------------
+    "model.unit.revenant_hellhound": NpcAnims(7935, {"attack": 6581, "block": 6578, "death": 6576}),
+    "model.unit.crazy_archaeologist": NpcAnims(6618, {"attack": 3353, "block": 424, "death": 836, "cast": 811}),
+    "model.unit.callisto": NpcAnims(6503, {"attack": 4925, "block": 4927, "death": 4929, "cast": 8835}),
+    "model.unit.chaos_elemental": NpcAnims(2054, {"attack": 3146, "death": 3147, "cast": 3148}),
+    // ---------------- Faction: Varrock ----------------
+    "model.unit.varrock_guard": NpcAnims(11911, {"attack": 390, "block": 1156, "death": 836, "cast": 392}),
+    "model.unit.aubury": NpcAnims(10681, {"attack": 711, "block": 424, "death": 836, "cast": 1818}),
+    "model.unit.captain_rovin": NpcAnims(5085, {"attack": 390, "block": 388, "death": 836, "cast": 392}),
+    "model.unit.king_roald": NpcAnims(4163, {"attack": 422, "block": 424, "death": 836, "cast": 811}),
+    // ---------------- Faction: Morytania ----------------
+    "model.unit.werewolf": NpcAnims(2594, {"attack": 6536, "block": 6538, "death": 6537}),
+    "model.unit.vyrewatch": NpcAnims(3709, {"attack": 4701, "block": 4704, "death": 4708, "cast": 4729}), // walking; the others fly far above the ground
+    "model.unit.vanstrom_klause": NpcAnims(3735, {"attack": 4716, "block": 4705, "death": 4708, "cast": 4729}),
+    "model.unit.verzik_vitur": NpcAnims(8374, {"attack": 8124, "death": 8128, "cast": 8125}), // her last form
+    // ---------------- Faction: Fremennik ----------------
+    "model.unit.fremennik_warrior": NpcAnims(3941, {"attack": 395, "block": 397, "death": 836, "cast": 811}),
+    "model.unit.dagannoth": NpcAnims(2259, {"attack": 1343, "block": 1340, "death": 1342}),
+    "model.unit.koschei": NpcAnims(3897, {"attack": 395, "block": 397, "death": 836, "cast": 811}),
+    "model.unit.brundt": NpcAnims(8153, {"attack": 395, "block": 397, "death": 836, "cast": 811}),
+    // ---------------- Faction: Kharidian Desert ----------------
+    "model.unit.menaphite_guard": NpcAnims(11527, {"attack": 390, "block": 430, "death": 836, "cast": 811}),
+    "model.unit.high_priest_of_scabaras": NpcAnims(11480, {"attack": 711, "block": 424, "death": 836, "cast": 811}),
+    "model.unit.locust_rider": NpcAnims(796, {"attack": 5451, "block": 5448, "death": 5449}),
+    "model.unit.kalphite_queen": NpcAnims(963, {"attack": 6241, "block": 6232, "death": 6242, "cast": 6240}),
+    "model.unit.kalphite_queen_airborne": NpcAnims(965, {"attack": 6235, "block": 6237, "death": 6233, "cast": 6234}),
+    // ---------------- Faction: TzHaar ----------------
+    "model.unit.tzhaar_xil": NpcAnims(2169, {"attack": 2611, "block": 2605, "death": 2607}),
+    "model.unit.tzhaar_ket": NpcAnims(2173, {"attack": 2610, "block": 2605, "death": 2607}),
+    "model.unit.tzhaar_mej": NpcAnims(2154, {"attack": 2612, "block": 2606, "death": 2608, "cast": 2613}),
+    "model.unit.tztok_jad": NpcAnims(3127, {"attack": 2656, "block": 2653, "death": 2654, "cast": 2652}),
+    // ---------------- Faction: Elves ----------------
+    "model.unit.iorwerth_archer": NpcAnims(3428, {"attack": 426, "block": 424, "death": 836}),
+    "model.unit.elf_warrior": NpcAnims(5293, {"attack": 428, "block": 430, "death": 836, "cast": 440}),
+    "model.unit.arianwyn": NpcAnims(8865, {"attack": 426, "block": 424, "death": 836, "cast": 811}),
+    "model.unit.crystalline_hunllef": NpcAnims(9021, {"attack": 8419, "death": 8421, "cast": 8418}),
+    // ---------------- Faction: Dwarves ----------------
+    "model.unit.black_guard": NpcAnims(6046, {"attack": 99, "block": 100, "death": 102}),
+    "model.unit.drunken_dwarf": NpcAnims(322, {"attack": 103, "block": 100, "death": 1253, "cast": 105}),
+    "model.unit.black_guard_berserker": NpcAnims(6050, {"attack": 99, "block": 100, "death": 102}),
+    "model.unit.commander_veldaban": NpcAnims(2228, {"attack": 99, "block": 100, "death": 102, "cast": 10108}),
+    "model.unit.dwarf_cannon": ItemModel(32201), // a ship's steel cannon: the multicannon itself is only scenery
+    // ---------------- Faction: Gnomes ----------------
+    "model.unit.gnome_guard": NpcAnims(6082, {"attack": 12045, "block": 12047, "death": 12048}),
+    "model.unit.blurberry": NpcAnims(6531, {"attack": 12044, "block": 12046, "death": 12048, "cast": 201}),
+    "model.unit.gnome_baller": NpcAnims(3143, {"attack": 12044, "block": 12046, "death": 12048, "cast": 12049}),
+    "model.unit.king_narnode": NpcAnims(8019, {"attack": 3968, "block": 12046, "death": 12048, "cast": 12049}),
+    // ---------------- Wild monsters ----------------
+    "model.unit.goblin": NpcAnims(655, {"attack": 6184, "block": 6183, "death": 6182}),
+    "model.unit.dark_wizard": NpcAnims(510, {"attack": 711, "block": 424, "death": 836}),
+    "model.unit.cow": NpcAnims(2790, {"attack": 5849, "block": 5850, "death": 5851}),
+    "model.unit.aviansie": NpcAnims(3169, {"attack": 6956, "block": 6958, "death": 6959}),
+    "model.unit.hill_giant": NpcAnims(2098, {"attack": 4652, "block": 4651, "death": 4653}),
+    "model.unit.king_black_dragon": NpcAnims(239, {"attack": 80, "block": 89, "death": 92, "cast": 81}), // breath
+    "model.unit.giant_rat": NpcAnims(2510, {"attack": 4933, "block": 4934, "death": 4935}),
+    "model.unit.giant_spider": NpcAnims(3017, {"attack": 5327, "block": 5328, "death": 5329}),
+    "model.unit.ice_troll": NpcAnims(648, {"attack": 284, "block": 285, "death": 287, "cast": 1142}),
+    "model.unit.lesser_demon": NpcAnims(2005, {"attack": 64, "block": 65, "death": 67, "cast": 69}),
+    "model.unit.abyssal_demon": NpcAnims(415, {"attack": 1537, "death": 1538, "cast": 2309}),
+    "model.unit.giant_mole": NpcAnims(5779, {"attack": 3312, "block": 3311, "death": 3310, "cast": 3315}),
+    "model.unit.cerberus": NpcAnims(5862, {"attack": 4491, "block": 4489, "death": 4495, "cast": 4492}),
+
+    // ---------------- Campaign: foes and helpers (data/units/campaign.json) ----------------
+    "model.unit.camp_wormbrain": NpcAnims(820, {"attack": 6184, "block": 6183, "death": 6182}), // Wormbrain
+    "model.unit.camp_zombie": NpcAnims(26, {"attack": 5568, "block": 5567, "death": 5569}), // Zombie
+    "model.unit.camp_skeleton": NpcAnims(70, {"attack": 5485, "block": 5489, "death": 5491}), // Skeleton
+    "model.unit.camp_ghost": NpcAnims(85, {"attack": 5540, "block": 5541, "death": 5542}), // Ghost
+    "model.unit.camp_melzar": NpcAnims(823, {"attack": 711, "block": 424, "death": 836, "cast": 811}), // Melzar the Mad
+    "model.unit.camp_animated_armour": NpcAnims(2450, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Animated Armour
+    "model.unit.camp_magic_axe": NpcAnims(2844, {"attack": 185, "block": 186, "death": 188}), // Magic Axe
+    "model.unit.camp_chaos_dwarf": NpcAnims(291, {"attack": 99, "block": 100, "death": 102}), // Chaos Dwarf
+    "model.unit.camp_door_guardian": NpcAnims(2836, {"attack": 153, "block": 154, "death": 156}), // The Vault's Guardian
+    "model.unit.camp_pirate": NpcAnims(521, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Pirate
+    "model.unit.camp_seagull": NpcAnims(1338, {"attack": 3467, "block": 1014, "death": 1015}), // Seagull
+    "model.unit.camp_pirate_captain": NpcAnims(523, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Pirate Captain
+    "model.unit.camp_moss_king": NpcAnims(2090, {"attack": 4658, "block": 4657, "death": 4659}), // King of the Ruins
+    "model.unit.camp_elvarg": NpcAnims(817, {"attack": 80, "block": 89, "death": 92, "cast": 81}), // Elvarg
+    "model.unit.camp_shield_bearer": NpcAnims(1798, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Anti-dragon Shield Bearer
+    "model.unit.camp_menaphite": NpcAnims(3550, {"attack": 401, "block": 424, "death": 836, "cast": 406}), // Menaphite Soldier
+    "model.unit.camp_scarab": NpcAnims(1782, {"attack": 1948, "block": 1946, "death": 1946}), // Scarab Swarm
+    "model.unit.camp_scarab_mage": NpcAnims(794, {"attack": 711, "block": 424, "death": 836, "cast": 811}), // Scarab Mage
+    "model.unit.camp_mummy": NpcAnims(717, {"attack": 5554, "block": 5556, "death": 5555}), // Mummy
+    "model.unit.camp_jackal": NpcAnims(4185, {"attack": 6568, "block": 6566, "death": 6567}), // Jackal
+    "model.unit.camp_desert_champion": NpcAnims(11504, {"attack": 390, "block": 388, "death": 836, "cast": 811}), // Menaphite Guard
+    "model.unit.camp_relic_keeper": NpcAnims(3293, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Keeper of the Relic
+    "model.unit.camp_legionary": NpcAnims(531, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Zarosian Legionary
+    "model.unit.camp_ancient_mage": NpcAnims(7307, {"attack": 1978, "block": 424, "death": 836, "cast": 1979}), // Ancient Mage
+    "model.unit.camp_inquisitor": NpcAnims(13465, {"attack": 407, "block": 410, "death": 836, "cast": 406}), // The Suspicious Commander
+    "model.unit.camp_praetor": NpcAnims(13463, {"attack": 407, "block": 410, "death": 836, "cast": 406}), // Captain of the Guard
+    "model.unit.camp_bodyguard": NpcAnims(13464, {"attack": 407, "block": 410, "death": 836, "cast": 406}), // Bodyguard of Zaros
+    "model.unit.camp_shade": NpcAnims(5633, {"attack": 1283, "block": 1286, "death": 1287}), // Shade
+    "model.unit.camp_hazeel": NpcAnims(12050, {"attack": 9869, "block": 11412, "death": 9872, "cast": 9870}), // Hazeel
+    "model.unit.camp_zemouregal": NpcAnims(15237, {"attack": 10123, "block": 11412, "death": 10127, "cast": 11408}), // Zemouregal
+    "model.unit.camp_drakan": NpcAnims(9579, {"attack": 8705, "block": 8709, "death": 8710, "cast": 8716}), // Lowerniel Drakan
+    "model.unit.camp_avernic_demon": NpcAnims(240, {"attack": 64, "block": 65, "death": 67, "cast": 69}), // Thammaron's Demon
+    "model.unit.camp_cart": NpcAnims(4674, {}), // Godsword Cart
+    "model.unit.camp_cruor": NpcAnims(11285, {"attack": 1978, "block": 424, "death": 836, "cast": 1979}), // Cruor
+    "model.unit.camp_glacies": NpcAnims(11286, {"attack": 1978, "block": 424, "death": 836, "cast": 1979}), // Glacies
+    "model.unit.camp_umbra": NpcAnims(11284, {"attack": 1978, "block": 424, "death": 836, "cast": 1979}), // Umbra
+    "model.unit.camp_fumus": NpcAnims(11283, {"attack": 1978, "block": 424, "death": 836, "cast": 1979}), // Fumus
+    "model.unit.camp_nex": NpcAnims(11278, {"attack": 9180, "block": 9185, "death": 9184, "cast": 9189}), // Nex
+    "model.unit.camp_bandit": NpcAnims(690, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Bandit
+    "model.unit.camp_stranger": NpcAnims(685, {"attack": 386, "block": 388, "death": 836, "cast": 390}), // The Stranger
+    "model.unit.camp_ghoul": NpcAnims(289, {"attack": 422, "block": 424, "death": 836}), // Ghoul
+    "model.unit.camp_bat": NpcAnims(2834, {"attack": 4915, "block": 4916, "death": 4917}), // Giant Bat
+    "model.unit.camp_werewolf": NpcAnims(2593, {"attack": 6536, "block": 6538, "death": 6537}), // Werewolf
+    "model.unit.camp_dessous": NpcAnims(3459, {"attack": 422, "block": 424, "death": 836, "cast": 423}), // Dessous
+    "model.unit.camp_ice_troll": NpcAnims(649, {"attack": 284, "block": 285, "death": 287}), // Ice Troll
+    "model.unit.camp_ice_wolf": NpcAnims(645, {"attack": 6559, "block": 6557, "death": 6558}), // Ice Wolf
+    "model.unit.camp_ice_warrior": NpcAnims(2841, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Ice Warrior
+    "model.unit.camp_kamil": NpcAnims(3458, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Kamil
+    "model.unit.camp_pyrefiend": NpcAnims(433, {"attack": 1582, "block": 1581, "death": 1580, "cast": 7820}), // Pyrefiend
+    "model.unit.camp_dust_devil": NpcAnims(423, {"attack": 1557, "block": 1555, "death": 1558}), // Dust Devil
+    "model.unit.camp_fareed": NpcAnims(3456, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Fareed
+    "model.unit.camp_torch": NpcAnims(13507, {}), // Standing Torch
+    "model.unit.camp_brazier": NpcAnims(13507, {}), // Brazier
+    "model.unit.camp_giant_skeleton": NpcAnims(680, {"attack": 5499, "block": 5501, "death": 5503}), // Giant Skeleton
+    "model.unit.camp_shadow_hound": NpcAnims(3449, {"attack": 6562, "block": 6566, "death": 6567}), // Shadow Hound
+    "model.unit.camp_shadow_spider": NpcAnims(3016, {"attack": 5327, "block": 5328, "death": 5329}), // Shadow Spider
+    "model.unit.camp_damis": NpcAnims(682, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Damis
+    "model.unit.camp_damis_shadow": NpcAnims(683, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Damis, Unbound
+    "model.unit.camp_fire_warrior": NpcAnims(3448, {"attack": 711, "block": 424, "death": 836, "cast": 811}), // Fire Warrior of Lesarkus
+    "model.unit.camp_guardian": NpcAnims(3445, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Guardian of Armadyl
+    "model.unit.camp_mercenary": NpcAnims(4656, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Mercenary
+    "model.unit.camp_assassin": NpcAnims(13514, {"attack": 386, "block": 388, "death": 836, "cast": 390}), // Assassin
+    "model.unit.camp_lucien": NpcAnims(13526, {"idle": 10120, "walk": 10121, "attack": 10123, "death": 10127, "cast": 11408}), // Lucien; his own idle and the block clip wrap him in a black cloak
+    "model.unit.camp_lucien_staff": NpcAnims(13525, {"attack": 10123, "block": 11412, "death": 10127, "cast": 11408}), // Lucien, Bearer of the Staff
+    "model.unit.camp_khazard_guard": NpcAnims(13531, {"attack": 407, "block": 410, "death": 836, "cast": 406}), // Elite Khazard Guard
+    "model.unit.camp_khazard_bowman": NpcAnims(13532, {"attack": 426, "block": 424, "death": 836, "cast": 426}), // Elite Khazard Guard
+    "model.unit.camp_darve": NpcAnims(2342, {"attack": 407, "block": 410, "death": 836, "cast": 406}), // Darve
+    "model.unit.camp_elite_knight": NpcAnims(13463, {"attack": 407, "block": 410, "death": 836, "cast": 406}), // Elite Black Knight
+    "model.unit.camp_elite_ranger": NpcAnims(13467, {"attack": 426, "block": 424, "death": 836, "cast": 426}), // Elite Dark Ranger
+    "model.unit.camp_elite_mage": NpcAnims(13469, {"attack": 1162, "block": 415, "death": 836, "cast": 727}), // Elite Dark Mage
+    "model.unit.camp_surok": NpcAnims(13482, {"attack": 1162, "block": 415, "death": 836, "cast": 727}), // Surok Magis
+    "model.unit.camp_undead_hero": NpcAnims(13453, {"attack": 5487, "block": 5489, "death": 5491, "cast": 5485}), // Undead Hero
+    "model.unit.camp_undead_mage": NpcAnims(13471, {"attack": 5523, "block": 5489, "death": 5491}), // Undead Mage
+    "model.unit.camp_duradel": NpcAnims(13441, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Duradel
+    "model.unit.camp_cyrisus": NpcAnims(13435, {"attack": 428, "block": 415, "death": 836, "cast": 429}), // Cyrisus
+    "model.unit.camp_ghommal": NpcAnims(13437, {"attack": 395, "block": 424, "death": 836, "cast": 2067}), // Ghommal
+    "model.unit.camp_sloane": NpcAnims(13447, {"attack": 401, "block": 424, "death": 836, "cast": 406}), // Sloane
+    "model.unit.camp_idria": NpcAnims(13541, {"attack": 711, "block": 424, "death": 836, "cast": 811}), // Idria
+    "model.unit.camp_balance_elemental": NpcAnims(13529, {"attack": 11354, "block": 11350, "death": 11360, "cast": 11355}), // Balance Elemental
+    "model.unit.camp_tormented_demon": NpcAnims(13599, {"attack": 11392, "block": 11393, "death": 11394, "cast": 11388}), // Tormented Demon
+    // Campaign: people who only talk; the client photographs them like units (Portraits.Of("speaker_...")).
+    "model.unit.speaker_guildmaster": NpcAnims(814, {}),
+    "model.unit.speaker_oziach": NpcAnims(822, {}),
+    "model.unit.speaker_duke": NpcAnims(815, {}),
+    "model.unit.speaker_ned": NpcAnims(824, {}),
+    "model.unit.speaker_jenkins": NpcAnims(825, {}),
+    "model.unit.speaker_klarense": NpcAnims(819, {}),
+    "model.unit.speaker_oracle": NpcAnims(821, {}),
+    "model.unit.speaker_icthlarin": NpcAnims(4199, {}),
+    "model.unit.speaker_azzanadra": NpcAnims(12308, {}),
+    "model.unit.speaker_sliske": NpcAnims(12314, {}),
+    "model.unit.speaker_enakhra": NpcAnims(12310, {}),
+    "model.unit.speaker_ashuelot": NpcAnims(11288, {}),
+    "model.unit.speaker_commander": NpcAnims(1799, {}),
+    "model.unit.speaker_aviansie_captain": NpcAnims(3164, {}),
+    "model.unit.speaker_smith": NpcAnims(12291, {}),
+    "model.unit.speaker_eblis": NpcAnims(688, {}),
+    "model.unit.speaker_bartender": NpcAnims(687, {}),
+    "model.unit.speaker_malak": NpcAnims(686, {}),
+    "model.unit.speaker_rasolo": NpcAnims(679, {}),
+    "model.unit.speaker_troll_child": NpcAnims(697, {}),
+    "model.unit.speaker_winelda": NpcAnims(3447, {}),
+    "model.unit.speaker_idria": NpcAnims(13540, {}),
+    "model.unit.speaker_movario": NpcAnims(13567, {}),
+    "model.unit.speaker_ivy": NpcAnims(13510, {}),
+    "model.unit.speaker_thaerisk": NpcAnims(13511, {}),
+    "model.unit.speaker_akrisae": NpcAnims(13543, {}),
+    "model.unit.speaker_silif": NpcAnims(13519, {}),
+    "model.unit.speaker_darve": NpcAnims(13570, {}),
+    "model.unit.speaker_squall": NpcAnims(13565, {}),
+    "model.unit.speaker_lucien_man": NpcAnims(13607, {}),
+    "model.unit.speaker_turael": NpcAnims(13560, {}),
+    "model.unit.speaker_hazelmere": NpcAnims(13563, {}),
+    "model.unit.speaker_druid_spirit": NpcAnims(13575, {}),
+    "model.unit.speaker_harrallak": NpcAnims(13557, {}),
+    "model.unit.speaker_mazchna": NpcAnims(13561, {}),
+    // Campaign: graphics.
+    "model.fx.camp_cabbage": Effect(772), // BKFORTRESS_CABBAGE_TRAVEL
+    "model.fx.camp_ghost_bolt": Effect(378), // SHADOW_RUSH_TRAVEL
+    "model.fx.camp_shadow_bolt": Effect(380), // SHADOW_BLITZ_TRAVEL
+    "model.fx.camp_shadow_hit": Effect(383), // SHADOW_BARRAGE_IMPACT
+    "model.fx.camp_ice_bolt": Effect(366), // ICE_BURST_TRAVEL
+    "model.fx.camp_blood_bolt": Effect(374), // BLOOD_BLITZ_TRAVEL
+    "model.fx.camp_smoke_bolt": Effect(386), // SMOKE_BLITZ_TRAVEL
+    "model.fx.camp_scarab_bolt": Effect(2152), // TOA_SCARAB_RANGED_PROJECTILE01
+    "model.fx.camp_mahjarrat_bolt": Effect(2304), // a Mahjarrat spell
+    "model.fx.camp_mahjarrat_hit": Effect(2305),
+    "model.fx.camp_lucien_bolt": Effect(2860), // LUC2_LUCIEN_LIGHTNING_PROJ
+    "model.fx.camp_lucien_hit": Effect(2861), // LUC2_LUCIEN_LIGHTNING_IMPACT
+    "model.fx.camp_lucien_cast": Effect(2864), // LUC2_LUCIEN_LIGHTNING_SPOT
+    "model.fx.camp_fire_surge": Effect(1465), // FIRESURGE_TRAVEL
+    "model.fx.camp_fire_surge_hit": Effect(1466),
+    "model.fx.camp_sand": Effect(73), // SLAYER_DUSTDEVIL_DUST
+    "model.fx.camp_web": Effect(1254), // ENTANGLE_WEB
+    "model.fx.camp_wave": Effect(68), // WATERSPLASH
+    "model.fx.camp_nex_smoke": Effect(1998), // NEX_SMOKE_ATTACK_IMPACT
+    "model.fx.camp_nex_blood": Effect(2001), // NEX_BLOOD_ATTACK_IMPACT
+    "model.fx.camp_nex_ice": Effect(2005), // NEX_ICE_ATTACK_IMPACT
+    "model.fx.camp_nex_final": Effect(2008), // NEX_FINALE_ATTACK_IMPACT
+    "model.fx.camp_nex_wrath": Effect(2013), // NEX_MUSHROOM_CLOUD
+    "model.fx.camp_balance_bolt": Effect(2881), // BALANCE_ELEMENTAL_FIRE_ATTACK01
+    "model.fx.camp_balance_hit": Effect(2882),
+    "model.fx.camp_balance_special": Effect(2889),
+    "model.fx.camp_tormented_hit": Effect(2854), // the Tormented Demons
+    "model.fx.camp_bats": Effect(787), // MYQ3_VYREWATCH_TELEPORT_SPELL_PROJ
+    "model.fx.camp_blocked": Effect(1207), // a shield of light
+
+    // ---------------- Graphics ("spot anims") ----------------
+    "model.fx.saradomin_lightning": Effect(76),
+    "model.fx.zamorak_flame": Effect(78),
+    "model.fx.stunned": Effect(80),
+    "model.fx.heal": Effect(84),
+    "model.fx.holy_shield": Effect(1207),   // the Saradomin godsword's special
+    "model.fx.chain_light": Effect(1221),   // Zilyana's light attack
+    "model.fx.demon_bolt": Effect(1223),    // Zakl'n Gritch's ranged projectile
+    "model.fx.demon_fire": Effect(1227),    // the black demons' fireball
+    "model.fx.basilisk_zap": Effect(324),
+    "model.fx.unholy_power": Effect(1205),  // the Zamorak godsword's special
+    "model.fx.level_up": Effect(199),
+    "model.fx.arrow": Effect(15),
+    "model.fx.wind_strike": Effect(91),
+    "model.fx.fire_strike": Effect(100),
+    "model.fx.abyssal_teleport": Effect(409),
+    "model.fx.wind_hit": Effect(92),
+    "model.fx.fire_hit": Effect(101),
+    "model.fx.fire_blast": Effect(131),      // FIREBLAST_IMPACT
+    "model.fx.dragon_fire": Effect(393),     // the King Black Dragon's four breaths
+    "model.fx.dragon_toxic": Effect(394),
+    "model.fx.dragon_ice": Effect(395),
+    "model.fx.dragon_shock": Effect(396),
+    "model.fx.ice_hit": Effect(369),         // ICE_BARRAGE_IMPACT
+    "model.fx.blood": Effect(377),           // SPELL_BLOOD_BARRAGE_IMPACT
+    "model.fx.smoke": Effect(391),           // SMOKE_BARRAGE_IMPACT
+    "model.fx.puff": Effect(86),             // SMOKEPUFF
+    "model.fx.puff_huge": Effect(189),       // SMOKEPUFF_HUGE
+    "model.fx.holy_magic": Effect(1196),     // GODWARS_SARADOMIN_MAGIC_ATTACK
+    "model.fx.unholy_magic": Effect(1224),   // GODWARS_ZAMORAK_MAGIC_ATTACK
+    "model.fx.unholy_bolt": Effect(1225),    // and its projectile
+    "model.fx.warhammer": Effect(1292),      // DRAGON_WARHAMMER special
+    "model.fx.two_handed": Effect(1214),     // DRAGON_2H_SWORD special
+    "model.fx.claws": Effect(1171),          // DRAGON_CLAWS special
+    "model.fx.level_99": Effect(1388),       // LEVELUP_99
+
+    "model.fx.lion_magic": Effect(1182), // Growler's roar, GODWARS magic
+    "model.fx.lion_bolt": Effect(1183),
+    "model.fx.lion_hit": Effect(1184),
+    "model.fx.eagle_spear": Effect(1192), // the aviansies' weapons
+    "model.fx.eagle_bolt": Effect(1194),
+    "model.fx.eagle_magic": Effect(1198),
+    "model.fx.kree_wind": Effect(1199), // Kree'arra
+    "model.fx.kree_magic": Effect(1200),
+    "model.fx.eagle_blade": Effect(1206), // the Armadyl godsword's special
+    "model.fx.war_blade": Effect(1208), // the Bandos godsword's special
+    "model.fx.steelwill_cast": Effect(1216), // Sergeant Steelwill
+    "model.fx.steelwill_bolt": Effect(1217),
+    "model.fx.steelwill_hit": Effect(1218),
+    "model.fx.grimspike_cast": Effect(1219), // Sergeant Grimspike
+    "model.fx.grimspike_bolt": Effect(1220),
+    "model.fx.ice_orb": Effect(368), // ICE_BARRAGE
+    "model.fx.blood_orb": Effect(374), // BLOOD_BARRAGE
+    "model.fx.shadow_orb": Effect(380), // SHADOW_BARRAGE
+    "model.fx.shadow": Effect(383),
+    "model.fx.smoke_orb": Effect(390), // SMOKE_BARRAGE
+    "model.fx.guthan": Effect(398), // the Barrows brothers' sets
+    "model.fx.torag": Effect(399),
+    "model.fx.ahrim": Effect(400),
+    "model.fx.karil": Effect(401),
+    "model.fx.verac": Effect(1041),
+    "model.fx.wind_surge": Effect(1456), // WINDSURGE
+    "model.fx.wind_surge_hit": Effect(1457),
+    "model.fx.wind_wave_hit": Effect(160), // WINDWAVE_IMPACT
+    "model.fx.mahjarrat_bolt": Effect(2304), // Azzanadra and other Mahjarrat
+    "model.fx.mahjarrat_hit": Effect(2305),
+    "model.fx.corp_core": Effect(316), // the Corporeal Beast
+    "model.fx.corp_stomp": Effect(318),
+    "model.fx.magic_dart": Effect(328), // Slayer's Dart
+    "model.fx.magic_dart_hit": Effect(329),
+    "model.fx.entangle": Effect(178),
+    "model.fx.entangle_hit": Effect(179),
+    "model.fx.curse": Effect(109),
+    "model.fx.curse_hit": Effect(110),
+    "model.fx.vulnerability_hit": Effect(169),
+    "model.fx.enfeeble_hit": Effect(172),
+    "model.fx.weaken_hit": Effect(107),
+    "model.fx.poison": Effect(752),
+    "model.fx.web": Effect(1254),
+    "model.fx.ballista_bolt": Effect(183),
+    "model.fx.vengeance": Effect(725),
+    "model.fx.heal_group": Effect(745),
+    "model.fx.troll_rock": Effect(276),
+    "model.fx.fireball": Effect(1226), // the black demons' fireball in flight
+    "model.fx.tormented_bolt": Effect(2853), // the Tormented Demons
+    "model.fx.tormented_hit": Effect(2854),
+    "model.fx.tormented_shield": Effect(2849),
+    "model.fx.crossbow_bolt": Effect(27),
+    "model.fx.mole_mud": Effect(570), // the Giant Mole
+    "model.fx.cerberus_flame": Effect(1247),
+    // The factions' attacks
+    "model.fx.electro_vortex": Effect(1488), // a Rune dragon's lightning
+    "model.fx.vorkath_fire": Effect(1481), // Vorkath's firebomb
+    "model.fx.vorkath_ranged": Effect(1477),
+    "model.fx.tele_block": Effect(345),
+    "model.fx.archaeologist_book": Effect(1259), // the Crazy archaeologist's books
+    "model.fx.chaos_cast": Effect(556), // the Chaos Elemental
+    "model.fx.chaos_bolt": Effect(557),
+    "model.fx.chaos_hit": Effect(558),
+    "model.fx.curse_cast": Effect(108), // Aubury's teleport to the essence mine
+    "model.fx.vanstrom_lightning": Effect(1794), // Vanstrom Klause
+    "model.fx.verzik_bolt": Effect(1594), // Verzik Vitur
+    "model.fx.verzik_blood": Effect(1591),
+    "model.fx.verzik_blood_hit": Effect(1592),
+    "model.fx.dagannoth_spine": Effect(475),
+    "model.fx.scarab": Effect(2081), // CONTACT_SCARAB_RANGED
+    "model.fx.kalphite_bolt": Effect(280), // KALPHITE_GLOW_TRAVEL
+    "model.fx.kalphite_barb": Effect(288), // KALPHITE_SPINE
+    "model.fx.tzhaar_ring": Effect(442),
+    "model.fx.tzhaar_heal": Effect(444),
+    "model.fx.jad_fire": Effect(448), // TzTok-Jad
+    "model.fx.crystal_arrow": Effect(1926),
+    "model.fx.hunllef_magic": Effect(1707), // the Crystalline Hunllef
+    "model.fx.hunllef_magic_hit": Effect(1709),
+    "model.fx.cannonball": Effect(53),
+    "model.fx.cannon_blast": Effect(542),
+    "model.fx.beer": Effect(853),
+    "model.fx.kebab": Effect(854),
+    "model.fx.gnomeball": Effect(55),
+
+    // ---------------- Single objects for boards we lay out ourselves (ArenaView.Boards.cs, ArenaView.Temple.cs) ----------------
+    "piece.skull_throne": Object(56265), // Yama's, in the Chasm of Fire
+    "piece.red_brazier": Object(59465),
+    "piece.gothic_pillar": Object(32687), // Theatre of Blood
+    "piece.dark_pillar": Object(62155),
+    "piece.statue": Object(32633), // Zamorak's statue
+    "piece.banner": Object(4901), // Zamorak standard, Castle Wars
+    "piece.lava_rock": Object(30306), // the Inferno
+    "piece.spires": Object(50928),
+    "piece.rubble": Object(56266),
+    "piece.fire": Object(25156),
+    "piece.portcullis": Object(29726),
+    "piece.banner_red": Object(10543),
+    "piece.banner_blue": Object(10541),
+    "piece.rack": Object(9328),
+    "piece.brazier": Object(11020),
+    "piece.stall_desert": Object(20332),
+    "piece.barrel": Object(2656),
+    "piece.cactus": Object(1403),
+    "piece.tree": Object(1276),
+    "piece.sunflower": Object(5149),
+    "piece.daisies": Object(1189),
+    "piece.lily": Object(1193),
+    "piece.fern": Object(5128),
+    "piece.lilypads": Object(1175),
+    "piece.reeds": Object(5139),
+    "piece.boat": Object(9538),
+    "piece.well": Object(884),
+    "piece.fountain": Object(6751),
+    "piece.stall_fur": Object(632),
+    "piece.stall_silver": Object(628),
+    "piece.stall_books": Object(27092),
+    "piece.stall_food": Object(6946),
+    "piece.bench": Object(27530),
+    "piece.flower_red": Object(1192),
+    "piece.flower_yellow": Object(1197),
+    "piece.knight_stone": Object(38546),
+    "piece.chaos_altar": Object(31583),
+    "piece.blood_fountain": Object(32654),
+    "piece.cursed_stones": Object(29375),
+    "piece.dead_tree": Object(1282),
+    "piece.grave": Object(6438),
+    "piece.coins": Object(34728),
+    "piece.chest": Object(32990),
+    "piece.gold_pile": Object(44989),
+    "piece.dragon_skull": Object(697),
+    "piece.skeleton": Object(14674),
+    "piece.crystal_green": Object(27886),
+    "piece.green_brazier": Object(29314),
+    "piece.white_brazier": Object(51312),
+    "piece.tzhaar_furnace": Object(2966),
+    "piece.tzhaar_statue": Object(11968),
+    "piece.glyph_stones": Object(29366),
+    "piece.magma_rock": Object(31034),
+    "piece.magma_rock_small": Object(31037),
+    "piece.volcano": Object(11978),
+    "piece.saradomin_altar": Object(26364),
+    "piece.saradomin": Object(38450),
+    "piece.gold_lion": Object(38529),
+    "piece.unicorn": Object(38540),
+    "piece.blue_brazier_l": Object(38798),
+    "piece.blue_brazier_r": Object(38801),
+    "piece.wreck": Object(18190),
+    "piece.anchor": Object(28647),
+    "piece.zaros_throne": Object(32686),
+    "piece.zaros_window": Object(32691),
+    "piece.mourner": Object(41458),
+    "piece.zaros_altar": Object(29149),
+    "piece.shadow_crystal": Object(27979),
+    "piece.ice_throne": Object(55979),
+    "piece.frozen_demon": Object(26359),
+    "piece.ice_spikes": Object(55980),
+    "piece.ice_spikes_low": Object(55981),
+    "piece.frozen_warrior": Object(26348),
+    "piece.snow_rock": Object(26415),
+    "piece.menaphite_a": Object(50333),
+    "piece.menaphite_b": Object(50334),
+    "piece.sphinx": Object(6538),
+    "piece.sarcophagus": Object(44934),
+    "piece.palm": Object(2577),
+    "piece.stone_of_jas": Object(53823),
+    "piece.glow_mushrooms": Object(4862),
+    "piece.glow_mushroom": Object(4857),
+    "piece.roots": Object(1985),
+
+    // ---------------- Interface ----------------
+    "ui.background": UiSprite(297),
+    "ui.background_dark": UiSprite(897),
+    "ui.side_background": UiSprite(1031),
+    "ui.border.top_left": UiSprite(310),
+    "ui.border.top_right": UiSprite(311),
+    "ui.border.bottom_left": UiSprite(312),
+    "ui.border.bottom_right": UiSprite(313),
+    "ui.border.horizontal": UiSpriteRect(314, (0, 15, 36, 6)),
+    "ui.border.vertical": UiSpriteRect(315, (15, 0, 6, 36)),
+    "ui.button": UiSprite(761),
+    "ui.button_hover": UiSprite(762),
+    "ui.stone": UiSprite(174),
+    "ui.stone_selected": UiSprite(177),
+    "ui.chat_background": UiSprite(1017),
+    "ui.orb.frame": UiSprite(1071),
+    "ui.orb.hitpoints": UiSprite(1060),
+    "ui.orb.icon.hitpoints": UiSprite(1067),
+    "ui.hit.block": UiSprite(1358),
+    "ui.hit.damage": UiSprite(1359),
+    "ui.hit.poison": UiSprite(1360),
+    "ui.hit.heal": UiSprite(1629),
+    "ui.skill.attack": UiSprite(197),
+    "ui.skill.strength": UiSprite(198),
+    "ui.skill.defence": UiSprite(199),
+    "ui.skill.ranged": UiSprite(200),
+    "ui.skill.prayer": UiSprite(201),
+    "ui.skill.magic": UiSprite(202),
+    "ui.skill.hitpoints": UiSprite(203),
+    "ui.skill.agility": UiSprite(204),
+    "ui.skill.thieving": UiSprite(206),
+    "ui.skill.slayer": UiSprite(216),
+    "ui.skill.hunter": UiSprite(220),
+    "font.p11": Font("p11_full"),
+    "font.p12": Font("p12_full"),
+    "font.b12": Font("b12_full"),
+    "font.q8": Font("q8_full"),
+
+    // ---- Inventory pictures of items and favors (icons.gatlas, then icons/*.png through build_icons.py) ----
+    "item.dragon_dagger": Item(1215),
+    "item.bow_string": Item(1777),
+    "item.rune_kiteshield": Item(1201),
+    "item.mystic_robe_top": Item(4091),
+    "item.shark": Item(385),
+    "item.staff_of_air": Item(1381),
+    "item.prayer_potion": Item(2434), // Prayer potion(4)
+    "item.amulet_of_glory": Item(1712), // Amulet of glory(4)
+    "item.armadyl_godsword": Item(11802),
+    "item.abyssal_whip": Item(4151),
+    "item.bandos_godsword": Item(11804),
+    "item.voidwaker": Item(27690),
+    "item.dharoks_greataxe": Item(4718),
+    "item.staff_of_the_dead": Item(11791),
+    "item.saradomin_godsword": Item(11806),
+    "item.osmumtens_fang": Item(26219),
+    "item.toxic_blowpipe": Item(12926),
+    "item.crystal_bow": Item(23983),
+    "item.twisted_bow": Item(20997),
+    "item.berserker_ring": Item(6737),
+    "item.harmonised_staff": Item(24423),
+    "item.eldritch_staff": Item(24425),
+    "item.zaryte_crossbow": Item(26374),
+    "item.dinhs_bulwark": Item(21015),
+    "item.justiciar_armour": Item(22327), // Justiciar chestguard
+    "item.torags_hammers": Item(4747),
+    "item.arcane_spirit_shield": Item(12825),
+    "item.elysian_spirit_shield": Item(12817),
+    "item.veracs_flail": Item(4755),
+    "item.spectral_spirit_shield": Item(12821),
+    "item.guthans_warspear": Item(4726),
+    "item.ancestral_robes": Item(21021), // Ancestral robe top
+    "item.ring_of_life": Item(2570),
+    "item.serpentine_helm": Item(12931),
+    "item.saradomin_brew": Item(6685), // Saradomin brew(4)
+    "item.sanguinesti_staff": Item(22323),
+    "item.phoenix_necklace": Item(11090),
+    "item.amulet_of_blood_fury": Item(24780),
+    "item.tumekens_shadow": Item(27275),
+    "item.kodai_wand": Item(21006),
+    "item.tome_of_fire": Item(20714),
+    "item.super_restore": Item(3024), // Super restore(4)
+    "item.occult_necklace": Item(12002),
+    "item.scythe_of_vitur": Item(22325),
+    "item.symbol_of_saradomin": Item(3840), // Holy book
+    "item.symbol_of_zamorak": Item(3842), // Unholy book
+    "item.symbol_of_bandos": Item(12608), // Book of War
+    "item.symbol_of_zaros": Item(12612), // Book of Darkness
+    "item.symbol_of_armadyl": Item(12610), // Book of Law
+    "item.grimy_herb_sack": Item(13226), // Herb sack
+    "favor.coin_pouch": Item(22521), // Coin pouch
+    "favor.bank_interest": Item(13302), // Bank key
+    "favor.stocked_shop": Item(11941), // Looting bag
+    "favor.rune_pack": Item(12791), // Rune pouch
+    "favor.iron_rations": Item(2327), // Meat pie
+    "favor.front_line": Item(1127), // Rune platebody
+    "favor.back_line": Item(892), // Rune arrow
+    "favor.student_of_war": Item(4447), // Antique lamp
+    "favor.loyal_band": Item(4315), // Team-1 cape
+    "favor.small_but_quick": Item(88), // Boots of lightness
+    "favor.drill_knight": Item(9753), // Defence cape
+    "favor.drill_brute": Item(9750), // Strength cape
+    "favor.drill_berserker": Item(9747), // Attack cape
+    "favor.drill_ranger": Item(9756), // Ranging cape
+    "favor.drill_rogue": Item(9777), // Thieving cape
+    "favor.drill_mage": Item(9762), // Magic cape
+    "favor.drill_priest": Item(9759), // Prayer cape
+    "favor.drill_commander": Item(9813), // Quest point cape
+    "favor.drill_beast": Item(9948), // Hunter cape
+    "favor.drill_slayer": Item(9786), // Slayer cape
+    "favor.gods_whisper": Item(22299), // Ancient medallion
+    "favor.master_smith": Item(2347), // Hammer
+    "favor.double_slayer_points": Item(4155), // Enchanted gem
+    "favor.blood_money": Item(13307), // Blood money
+    "favor.second_wind": Item(12625), // Stamina potion(4)
+    "favor.prayer_group": Item(536), // Dragon bones
+    "favor.heavy_hitters": Item(4153), // Granite maul
+    "favor.god_symbol": Item(1718), // Holy symbol
+    "favor.full_set": Item(12875), // Verac's armour set
+    "favor.extra_slot": Item(7759), // Toy soldier
+    "favor.heroic": Item(12397), // Royal crown
+    "favor.wrath": Item(21880), // Wrath rune
+    "favor.elite_guard": Item(11335), // Dragon full helm
+    "favor.three_of_a_kind": Item(3706), // Champions token
+}

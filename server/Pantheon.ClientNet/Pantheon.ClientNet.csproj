@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The client's network code (client/Assets/Game/Net), compiled without Unity for the tests and the load tester.
+       Same limits as in Unity: netstandard2.1, C# 9, no nullable annotations. Connections.cs needs Unity, so it isn't here. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\client\Assets\Game\Net\*.cs" Exclude="..\..\client\Assets\Game\Net\Connections.cs" LinkBase="Net" />
+    <ProjectReference Include="..\..\sim\Pantheon.Sim\Pantheon.Sim.csproj" />
+  </ItemGroup>
+
+</Project>

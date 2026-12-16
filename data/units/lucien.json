@@ -1,0 +1,82 @@
+{
+  "_comment": "Lucien and his followers (Armadyl / Zaros).",
+  "units": [
+    {
+      "id": "lucien", "name": "Lucien", "category": "hero", "cost": 5,
+      "domains": ["tempest", "shadow"], "classes": ["mage", "commander"], "kin": "mahjarrat",
+      "attack_style": "magic",
+      "stats": { "hp": 950, "ad": 115, "as": 580, "windup": 6, "armor": 40, "mr": 40, "range": 3, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "staff_of_armadyl", "name": "Staff of Armadyl",
+        "text": "Drains his target and enemies next to it for {damage} magic damage and heals for {heal_pm%} of it.",
+        "values": { "damage": [170, 270, 430], "heal_pm": 500 }
+      }
+    },
+    {
+      "id": "mercenary_axeman", "name": "Mercenary Axeman", "category": "follower", "cost": 1,
+      "domains": ["tempest", "shadow"], "classes": ["berserker"], "kin": "human",
+      "attack_style": "slash",
+      "stats": { "hp": 850, "ad": 66, "as": 650, "windup": 5, "armor": 25, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "dirty_fighting", "name": "Dirty Fighting",
+        "text": "Hits his target for {damage} physical damage, twice as much if it is below half health.",
+        "values": { "damage": [150, 225, 340] }
+      }
+    },
+    {
+      "id": "mercenary_mage", "name": "Mercenary Mage", "category": "follower", "cost": 2,
+      "domains": ["tempest", "shadow"], "classes": ["mage"], "kin": "human",
+      "attack_style": "magic",
+      "stats": { "hp": 490, "ad": 66, "as": 580, "windup": 6, "armor": 30, "mr": 30, "range": 4, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "enfeeble", "name": "Enfeeble",
+        "text": "Hits his target and enemies next to it for {damage} magic damage and breaks {shred_pm%} of their magic resist for {duration s}.",
+        "values": { "damage": [130, 195, 290], "shred_pm": [300, 350, 450], "duration": 100 }
+      }
+    },
+    {
+      "id": "fire_warrior_of_lesarkus", "name": "Fire Warrior of Lesarkus", "category": "follower", "cost": 3,
+      "domains": ["tempest", "shadow"], "classes": ["knight", "mage"],
+      "attack_style": "magic",
+      "stats": { "hp": 990, "ad": 80, "as": 560, "windup": 6, "armor": 45, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "wall_of_fire", "name": "Wall of Fire",
+        "text": "Gains a {shield} shield for {duration s} and sets enemies next to him alight for {burn_per_second} damage a second over {burn_ticks s}.",
+        "values": { "shield": [200, 300, 450], "duration": 80, "radius": 1, "burn_per_second": [40, 60, 90], "burn_ticks": 80 }
+      }
+    },
+    {
+      "id": "movario", "name": "Movario", "category": "follower", "cost": 3,
+      "domains": ["tempest", "shadow"], "classes": ["mage", "rogue"], "kin": "human",
+      "attack_style": "magic",
+      "stats": { "hp": 790, "ad": 82, "as": 650, "windup": 5, "armor": 35, "mr": 35, "range": 2, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "stolen_secrets", "name": "Stolen Secrets",
+        "text": "Silences the enemy closest to casting for {silence_ticks s}, takes {mana} mana and deals {damage} magic damage.",
+        "values": { "damage": [230, 345, 520], "mana": [20, 25, 35], "silence_ticks": [60, 70, 80] }
+      }
+    },
+    {
+      "id": "elite_black_knight", "name": "Elite Black Knight", "category": "follower", "cost": 4,
+      "domains": ["tempest", "shadow"], "classes": ["knight"], "kin": "human",
+      "attack_style": "slash",
+      "stats": { "hp": 1070, "ad": 98, "as": 500, "windup": 8, "armor": 60, "mr": 45, "range": 1, "mana_start": 30, "mana_max": 100 },
+      "ability": {
+        "id": "black_guard", "name": "Black Guard",
+        "text": "Gains a {shield} shield for {duration s}. Enemies within {taunt_radius} hexes must attack him for {taunt_ticks s}.",
+        "values": { "shield": [350, 525, 950], "duration": 100, "taunt_radius": 2, "taunt_ticks": [50, 60, 80] }
+      }
+    },
+    {
+      "id": "tormented_demon", "name": "Tormented Demon", "category": "follower", "cost": 5,
+      "domains": ["tempest", "shadow"], "classes": ["brute"], "kin": "demon",
+      "attack_style": "claws",
+      "stats": { "hp": 1380, "ad": 139, "as": 550, "windup": 8, "armor": 55, "mr": 55, "range": 1, "mana_start": 40, "mana_max": 120 },
+      "ability": {
+        "id": "tormented_fire", "name": "Tormented Fire",
+        "text": "Breathes fire on its target and enemies next to it for {damage} magic damage and takes {reduction_pm%} less damage for {duration s}.",
+        "values": { "damage": [280, 420, 980], "reduction_pm": [350, 400, 550], "duration": 70 }
+      }
+    }
+  ]
+}

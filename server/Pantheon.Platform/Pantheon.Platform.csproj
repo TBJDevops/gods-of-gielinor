@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>Pantheon.Platform</RootNamespace>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <ProjectReference Include="..\..\sim\Pantheon.Sim\Pantheon.Sim.csproj" />
+    <ProjectReference Include="..\Pantheon.Common\Pantheon.Common.csproj" />
+    <!-- Not used as a library: the platform starts it as a separate process, so it only has to be built too. -->
+    <ProjectReference Include="..\Pantheon.Server\Pantheon.Server.csproj" ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+
+</Project>

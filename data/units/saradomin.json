@@ -1,0 +1,93 @@
+{
+  "_comment": "Saradomin units. Stats are 1-star; 'as' is attack speed in per-mille attacks per second (650 = 0.65/s). Ability value arrays are per star [1,2,3]; texts take their numbers from them.",
+  "units": [
+    {
+      "id": "saradomin_knight", "name": "Knight of Saradomin", "category": "god", "cost": 1,
+      "domains": ["holy_light"], "classes": ["knight"], "kin": "human",
+      "attack_style": "slash",
+      "stats": { "hp": 770, "ad": 35, "as": 700, "windup": 5, "armor": 45, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "holy_shield", "name": "Holy Shield",
+        "text": "Gains a {shield} shield for {duration s}. When it breaks, enemies next to him take {burst_damage} magic damage.",
+        "values": { "shield": [250, 400, 650], "duration": [80, 80, 80], "burst_damage": [100, 150, 250] }
+      }
+    },
+    {
+      "id": "saradomin_ranger", "name": "Saradomin Ranger", "category": "god", "cost": 1,
+      "domains": ["holy_light"], "classes": ["ranger"], "kin": "human",
+      "attack_style": "bow",
+      "stats": { "hp": 440, "ad": 40, "as": 800, "windup": 4, "armor": 25, "mr": 25, "range": 4, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "blessed_arrow", "name": "Blessed Arrow",
+        "text": "Fires a holy arrow at the farthest enemy for {damage} magic damage.",
+        "values": { "damage": [200, 300, 450] }
+      }
+    },
+    {
+      "id": "saradomin_priest", "name": "Saradomin Priest", "category": "god", "cost": 2,
+      "domains": ["holy_light"], "classes": ["mage", "priest"], "kin": "human",
+      "attack_style": "magic",
+      "stats": { "hp": 520, "ad": 43, "as": 550, "windup": 6, "armor": 25, "mr": 30, "range": 4, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "saradomin_strike", "name": "Saradomin Strike",
+        "text": "Calls lightning on the tightest group: {damage} magic damage to an enemy and everyone next to it.",
+        "values": { "damage": [180, 270, 400] }
+      }
+    },
+    {
+      "id": "starlight", "name": "Starlight", "category": "god", "cost": 2,
+      "domains": ["holy_light"], "classes": ["beast", "rogue"],
+      "attack_style": "stab",
+      "stats": { "hp": 1370, "ad": 107, "as": 900, "windup": 4, "armor": 30, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "unicorn_charge", "name": "Unicorn Charge",
+        "text": "Charges the enemy with the least health and deals {damage} magic damage to every enemy around.",
+        "values": { "damage": [150, 225, 340] }
+      }
+    },
+    {
+      "id": "justiciar_zachariah", "name": "Justiciar Zachariah", "category": "god", "cost": 3,
+      "domains": ["holy_light"], "classes": ["knight", "slayer"], "kin": "human",
+      "attack_style": "slash",
+      "stats": { "hp": 1040, "ad": 78, "as": 500, "windup": 8, "armor": 55, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "zealots_slam", "name": "Zealot's Slam",
+        "text": "Slams his target: {damage} magic damage to it and enemies next to it, stunning them for {stun_ticks s}.",
+        "values": { "damage": [150, 225, 350], "stun_ticks": [30, 35, 40] }
+      }
+    },
+    {
+      "id": "abbot_langley", "name": "Abbot Langley", "category": "god", "cost": 3,
+      "domains": ["holy_light"], "classes": ["priest"], "kin": "human",
+      "attack_style": "magic",
+      "stats": { "hp": 720, "ad": 52, "as": 600, "windup": 6, "armor": 30, "mr": 35, "range": 3, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "monastery_blessing", "name": "Monastery Blessing",
+        "text": "Heals the {targets} most wounded allies for {heal}. Their attacks deal {on_hit_damage} extra magic damage for {duration s}.",
+        "values": { "heal": [200, 300, 450], "targets": [2, 2, 3], "on_hit_damage": [30, 45, 70], "duration": [80, 80, 80] }
+      }
+    },
+    {
+      "id": "growler", "name": "Growler", "category": "god", "cost": 4,
+      "domains": ["holy_light"], "classes": ["beast", "mage"],
+      "attack_style": "magic",
+      "stats": { "hp": 900, "ad": 100, "as": 600, "windup": 6, "armor": 45, "mr": 45, "range": 3, "mana_start": 30, "mana_max": 100 },
+      "ability": {
+        "id": "holy_roar", "name": "Holy Roar",
+        "text": "Roars at his target: {damage} magic damage to enemies within {radius} hexes of it. They deal {weaken_pm%} less damage for {weaken_ticks s}.",
+        "values": { "damage": [240, 360, 680], "radius": 2, "weaken_pm": [200, 250, 350], "weaken_ticks": 80 }
+      }
+    },
+    {
+      "id": "commander_zilyana", "name": "Commander Zilyana", "category": "god", "cost": 5,
+      "domains": ["holy_light"], "classes": ["commander", "berserker"], "kin": "winged",
+      "attack_style": "slash",
+      "stats": { "hp": 1160, "ad": 67, "as": 1150, "windup": 4, "armor": 55, "mr": 55, "range": 1, "mana_start": 40, "mana_max": 120 },
+      "ability": {
+        "id": "light_of_saradomin", "name": "Light of Saradomin",
+        "text": "Lightning strikes every enemy within {radius} hexes for {damage} magic damage and heals allies there for {heal}.",
+        "values": { "damage": [260, 390, 950], "heal": [140, 210, 500], "radius": 2 }
+      }
+    }
+  ]
+}

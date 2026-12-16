@@ -1,0 +1,53 @@
+diff -ruN -x target a/tools/cache-export/src/export.rs b/tools/cache-export/src/export.rs
+--- a/tools/cache-export/src/export.rs	2026-12-16 02:09:14.408809800 +0000
++++ b/tools/cache-export/src/export.rs	2026-12-16 02:09:14.551274400 +0000
+@@ -55,6 +55,8 @@
+     /// An item's own model, still (its inventory model, recoloured and resized as the client
+     /// draws it on the ground): a projectile that is an item, such as a thrown axe.
+     ItemModel(u32),
++    /// Gielinor Auto Chess: one object of the map (a pillar, a statue), for boards we lay out ourselves.
++    Object(u32),
+     /// Someone who talks in the chatbox (`chathead.<speaker>`): the NPC whose chathead is
+     /// shown. Every one goes into `chathead.grig` (see `crate::chathead`) with the player's.
+     Chathead(u32),
+@@ -1209,6 +1211,12 @@
+                 let model = item_model(store, &item).map_err(|e| format!("{model_id}: {e}"))?;
+                 (model, format!("{} (item {id})", item.name), Vec::new())
+             }
++            SkinSource::Object(id) => {
++                let (model, def) = crate::map::object_model(store, *id)
++                    .map_err(|e| format!("{model_id}: {e}"))?;
++                let anims = def.animation.map(|s| ("idle".to_string(), s)).into_iter().collect();
++                (model, format!("{} (object {id})", def.name), anims)
++            }
+             SkinSource::Effect(id) => {
+                 if let Some(lights) = hd.spotanims.get(id) {
+                     manifest.lights.insert(
+diff -ruN -x target a/tools/cache-export/src/map.rs b/tools/cache-export/src/map.rs
+--- a/tools/cache-export/src/map.rs	2026-12-16 02:09:14.407297600 +0000
++++ b/tools/cache-export/src/map.rs	2026-12-16 02:09:14.550272700 +0000
+@@ -1463,6 +1463,24 @@
+ 
+ /// Object definitions from the cache, decoded once each.
+ /// An object's definition, printed whole (`cache-export object --filter <id>`).
++/// Gielinor Auto Chess: an object's model by itself, recoloured and resized as its definition says.
++pub fn object_model(store: &Store, id: u32) -> Result<(Model, ObjectDef)> {
++    let mut defs = ObjectDefs::load(store)?;
++    let placed = defs.def(id)?.ok_or(format!("object {id} isn't in the cache"))?;
++    let def = defs.look(&placed)?.ok_or(format!("object {id} shows nothing"))?;
++    let ids = [10u8, 22, 0, 2, 4, 5, 1, 3, 9]
++        .into_iter()
++        .find_map(|k| object_models(&def, k))
++        .ok_or(format!("object {id} has no model"))?;
++    let parts = crate::export::load_parts(store, ids)?;
++    let mut model = Model::merge(&parts);
++    for &(from, to) in &def.recolor {
++        model.recolor(from, to);
++    }
++    scale_and_mirror(&mut model, &def, def.mirrored);
++    Ok((model, def))
++}
++
+ pub fn object_debug(store: &Store, id: u32) -> Result<String> {
+     Ok(format!("{:#?}", ObjectDefs::load(store)?.def(id)?))
+ }

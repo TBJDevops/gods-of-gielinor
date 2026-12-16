@@ -1,0 +1,98 @@
+{
+  "_comment": "The written part of the in-game guide and the hints on the HUD. Never write a rule's number by hand: use a placeholder, filled from /data by UI/GuideText.cs.",
+  "tips": {
+    "gold": "Every round pays {base_income} gold; the first few pay less. Saving pays more: 1 extra for each {interest_per_gold} gold you hold, up to {interest_max}. So do winning or losing several fights in a row, up to {streak_max}, and a won fight gives {pvp_win_gold} more.",
+    "level": "Your level is how many units you can have on the board, and better units turn up in the shop. You gain {passive_xp} experience each round, or buy {xp_per_buy} for {xp_cost} gold.",
+    "reroll": "Pay {reroll_cost} gold for {shop_size} new units. A new round also refills the shop.",
+    "ready": "Starts the fight early once everyone is ready.",
+    "lives": "A lost round costs a life, and you try it again with a little extra gold. Without lives the chapter is over.",
+    "guest": "Lent to you by the story. It takes no place in your army and can't be sold or benched.",
+    "health": "When you lose a fight you lose health: more in later stages, and more for every enemy still standing. At zero you are out.",
+    "units": "Units on your board, and how many your level allows. Drag a unit from the bench to a hex.",
+    "renown": "Your champion earns renown in every fight, and more for winning. At {renown_veteran} renown they become a Veteran, at {renown_master} a Master: they grow stronger and new followers join your shop.",
+    "tasks": "Finish your champion's task in the next fight and they grow stronger for the rest of the game.",
+    "items": "Items lie here. Drag one onto a unit to give it, or onto another to combine them. A unit can hold {unit_slots}.",
+    "lock": "Keeps these units for the next round. Places you bought from are filled again, then the lock opens.",
+    "favor": "A favor lasts for the rest of the game.",
+    "favor_reroll": "You can ask for others {favor_rerolls} time in a game.",
+    "exchange": "Players choose {exchange_group} at a time, those with the least health first. If you don't choose in time, you get a random offer."
+  },
+  "chapters": [
+    {
+      "title": "The goal",
+      "lines": [
+        "{players} players, each with {start_hp} health, compete for the favour of the gods. The last one standing wins.",
+        "Between fights you recruit units and place them. The fights themselves run on their own."
+      ]
+    },
+    {
+      "title": "A round",
+      "lines": [
+        "First you plan: buy units, drag them from the bench to the board, and drag the ones you don't need onto the shop to sell them.",
+        "Then your board fights another player's. If you lose, you lose health.",
+        "Stage 1 has {stage1_rounds} rounds against monsters. Later stages have {rounds_per_stage} rounds, and the last one of each is against monsters. Every monster slain pays {gold_per_kill} gold."
+      ]
+    },
+    {
+      "title": "Your god",
+      "lines": [
+        "You choose a god before the first round. Their followers turn up in your shop more than any others.",
+        "At the start of stage {offer_stage} you choose 1 of {offer_count} champions. A champion serves your god and a second one, so units of both gods join your shop, along with the champion's own followers.",
+        "Champions earn renown in every fight. At {renown_veteran} they become a Veteran, at {renown_master} a Master. Each step makes them stronger and unlocks new followers."
+      ]
+    },
+    {
+      "title": "Units and stars",
+      "lines": [
+        "Three copies of a unit combine into one with two stars; three of those make three stars. Every star gives much more health and damage, and a stronger ability.",
+        "A unit gains mana when it attacks and when it is hit. With enough mana it uses its ability.",
+        "Put sturdy units in front and those with a long range at the back."
+      ]
+    },
+    {
+      "title": "Traits",
+      "lines": [
+        "Every unit has traits: its god's, and one or more classes. With enough different units of a trait on the board, the trait wakes up.",
+        "Two copies of the same unit count once. Units on the bench don't count."
+      ]
+    },
+    {
+      "title": "Items",
+      "lines": [
+        "Monsters leave components behind. Any two of the {components} components make one of {combined} items: drop one onto the other, or onto a unit that holds one.",
+        "Drag an item onto a unit to give it. A unit can hold {unit_slots}, and only a herb sack takes them off again. Selling a unit gives its items back.",
+        "From stage {exchange_stage} on, the Grand Exchange opens before round {exchange_round}: everyone takes one of {exchange_slots} offers, an item and a unit, those with the least health first."
+      ]
+    },
+    {
+      "title": "Favors",
+      "lines": [
+        "In rounds {favor_rounds} you choose 1 of {favor_choices} favors. They last for the rest of the game. Everyone is offered the same tier: steel, rune or dragon."
+      ]
+    },
+    {
+      "title": "Gold and levels",
+      "lines": [
+        "Each round pays {base_income} gold, plus 1 for every {interest_per_gold} you have saved, up to {interest_max} at {interest_full} gold. A row of wins or losses pays up to {streak_max} more.",
+        "Your level is the number of units you can place, up to {max_level}. Buying {xp_per_buy} experience costs {xp_cost} gold; a fresh shop costs {reroll_cost}.",
+        "Higher levels find dearer units. Point at your level to see the chances."
+      ]
+    },
+    {
+      "title": "Campaign",
+      "lines": [
+        "Five stories from Gielinor's past, played against armies of their own. The shop, the board and the fights work as always, but each chapter bends a rule or two: the panel on the right says which.",
+        "Nothing hurries you: the fight begins when you press Ready. A lost round costs a life and is tried again.",
+        "Each chapter has three stars. Stars and finished stories give icons, frames, titles and boards that can't be had for points.",
+        "A chapter is saved after every fight. Go on with it from the Campaign page."
+      ]
+    },
+    {
+      "title": "Points",
+      "lines": [
+        "Each won fight against a player earns {win_points} points, and finishing earns {first_points} for first place down to {last_points} for last.",
+        "Points unlock boards and things for your avatar. They never make you stronger."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "about": "Music and sounds for build_audio.py. Numbers are ids in the OSRS cache; names are Jagex's, from the OSRS Wiki's 'List of sound IDs' and music track pages.",
+  "music": {
+    "menu": ["scape main"],
+    "duel_arena": ["duel arena", "shine"],
+    "lumbridge_castle": ["harmony", "autumn voyage"],
+    "varrock_square": ["garden", "medieval", "adventure"],
+    "chaos_temple": ["wilderness", "dark"],
+    "kbd_lair": ["attack5"],
+    "fight_caves": ["#473 tzhaar"],
+    "saradomin_encampment": ["strength of saradomin"],
+    "crandor_dungeon": ["attack2", "dangerous road"],
+    "senntisten_ruins": ["venture2", "venture"],
+    "ancient_prison": ["#709 the ancient prison"],
+    "ancient_pyramid": ["sunburn", "desert voyage"],
+    "infernal_temple": ["zamorak zoo", "armageddon"],
+    "stone_of_jas": ["the sound of guthix"]
+  },
+  "jingles": {"level_up": 29, "won": 152, "placed": 154, "chapter": 153, "lost": 90, "unlock": 62, "star3": 48},
+  "sounds": {
+    "click": 2266, "wrong": 2268, "buy": 2114, "sell": 2115, "reroll": 2417, "xp": 2674, "lock": 2402, "unlock_shop": 2419,
+    "pick": 2582, "put": 2739, "equip": 2248, "item": 2655, "combine": 3790, "loot": 1227, "star2": 4214, "trait": 2676,
+    "patron": 2671, "champion": 4217, "favor": 5940, "fight": 3302, "boss": 2000, "bell": 2192, "tick": 3120, "gong": 3879,
+    "round_won": 2930, "round_lost": 2672, "page": 2417, "found": 4218, "sudden": 3828,
+
+    "slash": 2500, "axe": 2498, "greatsword": 2503, "stab": 2549, "crush": 2508, "punch": 2566, "bite": 3877,
+    "bow": 2702, "longbow": 2700, "crossbow": 2695, "crystal_bow": 1351, "darkbow": 3734, "thrown": 2707, "cannon": 1424,
+    "wind": 220, "wind_hit": 221, "fire": 160, "fire_hit": 161, "smoke": 183, "smoke_hit": 181, "shadow": 178, "shadow_hit": 176,
+    "blood": 108, "blood_hit": 104, "ice": 171, "ice_hit": 169, "dark": 127, "entangle": 151, "dart": 1718, "dart_hit": 174,
+    "holy": 3856, "unholy": 3861, "unholy_hit": 3875, "warmagic": 3868, "warmagic_hit": 3873, "sky": 3851, "sky_hit": 3863, "sky_spear": 3874,
+    "dragonfire": 159, "dragon": 408, "demon": 400, "giant": 448, "goblin": 469, "troll": 861, "tzhaar": 250, "tzhaar_ring": 269,
+    "kalphite": 571, "spines": 555, "scorpion": 3611, "spider": 3604, "skeleton": 776, "spectre": 272, "basilisk": 287, "gargoyle": 428,
+    "bloodveld": 312, "abyssal": 276, "bear": 300, "hound": 1187, "vampire": 879, "werewolf": 489, "bat": 292, "ghost": 436,
+    "heal": 166, "special": 3869, "boost": 2671, "teleport": 200, "stun": 3005, "slam": 3752, "shield_break": 3836,
+    "die_human": 512, "die_undead": 777, "die_demon": 403, "die_giant": 450, "die_goblin": 471, "die_winged": 3849, "die_beast": 3850,
+    "die_dragon": 409, "die_tzhaar": 256, "die_kalphite": 572, "die_vampire": 882, "die_ghost": 438
+  }
+}

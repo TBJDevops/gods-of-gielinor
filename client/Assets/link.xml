@@ -1,0 +1,6 @@
+<!-- Unity's own primitives bring a MeshCollider, which the browser build would otherwise leave out. -->
+<linker>
+  <assembly fullname="UnityEngine.PhysicsModule">
+    <type fullname="UnityEngine.MeshCollider" preserve="all" />
+  </assembly>
+</linker>

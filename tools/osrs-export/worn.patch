@@ -1,0 +1,78 @@
+diff -ru a/tools/cache-export/src/export.rs b/tools/cache-export/src/export.rs
+--- a/tools/cache-export/src/export.rs	2026-12-15 21:22:47.617535300 +0000
++++ b/tools/cache-export/src/export.rs	2026-12-15 21:22:47.940653600 +0000
+@@ -42,6 +42,9 @@
+     /// An NPC with more clips than its stance and walk: clip name -> sequence (`attack`,
+     /// `death`; the NPC definition doesn't name those, they sit beside its stance and walk).
+     NpcAnims(u32, BTreeMap<String, u32>),
++    /// Gielinor Auto Chess: an NPC's stance and walk on a person wearing these items (for NPCs
++    /// whose own model is a ghost, such as the Barrows brothers).
++    Worn(u32, Vec<u32>, BTreeMap<String, u32>),
+     /// The clips the player plays for a weapon type or a skill: clip name -> sequence. Every
+     /// one goes into the player's rig (`player.grig`, see `crate::player`), which the game
+     /// dresses in what the account wears and poses itself.
+@@ -1178,7 +1181,7 @@
+                 }
+                 continue;
+             }
+-            SkinSource::Npc(id) | SkinSource::NpcAnims(id, _) => {
++            SkinSource::Npc(id) | SkinSource::NpcAnims(id, _) | SkinSource::Worn(id, _, _) => {
+                 if let Some(lights) = hd.npcs.get(id) {
+                     manifest.lights.insert(
+                         model_id.clone(),
+@@ -1186,13 +1189,17 @@
+                     );
+                 }
+                 let npc = configs.npc(*id)?;
+-                let model = npc_model(store, &npc).map_err(|e| format!("{model_id}: {e}"))?;
++                let model = match src {
++                    SkinSource::Worn(_, items, _) => crate::player::dressed(store, &configs, items),
++                    _ => npc_model(store, &npc),
++                }
++                .map_err(|e| format!("{model_id}: {e}"))?;
+                 let mut anims: Vec<(String, u32)> =
+                     [("idle", npc.standing_anim), ("walk", npc.walking_anim)]
+                         .into_iter()
+                         .filter_map(|(name, seq)| seq.map(|s| (name.to_string(), s)))
+                         .collect();
+-                if let SkinSource::NpcAnims(_, more) = src {
++                if let SkinSource::NpcAnims(_, more) | SkinSource::Worn(_, _, more) = src {
+                     anims.extend(more.iter().map(|(name, &seq)| (name.clone(), seq)));
+                 }
+                 (model, format!("{} (npc {id})", npc.name), anims)
+diff -ru a/tools/cache-export/src/player.rs b/tools/cache-export/src/player.rs
+--- a/tools/cache-export/src/player.rs	2026-12-15 21:22:48.273654800 +0000
++++ b/tools/cache-export/src/player.rs	2026-12-15 21:22:48.601351800 +0000
+@@ -73,6 +73,32 @@
+     Ok(m)
+ }
+ 
++/// Gielinor Auto Chess: the default body in these worn items, as one model.
++pub fn dressed(store: &Store, configs: &Configs, items: &[u32]) -> Result<Model> {
++    let mut slots: [Option<Model>; rig::SLOTS] = std::array::from_fn(|_| None);
++    for (_, kit) in configs.kits()? {
++        if !kit.selectable || !(0..rig::BODY_PARTS as i32).contains(&kit.body_part) {
++            continue;
++        }
++        let slot = rig::BODY_PART_SLOTS[kit.body_part as usize] as usize;
++        if slots[slot].is_none() {
++            slots[slot] = Some(kit_model(store, &kit)?);
++        }
++    }
++    let mut worn = Vec::new();
++    for &id in items {
++        let item = configs.item(id)?;
++        for &p in &item.wear_pos {
++            if let Some(s) = usize::try_from(p).ok().and_then(|p| slots.get_mut(p)) {
++                *s = None;
++            }
++        }
++        worn.push(worn_model(store, &item, false)?);
++    }
++    worn.extend(slots.into_iter().flatten());
++    Ok(Model::merge(&worn))
++}
++
+ /// A model at rest as a rig part: every vertex (centroids for pivots count them all) with its
+ /// label, and the faces drawn.
+ pub(crate) fn part(

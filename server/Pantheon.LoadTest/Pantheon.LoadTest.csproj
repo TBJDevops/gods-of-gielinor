@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Simulated players that use the real client code against a running platform. Never point it at somebody else's server. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>Pantheon.LoadTest</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Pantheon.ClientNet\Pantheon.ClientNet.csproj" />
+    <ProjectReference Include="..\..\sim\Pantheon.Sim\Pantheon.Sim.csproj" />
+  </ItemGroup>
+
+</Project>

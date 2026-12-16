@@ -1,0 +1,133 @@
+--- a/tools/cache-export/src/map.rs
++++ b/tools/cache-export/src/map.rs
+@@ -733,8 +733,15 @@
+         (bx - regions.region_x * r) as usize,
+         (by - regions.region_y * r) as usize,
+     );
+-    let planes = load_planes(store, regions)?.map(|t| t.crop(ox, oy, size));
+-    let locs: Vec<Loc> = load_locations(store, regions)?
++    // Gielinor Auto Chess: every storey, so buildings keep their upper walls and roofs.
++    let mut all: Vec<Tiles> = load_all_planes(store, regions)?
++        .iter()
++        .map(|t| t.crop(ox, oy, size))
++        .collect();
++    let upper = all.split_off(2);
++    let second = all.pop().ok_or("no planes")?;
++    let planes = [all.pop().ok_or("no planes")?, second];
++    let locs: Vec<Loc> = load_locations_up_to(store, regions, PLANES - 1)?
+         .into_iter()
+         .filter(|l| l.x >= ox && l.y >= oy && l.x < ox + size.0 && l.y < oy + size.1)
+         .map(|mut l| {
+@@ -744,7 +751,7 @@
+         })
+         .collect();
+     build_arena_on(
+-        store, spec, planes, locs, textures, configs, frames, warnings, hd,
++        store, spec, planes, upper, locs, textures, configs, frames, warnings, hd,
+     )
+ }
+ 
+@@ -755,6 +762,7 @@
+     store: &Store,
+     spec: ArenaSpec,
+     planes: [Tiles; 2],
++    upper: Vec<Tiles>,
+     locs: Vec<Loc>,
+     textures: &mut TextureRegistry,
+     configs: &Configs,
+@@ -797,6 +805,20 @@
+         textures,
+     );
+ 
++    // The floors and flat roofs of the storeys above.
++    let layers: Vec<&Tiles> = planes.iter().chain(&upper).collect();
++    for (plane, tiles) in layers.iter().enumerate().skip(1) {
++        add_terrain(
++            &mut mesh,
++            tiles,
++            &floors,
++            &to_game,
++            |i| plane > 1 || !bridge[i],
++            true,
++            textures,
++        );
++    }
++
+     let mut blocked: Vec<bool> = (0..w * h)
+         .map(|i| planes[surface(i)].settings[i] & BLOCKED_TILE != 0)
+         .collect();
+@@ -838,7 +860,7 @@
+         .map(|&(x, y)| ((x - bx) as usize, (y - by) as usize))
+         .collect();
+     for loc in &locs {
+-        if loc.plane == 0 && hidden.contains(&(loc.x, loc.y)) {
++        if hidden.contains(&(loc.x, loc.y)) {
+             continue;
+         }
+         let Some(placed_def) = defs.def(loc.id)? else {
+@@ -849,9 +871,7 @@
+         // The gathering site this object is, if it is one (its instance is linked below).
+         let mut site_here: Option<usize> = None;
+         // Plane-1 objects only exist (for us) on bridge tiles; there, they replace plane 0 for collision.
+-        if loc.plane == 1 && !on_bridge {
+-            continue;
+-        }
++        let above = loc.plane > 1 || (loc.plane == 1 && !on_bridge);
+         // What it looks like (a multiloc as a new player sees it); collision is the placed
+         // object's.
+         let look = defs.look(&placed_def)?;
+@@ -891,7 +911,7 @@
+         }
+         if loc.plane == usize::from(on_bridge) {
+             // At the footprint's centre, raised and turned as 117 HD places them.
+-            let (e, n, base) = object_anchor(&def, loc, &planes[loc.plane]);
++            let (e, n, base) = object_anchor(&def, loc, layers[loc.plane]);
+             let at = to_game(e, n, base).map(|c| c as f32 / TILE as f32);
+             for light in hd.object(loc.id) {
+                 let off = light.turned(loc.rotation);
+@@ -1002,7 +1022,7 @@
+                         animated.len() - 1
+                     }
+                 };
+-                let (e, n, base) = object_anchor(&def, loc, &planes[loc.plane]);
++                let (e, n, base) = object_anchor(&def, loc, layers[loc.plane]);
+                 let p = to_game(e, n, base);
+                 // Game yaw for the model: .gnpc models are turned 180° (they face -Z), and each OSRS
+                 // quarter turn is -90° about Y in game axes; diagonal (type 11) objects add -45°.
+@@ -1017,7 +1037,7 @@
+             // Everything goes in the library, placed by instances, except terrain-following
+             // objects under a bridge (the game's heightmap there is the deck, not the river bed).
+             let mirrored = mirror ^ def.mirrored;
+-            let contour = def.contoured_ground >= 0;
++            let contour = def.contoured_ground >= 0 && !above;
+             if !(contour && loc.plane == 0 && on_bridge) {
+                 let key = (loc.id, kind, mirrored);
+                 let index = match library_index.get(&key) {
+@@ -1032,7 +1052,7 @@
+                     }
+                 };
+                 if let Some(index) = index {
+-                    let (e, n, base) = object_anchor(&def, loc, &planes[loc.plane]);
++                    let (e, n, base) = object_anchor(&def, loc, layers[loc.plane]);
+                     let p = to_game(e, n, base);
+                     // Library models are in game axes; each OSRS quarter turn is -90° about Y and
+                     // diagonal (type 11) objects add -45° (see `place_object`).
+@@ -1056,7 +1076,7 @@
+             }
+             place_object(
+                 &mut mesh,
+-                &planes[loc.plane],
++                layers[loc.plane],
+                 &to_game,
+                 model,
+                 &def,
+--- a/tools/cache-export/src/map/isle.rs
++++ b/tools/cache-export/src/map/isle.rs
+@@ -547,6 +547,7 @@
+         store,
+         spec,
+         [plane, upper],
++        Vec::new(),
+         locs,
+         textures,
+         configs,

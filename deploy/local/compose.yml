@@ -1,0 +1,49 @@
+# The server side on this PC, for testing: the same two services as on Railway (docs/15-multiplayer.md) and the website with
+# the browser game. Start it with "Start server.bat"; docs/17-run-it-yourself.md explains it.
+# Everything listens on 127.0.0.1 only, so nobody else can reach it. server.ps1 makes a new HOST_KEY at every start.
+name: gielinor
+
+x-box: &box
+  image: gielinor-server
+  init: true
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  # Accounts, friends, chat, ranks and the queue.
+  platform:
+    <<: *box
+    build:
+      context: ../..
+      dockerfile: deploy/Dockerfile
+    environment:
+      Platform__HostKey: ${HOST_KEY:-}
+      Platform__InternalBind: 0.0.0.0
+      Platform__QueueWaitMs: ${QUEUE_WAIT_MS:-10000}
+      Platform__WebOrigins__0: http://localhost:8090
+      Platform__WebOrigins__1: http://127.0.0.1:8090
+    ports: ["127.0.0.1:5100:5100"]
+    volumes: ["state:/state"]
+
+  # Runs the matches. On Railway you can have several of these.
+  matches:
+    <<: *box
+    command: ["dotnet", "match-server/Pantheon.Server.dll", "--host"]
+    environment:
+      Host__Key: ${HOST_KEY:-}
+      Host__PlatformUrl: http://platform:5101
+      Host__PublicUrl: ws://127.0.0.1:5200/m/{match}/ws
+    ports: ["127.0.0.1:5200:5200"]
+    depends_on: [platform]
+
+  # The website and the browser game, from release/site (python tools/site/build.py).
+  site:
+    image: caddy:2
+    command: ["caddy", "file-server", "--root", "/site", "--listen", ":80"]
+    ports: ["127.0.0.1:8090:80"]
+    volumes: ["../../release/site:/site:ro"]
+
+volumes:
+  state:

@@ -1,0 +1,47 @@
+# The moving pictures of the trailer (tools/press/trailer.py)
+film intro senntisten_ruins eye 0 4.5 -17 look 0 2 2 fov 40 to 0 1.7 -10.5 look 0 2.5 2 seconds 5
+unit lucien 0 -3.4 180 cast 1.2
+unit commander_zilyana -2.3 -1.4 170 attack 2
+unit nex 2.4 -1.2 190 attack 1.4
+unit general_graardor -4.6 1.4 160 attack 0.5
+unit kril_tsutsaroth 4.8 1.4 200 attack 0.9
+unit kreearra 0 3.6 180 idle 0
+film saradomin saradomin_encampment eye -3 1.2 -9 look 0 1.9 2 fov 42 to 2 2 -8.4 look 0 2 2 seconds 3
+unit commander_zilyana 0 -1.5 180 attack 0.3
+unit saradomin_knight -1.9 -2.2 170 cast 0.65
+unit saradomin_priest 1.9 -2.2 190 attack 1.0
+unit starlight -3.8 0 160 cast 1.35
+unit growler 3.8 0 200 attack 1.7
+unit justiciar_zachariah -1.5 1.4 175 cast 2.05
+unit abbot_langley 1.6 1.4 185 attack 2.4
+film zamorak infernal_temple eye 3.4 2.4 -10 look 0 1.9 2 fov 42 to -1.5 1.1 -8.6 look 0 2 2 seconds 3
+unit kril_tsutsaroth 0 0.4 180 attack 0.3
+unit zakln_gritch -2.4 -1.6 170 cast 0.65
+unit tstanon_karlak 2.4 -1.6 190 attack 1.0
+unit balfrug_kreeyath -4.4 0.6 160 cast 1.35
+unit zamorak_monk 1.2 -3 180 attack 1.7
+unit zamorak_ranger 4.4 0.4 200 cast 2.05
+film bandos duel_arena eye -2.4 1 -9.6 look 0 1.9 2 fov 42 to 2.6 2.2 -8.8 look 0 2 2 seconds 3
+unit general_graardor 0 0.2 180 attack 0.3
+unit sergeant_strongstack -2.2 -1.8 170 cast 0.65
+unit sergeant_steelwill 2.2 -1.8 190 attack 1.0
+unit sergeant_grimspike -4.2 0.2 160 cast 1.35
+unit cyclops 4.4 0.6 200 attack 1.7
+unit ork_warrior 1.1 -3.2 185 cast 2.05
+unit goblin_priest -1.1 -3.2 175 attack 2.4
+film armadyl lumbridge_castle eye 2.6 1 -9.6 look 0 1.9 2 fov 42 to -2.4 3 -9 look 0 2 2 seconds 3
+unit kreearra 0 0.8 180 attack 0.3
+unit wingman_skree -3 -0.8 170 cast 0.65
+unit flight_kilisa 3 -0.8 190 attack 1.0
+unit armadyl_warrior -1.4 -3 175 cast 1.35
+unit armadyl_mage 1.4 -3 185 attack 1.7
+unit flockleader_geerin 5 1.6 200 cast 2.05
+unit guardian_of_armadyl -5 1.6 160 attack 2.4
+film zaros ancient_prison eye -3 3 -10 look 0 1.9 2 fov 42 to 1.8 1.2 -8.6 look 0 2 2 seconds 3
+unit nex 0 -0.6 180 attack 0.3
+unit azzanadra -2.6 -1.4 170 cast 0.65
+unit zaros_warrior 2.4 -1.8 190 attack 1.0
+unit cruor 4.4 0.4 200 cast 1.35
+unit glacies -4.6 0.4 160 attack 1.7
+unit fumus -1.6 1.8 180 cast 2.05
+unit umbra 1.8 1.8 180 attack 2.4

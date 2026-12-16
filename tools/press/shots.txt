@@ -1,0 +1,138 @@
+# Pictures for the website and the press: see AutoPilot.Press. GodsOfGielinor.exe -autoplay -autoplay-press tools/press/shots.txt -autoplay-out DIR
+shot key senntisten_ruins eye 0 1.5 -11 look 0 2.6 2 fov 40
+unit lucien 0 -3.4 180 idle 0
+unit commander_zilyana -2.3 -1.4 170 idle 0
+unit nex 2.4 -1.2 190 idle 0
+unit general_graardor -4.6 1.4 160 attack 0.4
+unit kril_tsutsaroth 4.8 1.4 200 attack 0.3
+unit kreearra 0 3.6 180 idle 0.3
+shot side senntisten_ruins eye -3.4 1.7 -14.5 look -3.4 2.3 2 fov 40
+unit lucien 0 -3.4 180 idle 0
+unit commander_zilyana -2.3 -1.4 170 idle 0
+unit nex 2.4 -1.2 190 idle 0
+unit general_graardor -4.6 1.4 160 attack 0.4
+unit kril_tsutsaroth 4.8 1.4 200 attack 0.3
+unit kreearra 0 3.6 180 idle 0.3
+shot key3 duel_arena eye 0 1.5 -11 look 0 2.6 2 fov 40
+unit lucien 0 -3.4 180 idle 0
+unit commander_zilyana -2.3 -1.4 170 attack 0.4
+unit nex 2.4 -1.2 190 idle 0
+unit general_graardor -4.6 1.4 160 attack 0.4
+unit kril_tsutsaroth 4.8 1.4 200 attack 0.4
+unit kreearra 0 3.6 180 attack 0.3
+shot saradomin saradomin_encampment eye 0 1.6 -10 look 0 1.9 2 fov 40
+unit commander_zilyana 0 -1.5 180 idle 0
+unit saradomin_knight -1.9 -2.2 170 idle 0
+unit saradomin_priest 1.9 -2.2 190 idle 0
+unit starlight -3.8 0 160 idle 0
+unit growler 3.8 0 200 idle 0
+unit justiciar_zachariah -1.5 1.4 175 idle 0
+unit abbot_langley 1.6 1.4 185 idle 0
+shot zamorak infernal_temple eye 0 1.6 -10 look 0 2.2 2 fov 40
+unit kril_tsutsaroth 0 0.4 180 idle 0
+unit zakln_gritch -2.4 -1.6 170 idle 0
+unit tstanon_karlak 2.4 -1.6 190 idle 0
+unit balfrug_kreeyath -4.4 0.6 160 idle 0
+unit zamorak_monk 1.2 -3 180 cast 0.5
+unit zamorak_ranger 4.4 0.4 200 idle 0
+shot bandos duel_arena eye 0 1.6 -10 look 0 2.1 2 fov 40
+unit general_graardor 0 0.2 180 idle 0
+unit sergeant_strongstack -2.2 -1.8 170 idle 0
+unit sergeant_steelwill 2.2 -1.8 190 idle 0
+unit sergeant_grimspike -4.2 0.2 160 idle 0
+unit cyclops 4.4 0.6 200 idle 0
+unit ork_warrior 1.1 -3.2 185 idle 0
+unit goblin_priest -1.1 -3.2 175 idle 0
+shot armadyl lumbridge_castle eye 0 2.4 -9.5 look 0 3.3 2 fov 40
+unit kreearra 0 0.8 180 idle 0
+unit wingman_skree -3 -0.8 170 idle 0
+unit flight_kilisa 3 -0.8 190 idle 0
+unit armadyl_warrior -1.4 -3 175 idle 0
+unit armadyl_mage 1.4 -3 185 idle 0
+unit flockleader_geerin 5 1.6 200 idle 0
+unit guardian_of_armadyl -5 1.6 160 idle 0
+shot zaros ancient_prison eye 0 1.6 -10 look 0 2 2 fov 40
+unit nex 0 -0.6 180 idle 0
+unit azzanadra -2.6 -1.4 170 idle 0
+unit zaros_warrior 2.4 -1.8 190 idle 0
+unit cruor 4.4 0.4 200 idle 0
+unit glacies -4.6 0.4 160 idle 0
+unit fumus -1.6 1.8 180 idle 0
+unit umbra 1.8 1.8 180 idle 0
+shot wide senntisten_ruins eye 0 1.3 -13 look 0 3.2 2 fov 30
+unit lucien 0 -3.4 180 idle 0
+unit commander_zilyana -2.4 -1.6 170 idle 0
+unit nex 2.5 -1.4 190 idle 0
+unit general_graardor -4.9 0.8 160 attack 0.4
+unit kril_tsutsaroth 5.1 0.8 200 attack 0.3
+unit kreearra 0 3.6 180 idle 0.3
+unit growler -7 -1 150 idle 0
+unit dharok 7 -1.6 205 idle 0
+unit vannaka -3.9 -3 165 idle 0
+unit ahrim 4.1 -3 195 idle 0
+unit azzanadra 7.4 1.6 205 idle 0
+unit sergeant_strongstack -7.6 1.6 155 idle 0
+shot board_duel_arena duel_arena eye 0 13.6 -15.4 look 0 0 -1 fov 46
+shot board_lumbridge_castle lumbridge_castle eye 0 13.6 -15.4 look 0 0 -1 fov 46
+shot board_varrock_square varrock_square eye 0 13.6 -15.4 look 0 0 -1 fov 46
+shot board_chaos_temple chaos_temple eye 0 13.6 -15.4 look 0 0 -1 fov 46
+shot board_kbd_lair kbd_lair eye 0 13.6 -15.4 look 0 0 -1 fov 46
+shot board_fight_caves fight_caves eye 0 13.6 -15.4 look 0 0 -1 fov 46
+shot board_saradomin_encampment saradomin_encampment eye 0 13.6 -15.4 look 0 0 -1 fov 46
+shot board_infernal_temple infernal_temple eye 0 13.6 -15.4 look 0 0 -1 fov 46
+shot board_crandor_dungeon crandor_dungeon eye 0 13.6 -15.4 look 0 0 -1 fov 46
+shot board_senntisten_ruins senntisten_ruins eye 0 13.6 -15.4 look 0 0 -1 fov 46
+shot board_ancient_prison ancient_prison eye 0 13.6 -15.4 look 0 0 -1 fov 46
+shot board_ancient_pyramid ancient_pyramid eye 0 13.6 -15.4 look 0 0 -1 fov 46
+shot board_stone_of_jas stone_of_jas eye 0 13.6 -15.4 look 0 0 -1 fov 46
+cut commander_zilyana 200 idle 0
+cut kril_tsutsaroth 200 idle 0
+cut general_graardor 200 idle 0
+cut kreearra 200 idle 0
+cut nex 200 idle 0
+cut vannaka 200 idle 0
+cut dharok 200 idle 0
+cut lucien 200 idle 0
+cut commander_montai 200 idle 0
+cut general_khazard 200 idle 0
+cut king_black_dragon 200 idle 0
+cut vorkath 200 idle 0
+cut cerberus 200 idle 0
+cut verzik_vitur 200 idle 0
+cut tztok_jad 200 idle 0
+# every unit of the gods, for the cards on the website
+cut saradomin_knight 160 idle 0
+cut saradomin_ranger 160 idle 0
+cut saradomin_priest 160 idle 0
+cut starlight 160 idle 0
+cut justiciar_zachariah 160 idle 0
+cut abbot_langley 160 idle 0
+cut growler 160 idle 0
+cut bloodveld 160 idle 0
+cut zamorak_ranger 160 idle 0
+cut imp 160 idle 0
+cut zamorak_monk 160 idle 0
+cut zakln_gritch 160 idle 0
+cut tstanon_karlak 160 idle 0
+cut balfrug_kreeyath 160 idle 0
+cut hobgoblin 160 idle 0
+cut goblin_priest 160 idle 0
+cut ork_warrior 160 idle 0
+cut cyclops 160 idle 0
+cut sergeant_steelwill 160 idle 0
+cut sergeant_strongstack 160 idle 0
+cut sergeant_grimspike 160 idle 0
+cut guardian_of_armadyl 160 idle 0
+cut armadyl_ranger 160 idle 0
+cut armadyl_warrior 160 idle 0
+cut armadyl_mage 160 idle 0
+cut wingman_skree 160 idle 0
+cut flight_kilisa 160 idle 0
+cut flockleader_geerin 160 idle 0
+cut zaros_warrior 160 idle 0
+cut blood_reaver 160 idle 0
+cut fumus 160 idle 0
+cut umbra 160 idle 0
+cut cruor 160 idle 0
+cut glacies 160 idle 0
+cut azzanadra 160 idle 0

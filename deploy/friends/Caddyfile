@@ -1,0 +1,38 @@
+# Used by host.ps1: joins the platform and its matches behind one local port, which cloudflared makes reachable.
+# The same routes as ../Caddyfile. Only this PC can open the port itself.
+{
+	admin off
+	auto_https off
+	persist_config off
+	log {
+		level ERROR
+	}
+}
+
+http://:5180 {
+	bind 127.0.0.1
+
+	# Only match ports (5200-5299), and only their socket.
+	@match path_regexp port ^/m/(52[0-9][0-9])/ws$
+	handle @match {
+		rewrite * /ws
+		reverse_proxy 127.0.0.1:{re.port.1} {
+			header_up X-Forwarded-For {http.request.header.Cf-Connecting-Ip}
+		}
+	}
+
+	# The platform's public API. The internal port (5101) is never passed on.
+	@api path /v1/* /healthz
+	handle @api {
+		request_body {
+			max_size 16KB
+		}
+		reverse_proxy 127.0.0.1:5100 {
+			header_up X-Forwarded-For {http.request.header.Cf-Connecting-Ip}
+		}
+	}
+
+	handle {
+		respond 404
+	}
+}

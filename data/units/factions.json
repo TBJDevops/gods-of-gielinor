@@ -1,0 +1,425 @@
+{
+  "_comment": "The ten factions (docs/13-factions.md), four units each. A faction takes the place of a kin. The last two units are never sold: they join during a fight (the Dwarves' cannon, the Kalphite Queen's second form).",
+  "units": [
+    {
+      "id": "baby_blue_dragon", "name": "Baby Blue Dragon", "cost": 1, "category": "neutral",
+      "domains": [], "classes": ["beast"], "kin": null, "faction": "dragonkin", "attack_style": "bite",
+      "stats": { "hp": 740, "ad": 58, "as": 600, "windup": 6, "armor": 25, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "growth_spurt", "name": "Growth Spurt",
+        "text": "Recovers {heal} health and grows: {growth_pm%} more damage for the rest of the fight, up to {max_growth} times.",
+        "values": { "heal": [135, 200, 300], "growth_pm": [120, 150, 200], "max_growth": 4 }
+      }
+    },
+    {
+      "id": "rune_dragon", "name": "Rune Dragon", "cost": 3, "category": "neutral",
+      "domains": [], "classes": ["knight"], "kin": null, "faction": "dragonkin", "attack_style": "claws",
+      "stats": { "hp": 1120, "ad": 81, "as": 480, "windup": 9, "armor": 55, "mr": 40, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "runic_discharge", "name": "Runic Discharge",
+        "text": "Electricity hits every enemy next to it for {damage} magic damage. Gains a {shield} shield per enemy hit, for {duration s}.",
+        "values": { "radius": 1, "damage": [170, 255, 380], "shield": [130, 195, 290], "duration": 80 }
+      }
+    },
+    {
+      "id": "zorgoth", "name": "Zorgoth", "cost": 4, "category": "neutral",
+      "domains": [], "classes": ["mage", "commander"], "kin": null, "faction": "dragonkin", "attack_style": "breath",
+      "stats": { "hp": 860, "ad": 107, "as": 560, "windup": 6, "armor": 45, "mr": 45, "range": 3, "mana_start": 30, "mana_max": 100 },
+      "ability": {
+        "id": "dragonkin_fire", "name": "Dragonkin Fire",
+        "text": "Breathes fire through every enemy in a line: {damage} magic damage, and they lose {shred_pm%} of their magic resist for {duration s}.",
+        "values": { "damage": [370, 555, 1040], "shred_pm": [250, 300, 400], "duration": 100 }
+      }
+    },
+    {
+      "id": "vorkath", "name": "Vorkath", "cost": 5, "category": "neutral",
+      "domains": [], "classes": ["brute", "mage"], "kin": null, "faction": "dragonkin", "attack_style": "breath",
+      "stats": { "hp": 1300, "ad": 180, "as": 420, "windup": 10, "armor": 55, "mr": 55, "range": 3, "mana_start": 40, "mana_max": 120 },
+      "ability": {
+        "id": "deadly_firebomb", "name": "Deadly Firebomb",
+        "text": "Spits a fireball into the tightest group: {damage} magic damage to the enemy it lands on, {splash} to those next to it.",
+        "values": { "damage": [650, 975, 2400], "splash": [265, 400, 950] }
+      }
+    },
+    {
+      "id": "revenant_hellhound", "name": "Revenant Hellhound", "cost": 1, "category": "neutral",
+      "domains": [], "classes": ["rogue"], "kin": null, "faction": "wilderness", "attack_style": "bite",
+      "stats": { "hp": 570, "ad": 37, "as": 950, "windup": 3, "armor": 25, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "tele_block", "name": "Tele Block",
+        "text": "Bites its target for {damage} magic damage. It can't move for {root_ticks s} or use its ability for {silence_ticks s}.",
+        "values": { "damage": [190, 285, 430], "root_ticks": [60, 70, 80], "silence_ticks": [60, 70, 80] }
+      }
+    },
+    {
+      "id": "crazy_archaeologist", "name": "Crazy Archaeologist", "cost": 2, "category": "neutral",
+      "domains": [], "classes": ["mage"], "kin": null, "faction": "wilderness", "attack_style": "magic",
+      "stats": { "hp": 540, "ad": 69, "as": 560, "windup": 6, "armor": 30, "mr": 30, "range": 4, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "rain_of_knowledge", "name": "Rain of Knowledge",
+        "text": "Hurls {books} exploding books at random enemies: {damage} magic damage each, and {splash} to enemies next to them.",
+        "values": { "books": 3, "damage": [120, 180, 270], "splash": [55, 83, 125] }
+      }
+    },
+    {
+      "id": "callisto", "name": "Callisto", "cost": 4, "category": "neutral",
+      "domains": [], "classes": ["beast", "brute"], "kin": null, "faction": "wilderness", "attack_style": "claws",
+      "stats": { "hp": 1140, "ad": 135, "as": 440, "windup": 10, "armor": 45, "mr": 45, "range": 1, "mana_start": 30, "mana_max": 100 },
+      "ability": {
+        "id": "callistos_roar", "name": "Callisto's Roar",
+        "text": "Enemies within {radius} hexes take {damage} physical damage, are thrown {push} hexes back and attack {slow_pm%} slower for {slow_ticks s}.",
+        "values": { "radius": 2, "damage": [220, 330, 680], "push": 2, "slow_pm": [300, 350, 450], "slow_ticks": 80 }
+      }
+    },
+    {
+      "id": "chaos_elemental", "name": "Chaos Elemental", "cost": 5, "category": "neutral",
+      "domains": [], "classes": ["mage"], "kin": null, "faction": "wilderness", "attack_style": "magic",
+      "stats": { "hp": 1000, "ad": 118, "as": 650, "windup": 6, "armor": 55, "mr": 55, "range": 4, "mana_start": 40, "mana_max": 120 },
+      "ability": {
+        "id": "primal_chaos", "name": "Primal Chaos",
+        "text": "Three bolts at random enemies. Confusion: {damage} magic damage and a teleport far away. Madness: {damage}, and {weaken_pm%} less damage dealt for {weaken_ticks s}. Discord: {discord}.",
+        "values": { "damage": [290, 435, 1050], "discord": [580, 870, 2100], "weaken_pm": [500, 600, 800], "weaken_ticks": 100 }
+      }
+    },
+    {
+      "id": "varrock_guard", "name": "Varrock Guard", "cost": 1, "category": "neutral",
+      "domains": [], "classes": ["knight"], "kin": null, "faction": "varrock", "attack_style": "slash",
+      "stats": { "hp": 770, "ad": 42, "as": 650, "windup": 5, "armor": 40, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "shield_wall", "name": "Shield Wall",
+        "text": "Shields himself and every ally next to him for {shield} during {duration s}.",
+        "values": { "shield": [120, 180, 280], "duration": 80 }
+      }
+    },
+    {
+      "id": "aubury", "name": "Aubury", "cost": 2, "category": "neutral",
+      "domains": [], "classes": ["mage"], "kin": null, "faction": "varrock", "attack_style": "magic",
+      "stats": { "hp": 600, "ad": 73, "as": 580, "windup": 6, "armor": 30, "mr": 30, "range": 4, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "essence_teleport", "name": "Essence Teleport",
+        "text": "Sends the nearest enemy to the far side of the board with {damage} magic damage. It is stunned for {stun_ticks s}.",
+        "values": { "damage": [260, 390, 580], "stun_ticks": [25, 30, 40] }
+      }
+    },
+    {
+      "id": "captain_rovin", "name": "Captain Rovin", "cost": 3, "category": "neutral",
+      "domains": [], "classes": ["slayer"], "kin": null, "faction": "varrock", "attack_style": "slash",
+      "stats": { "hp": 960, "ad": 74, "as": 700, "windup": 5, "armor": 40, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "captains_orders", "name": "Captain's Orders",
+        "text": "Hits his target for {damage} physical damage, {per_ally_pm%} more for each ally next to him.",
+        "values": { "damage": [280, 420, 630], "per_ally_pm": [250, 300, 350] }
+      }
+    },
+    {
+      "id": "king_roald", "name": "King Roald", "cost": 4, "category": "neutral",
+      "domains": [], "classes": ["commander"], "kin": null, "faction": "varrock", "attack_style": "crush",
+      "stats": { "hp": 980, "ad": 90, "as": 650, "windup": 5, "armor": 45, "mr": 45, "range": 1, "mana_start": 30, "mana_max": 100 },
+      "ability": {
+        "id": "royal_decree", "name": "Royal Decree",
+        "text": "Every ally gains a {shield} shield for {duration s}.",
+        "values": { "shield": [200, 300, 580], "duration": 80 }
+      }
+    },
+    {
+      "id": "werewolf", "name": "Werewolf", "cost": 1, "category": "neutral",
+      "domains": [], "classes": ["berserker"], "kin": null, "faction": "morytania", "attack_style": "claws",
+      "stats": { "hp": 720, "ad": 42, "as": 850, "windup": 4, "armor": 25, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "rend", "name": "Rend",
+        "text": "Tears at its target for {damage} physical damage, {wounded_pm%} more if it is already bleeding, and leaves it bleeding for {bleed_per_second} a second over {bleed_ticks s}.",
+        "values": { "damage": [140, 210, 315], "wounded_pm": 500, "bleed_per_second": [25, 38, 57], "bleed_ticks": 100 }
+      }
+    },
+    {
+      "id": "vyrewatch", "name": "Vyrewatch", "cost": 2, "category": "neutral",
+      "domains": [], "classes": ["rogue"], "kin": null, "faction": "morytania", "attack_style": "stab",
+      "stats": { "hp": 840, "ad": 58, "as": 830, "windup": 4, "armor": 30, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "blood_tithe", "name": "Blood Tithe",
+        "text": "Drains its target for {damage} magic damage and gives {heal_pm%} of that to the most wounded ally as health.",
+        "values": { "damage": [270, 405, 610], "heal_pm": 700 }
+      }
+    },
+    {
+      "id": "vanstrom_klause", "name": "Vanstrom Klause", "cost": 4, "category": "neutral",
+      "domains": [], "classes": ["mage"], "kin": null, "faction": "morytania", "attack_style": "magic",
+      "stats": { "hp": 980, "ad": 100, "as": 600, "windup": 6, "armor": 50, "mr": 50, "range": 1, "mana_start": 30, "mana_max": 100 },
+      "ability": {
+        "id": "darkness", "name": "Darkness",
+        "text": "Darkness takes his target and every enemy that is fighting him: {damage} magic damage, and stunned for {stun_ticks s}.",
+        "values": { "damage": [320, 480, 900], "stun_ticks": [30, 35, 50] }
+      }
+    },
+    {
+      "id": "verzik_vitur", "name": "Verzik Vitur", "cost": 5, "category": "neutral",
+      "domains": [], "classes": ["mage", "ranger"], "kin": null, "faction": "morytania", "attack_style": "magic",
+      "stats": { "hp": 1080, "ad": 145, "as": 590, "windup": 7, "armor": 55, "mr": 55, "range": 4, "mana_start": 40, "mana_max": 120 },
+      "ability": {
+        "id": "crimson_tornadoes", "name": "Crimson Tornadoes",
+        "text": "{tornadoes} blood tornadoes hit the healthiest enemies for {damage} plus {hp_pm%} of their current health as magic damage. She heals for {heal_pm%} of it.",
+        "values": { "tornadoes": [3, 3, 4], "damage": [220, 330, 700], "hp_pm": [150, 180, 250], "heal_pm": 500 }
+      }
+    },
+    {
+      "id": "fremennik_warrior", "name": "Fremennik Warrior", "cost": 1, "category": "neutral",
+      "domains": [], "classes": ["berserker"], "kin": null, "faction": "fremennik", "attack_style": "slash",
+      "stats": { "hp": 760, "ad": 60, "as": 640, "windup": 5, "armor": 25, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "glory_strike", "name": "Glory Strike",
+        "text": "Hits his target for {damage} physical damage. If that kills it, he is ready to do it again.",
+        "values": { "damage": [240, 360, 560] }
+      }
+    },
+    {
+      "id": "dagannoth", "name": "Dagannoth", "cost": 2, "category": "neutral",
+      "domains": [], "classes": ["ranger"], "kin": null, "faction": "fremennik", "attack_style": "bow",
+      "stats": { "hp": 600, "ad": 64, "as": 740, "windup": 5, "armor": 30, "mr": 30, "range": 4, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "spine_volley", "name": "Spine Volley",
+        "text": "Shoots spines over the front line at the {spines} farthest enemies for {damage} physical damage each.",
+        "values": { "spines": 2, "damage": [220, 330, 500] }
+      }
+    },
+    {
+      "id": "koschei", "name": "Koschei the Deathless", "cost": 3, "category": "neutral",
+      "domains": [], "classes": ["slayer"], "kin": null, "faction": "fremennik", "attack_style": "slash",
+      "stats": { "hp": 920, "ad": 74, "as": 720, "windup": 5, "armor": 35, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "trial_of_combat", "name": "Trial of Combat",
+        "text": "Nobody wears armour in his trial: his target loses {strip_pm%} of its armor and magic resist for {duration s}. Then he hits it for {damage} physical damage.",
+        "values": { "strip_pm": [600, 700, 850], "duration": 100, "damage": [290, 435, 650] }
+      }
+    },
+    {
+      "id": "brundt", "name": "Brundt the Chieftain", "cost": 4, "category": "neutral",
+      "domains": [], "classes": ["commander", "brute"], "kin": null, "faction": "fremennik", "attack_style": "crush",
+      "stats": { "hp": 1040, "ad": 105, "as": 560, "windup": 8, "armor": 50, "mr": 45, "range": 1, "mana_start": 30, "mana_max": 100 },
+      "ability": {
+        "id": "toast_to_the_fallen", "name": "Toast to the Fallen",
+        "text": "Allies within {radius} hexes recover {heal} health, {per_fallen_pm%} more for each ally that has fallen.",
+        "values": { "radius": 2, "heal": [170, 255, 490], "per_fallen_pm": 200 }
+      }
+    },
+    {
+      "id": "menaphite_guard", "name": "Menaphite Guard", "cost": 1, "category": "neutral",
+      "domains": [], "classes": ["knight"], "kin": null, "faction": "kharidian", "attack_style": "slash",
+      "stats": { "hp": 720, "ad": 42, "as": 620, "windup": 5, "armor": 40, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "sandstorm", "name": "Sandstorm",
+        "text": "Sand blinds enemies next to him: {damage} magic damage, and they deal {weaken_pm%} less damage for {weaken_ticks s}.",
+        "values": { "damage": [85, 128, 190], "weaken_pm": [250, 300, 400], "weaken_ticks": 80 }
+      }
+    },
+    {
+      "id": "high_priest_of_scabaras", "name": "High Priest of Scabaras", "cost": 2, "category": "neutral",
+      "domains": [], "classes": ["priest"], "kin": null, "faction": "kharidian", "attack_style": "magic",
+      "stats": { "hp": 550, "ad": 69, "as": 580, "windup": 6, "armor": 30, "mr": 30, "range": 3, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "scarab_swarm", "name": "Scarab Swarm",
+        "text": "Scarabs eat at the {targets} nearest enemies for {scarabs_per_second} damage a second over {scarabs_ticks s}. The most wounded ally recovers {heal} health.",
+        "values": { "targets": 2, "scarabs_per_second": [25, 38, 57], "scarabs_ticks": 80, "heal": [125, 190, 285] }
+      }
+    },
+    {
+      "id": "locust_rider", "name": "Locust Rider", "cost": 3, "category": "neutral",
+      "domains": [], "classes": ["ranger"], "kin": null, "faction": "kharidian", "attack_style": "bow",
+      "stats": { "hp": 730, "ad": 72, "as": 780, "windup": 5, "armor": 35, "mr": 35, "range": 4, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "hop_and_shoot", "name": "Hop and Shoot",
+        "text": "Hops up to {hop} hexes away from enemies close by, then hits its target for {damage} physical damage. Poison deals {poison_per_second} a second over {poison_ticks s}, and the target heals {heal_cut_pm%} less.",
+        "values": { "hop": 2, "damage": [260, 390, 600], "poison_per_second": [40, 60, 90], "poison_ticks": 80, "heal_cut_pm": 500 }
+      }
+    },
+    {
+      "id": "kalphite_queen", "name": "Kalphite Queen", "cost": 5, "category": "neutral",
+      "domains": [], "classes": ["beast", "ranger"], "kin": null, "faction": "kharidian", "attack_style": "magic",
+      "stats": { "hp": 1000, "ad": 155, "as": 520, "windup": 8, "armor": 55, "mr": 55, "range": 2, "mana_start": 40, "mana_max": 120 },
+      "ability": {
+        "id": "kalphite_barbs", "name": "Kalphite Barbs",
+        "text": "Shoots the {targets} nearest enemies for {damage} physical damage. When she dies, she takes wing and fights on with {second_form_pm%} of her health, out of reach of melee attacks for {airborne_ticks s}.",
+        "values": { "targets": [3, 3, 5], "damage": [290, 435, 1050], "second_form_pm": [600, 650, 750], "airborne_ticks": 60 }
+      }
+    },
+    {
+      "id": "tzhaar_xil", "name": "TzHaar-Xil", "cost": 1, "category": "neutral",
+      "domains": [], "classes": ["ranger"], "kin": null, "faction": "tzhaar", "attack_style": "bow",
+      "stats": { "hp": 470, "ad": 46, "as": 700, "windup": 5, "armor": 25, "mr": 25, "range": 3, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "obsidian_ring", "name": "Obsidian Ring",
+        "text": "Throws a ring through every enemy in a line for {damage} physical damage. It hits them again on its way back.",
+        "values": { "damage": [100, 150, 225] }
+      }
+    },
+    {
+      "id": "tzhaar_ket", "name": "TzHaar-Ket", "cost": 2, "category": "neutral",
+      "domains": [], "classes": ["brute"], "kin": null, "faction": "tzhaar", "attack_style": "crush",
+      "stats": { "hp": 780, "ad": 84, "as": 450, "windup": 9, "armor": 35, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "obsidian_maul", "name": "Obsidian Maul",
+        "text": "Crushes its target for {damage} plus {hp_pm%} of its own max health as physical damage and stuns it for {stun_ticks s}.",
+        "values": { "damage": [130, 195, 290], "hp_pm": 80, "stun_ticks": [20, 25, 35] }
+      }
+    },
+    {
+      "id": "tzhaar_mej", "name": "TzHaar-Mej", "cost": 3, "category": "neutral",
+      "domains": [], "classes": ["priest"], "kin": null, "faction": "tzhaar", "attack_style": "magic",
+      "stats": { "hp": 660, "ad": 82, "as": 590, "windup": 6, "armor": 35, "mr": 35, "range": 3, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "molten_blessing", "name": "Molten Blessing",
+        "text": "The {targets} most wounded allies recover {heal} health, and their attacks deal {attack_damage} more magic damage for {duration s}.",
+        "values": { "targets": 2, "heal": [125, 190, 310], "attack_damage": [25, 38, 57], "duration": 100 }
+      }
+    },
+    {
+      "id": "tztok_jad", "name": "TzTok-Jad", "cost": 5, "category": "neutral",
+      "domains": [], "classes": ["brute", "ranger"], "kin": null, "faction": "tzhaar", "attack_style": "breath",
+      "stats": { "hp": 1250, "ad": 200, "as": 400, "windup": 10, "armor": 60, "mr": 55, "range": 3, "mana_start": 40, "mana_max": 120 },
+      "ability": {
+        "id": "jads_wrath", "name": "Jad's Wrath",
+        "text": "In turn: a fireball into the tightest group for {fire} magic damage to an enemy and everyone next to it, or a boulder on the healthiest enemy for {boulder} physical damage and a {stun_ticks s} stun.",
+        "values": { "fire": [420, 630, 1550], "boulder": [880, 1320, 3200], "stun_ticks": [30, 40, 60] }
+      }
+    },
+    {
+      "id": "iorwerth_archer", "name": "Iorwerth Archer", "cost": 1, "category": "neutral",
+      "domains": [], "classes": ["ranger"], "kin": null, "faction": "elves", "attack_style": "bow",
+      "stats": { "hp": 520, "ad": 52, "as": 740, "windup": 4, "armor": 25, "mr": 25, "range": 4, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "long_shot", "name": "Long Shot",
+        "text": "Shoots the farthest enemy for {damage} physical damage, {per_hex_pm%} more for each hex the arrow flies (up to {max_hexes}).",
+        "values": { "damage": [155, 232, 350], "per_hex_pm": 100, "max_hexes": 8 }
+      }
+    },
+    {
+      "id": "elf_warrior", "name": "Elf Warrior", "cost": 2, "category": "neutral",
+      "domains": [], "classes": ["slayer"], "kin": null, "faction": "elves", "attack_style": "stab",
+      "stats": { "hp": 770, "ad": 61, "as": 710, "windup": 5, "armor": 35, "mr": 30, "range": 2, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "crystal_halberd", "name": "Crystal Halberd",
+        "text": "Hits its target for {damage} physical damage, twice if the target has more max health.",
+        "values": { "damage": [175, 262, 390] }
+      }
+    },
+    {
+      "id": "arianwyn", "name": "Arianwyn", "cost": 3, "category": "neutral",
+      "domains": [], "classes": ["commander"], "kin": null, "faction": "elves", "attack_style": "bow",
+      "stats": { "hp": 680, "ad": 62, "as": 780, "windup": 5, "armor": 35, "mr": 35, "range": 4, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "crystal_song", "name": "Crystal Song",
+        "text": "The {targets} other allies closest to using their abilities gain {mana} mana and {ability_power_pm%} ability power for {duration s}.",
+        "values": { "targets": 2, "mana": [20, 25, 35], "ability_power_pm": [150, 200, 300], "duration": 100 }
+      }
+    },
+    {
+      "id": "crystalline_hunllef", "name": "Crystalline Hunllef", "cost": 4, "category": "neutral",
+      "domains": [], "classes": ["beast", "mage"], "kin": null, "faction": "elves", "attack_style": "magic",
+      "stats": { "hp": 1000, "ad": 95, "as": 600, "windup": 6, "armor": 45, "mr": 45, "range": 3, "mana_start": 30, "mana_max": 100 },
+      "ability": {
+        "id": "crystal_tornadoes", "name": "Crystal Tornadoes",
+        "text": "{tornadoes} tornadoes hit random enemies for {damage} magic damage each. Its prayer takes {reduction_pm%} off all damage for {duration s}.",
+        "values": { "tornadoes": [4, 4, 6], "damage": [160, 240, 420], "reduction_pm": [250, 300, 400], "duration": 80 }
+      }
+    },
+    {
+      "id": "black_guard", "name": "Black Guard", "cost": 1, "category": "neutral",
+      "domains": [], "classes": ["knight"], "kin": null, "faction": "dwarves", "attack_style": "crush",
+      "stats": { "hp": 920, "ad": 59, "as": 560, "windup": 6, "armor": 40, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "dwarven_steel", "name": "Dwarven Steel",
+        "text": "Gains a {shield} shield for {duration s}, plus {armor_pm%} of his armor.",
+        "values": { "shield": [130, 195, 310], "armor_pm": 2000, "duration": 80 }
+      }
+    },
+    {
+      "id": "drunken_dwarf", "name": "Drunken Dwarf", "cost": 2, "category": "neutral",
+      "domains": [], "classes": ["priest"], "kin": null, "faction": "dwarves", "attack_style": "crush",
+      "stats": { "hp": 880, "ad": 70, "as": 640, "windup": 5, "armor": 30, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "have_a_kebab", "name": "Have a Kebab",
+        "text": "Hands the most wounded ally a kebab. It heals anything from {heal_min} to {heal_max} health, and the ally attacks {attack_speed_pm%} faster for {duration s}.",
+        "values": { "heal_min": [60, 90, 135], "heal_max": [400, 600, 900], "attack_speed_pm": [200, 300, 450], "duration": 80 }
+      }
+    },
+    {
+      "id": "black_guard_berserker", "name": "Black Guard Berserker", "cost": 3, "category": "neutral",
+      "domains": [], "classes": ["berserker"], "kin": null, "faction": "dwarves", "attack_style": "crush",
+      "stats": { "hp": 940, "ad": 76, "as": 700, "windup": 5, "armor": 40, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "whirling_axe", "name": "Whirling Mace",
+        "text": "Hits every enemy next to him for {damage} physical damage and recovers {heal} health for each.",
+        "values": { "damage": [250, 375, 580], "heal": [100, 150, 230] }
+      }
+    },
+    {
+      "id": "commander_veldaban", "name": "Commander Veldaban", "cost": 4, "category": "neutral",
+      "domains": [], "classes": ["commander", "knight"], "kin": null, "faction": "dwarves", "attack_style": "slash",
+      "stats": { "hp": 1160, "ad": 80, "as": 600, "windup": 6, "armor": 65, "mr": 45, "range": 1, "mana_start": 30, "mana_max": 100 },
+      "ability": {
+        "id": "fire_at_will", "name": "Fire at Will",
+        "text": "He and allies within {radius} hexes strike their targets at once for {strike_pm%} of their attack damage as physical damage.",
+        "values": { "radius": 2, "strike_pm": [1200, 1500, 2400] }
+      }
+    },
+    {
+      "id": "gnome_guard", "name": "Gnome Guard", "cost": 1, "category": "neutral",
+      "domains": [], "classes": ["slayer"], "kin": null, "faction": "gnomes", "attack_style": "slash",
+      "stats": { "hp": 720, "ad": 49, "as": 800, "windup": 4, "armor": 25, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "hit_and_hide", "name": "Hit and Hide",
+        "text": "Hits his target for {damage} physical damage and dodges {dodge_pm%} more attacks for {duration s}.",
+        "values": { "damage": [185, 278, 415], "dodge_pm": [250, 300, 400], "duration": 60 }
+      }
+    },
+    {
+      "id": "blurberry", "name": "Blurberry", "cost": 2, "category": "neutral",
+      "domains": [], "classes": ["priest"], "kin": null, "faction": "gnomes", "attack_style": "magic",
+      "stats": { "hp": 570, "ad": 65, "as": 610, "windup": 5, "armor": 30, "mr": 30, "range": 3, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "blurberry_special", "name": "Blurberry Special",
+        "text": "Mixes a cocktail for the {targets} most wounded allies: {heal} health, and they dodge {dodge_pm%} of attacks for {duration s}.",
+        "values": { "targets": 2, "heal": [130, 195, 290], "dodge_pm": [200, 250, 350], "duration": 60 }
+      }
+    },
+    {
+      "id": "gnome_baller", "name": "Gnome Baller", "cost": 3, "category": "neutral",
+      "domains": [], "classes": ["rogue"], "kin": null, "faction": "gnomes", "attack_style": "crush",
+      "stats": { "hp": 940, "ad": 64, "as": 900, "windup": 4, "armor": 35, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "pass_and_tackle", "name": "Pass and Tackle",
+        "text": "Passes the ball: the ally closest to using its ability gains {mana} mana. Then tackles his target for {damage} physical damage and a {stun_ticks s} stun.",
+        "values": { "mana": [25, 30, 40], "damage": [340, 510, 760], "stun_ticks": [25, 30, 40] }
+      }
+    },
+    {
+      "id": "king_narnode", "name": "King Narnode Shareen", "cost": 4, "category": "neutral",
+      "domains": [], "classes": ["mage"], "kin": null, "faction": "gnomes", "attack_style": "magic",
+      "stats": { "hp": 800, "ad": 102, "as": 580, "windup": 6, "armor": 45, "mr": 45, "range": 4, "mana_start": 30, "mana_max": 100 },
+      "ability": {
+        "id": "roots_of_the_grand_tree", "name": "Roots of the Grand Tree",
+        "text": "Roots hold the {targets} nearest enemies for {root_ticks s}: {damage} magic damage, and {roots_per_second} a second over {roots_ticks s}.",
+        "values": { "targets": [3, 3, 4], "root_ticks": [40, 50, 70], "damage": [165, 248, 470], "roots_per_second": [50, 75, 140], "roots_ticks": 80 }
+      }
+    },
+    {
+      "id": "dwarf_cannon", "name": "Dwarf Cannon", "cost": 1, "category": "creep",
+      "domains": [], "classes": [], "kin": null, "attack_style": "crush",
+      "stats": { "hp": 500, "ad": 50, "as": 600, "windup": 4, "armor": 40, "mr": 40, "range": 12, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "granite_shot", "name": "Granite Shot",
+        "text": "Fires a ball into the tightest group: {damage_pm%} of its attack damage as physical damage to an enemy and everyone next to it.",
+        "values": { "damage_pm": 1500 }
+      }
+    },
+    {
+      "id": "kalphite_queen_airborne", "name": "Kalphite Queen (airborne)", "cost": 5, "category": "creep",
+      "domains": [], "classes": [], "kin": null, "attack_style": "magic",
+      "stats": { "hp": 450, "ad": 140, "as": 620, "windup": 7, "armor": 55, "mr": 55, "range": 3, "mana_start": 40, "mana_max": 120 },
+      "ability": {
+        "id": "kalphite_barbs", "name": "Kalphite Barbs",
+        "text": "Shoots the {targets} nearest enemies for {damage} physical damage.",
+        "values": { "targets": [3, 3, 5], "damage": [290, 435, 1050], "second_form_pm": 0, "airborne_ticks": 0 }
+      }
+    }
+  ]
+}

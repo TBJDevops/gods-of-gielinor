@@ -1,0 +1,565 @@
+{
+  "id": "the_frozen_door",
+  "name": "The Frozen Door",
+  "era": "Third Age, and two thousand years after",
+  "god": "armadyl",
+  "order": 3,
+  "intro": "Under a temple in the northern ice sleeps the deadliest general the Third Age knew. The people who locked the door told nobody why. So, naturally, somebody opened it.",
+  "outro": "Above, the four armies are fighting again. Below, it's quiet. You try the lock once more before you go up, and then once more after that.",
+  "lives": 3,
+  "legend_lives": 1,
+  "retry_gold": 4,
+  "speakers": [
+    {"id": "commander", "name": "Saradominist Commander", "npc": 1799},
+    {"id": "ashuelot", "name": "Ashuelot Reis", "npc": 11288},
+    {"id": "sliske", "name": "Sliske", "npc": 12314},
+    {"id": "geerin", "name": "Flockleader Geerin", "npc": 0, "portrait": "flockleader_geerin"},
+    {"id": "nex", "name": "Nex", "npc": 0, "portrait": "camp_nex"},
+    {"id": "umbra", "name": "Umbra", "npc": 0, "portrait": "camp_umbra"},
+    {"id": "glacies", "name": "Glacies", "npc": 0, "portrait": "camp_glacies"},
+    {"id": "cruor", "name": "Cruor", "npc": 0, "portrait": "camp_cruor"},
+    {"id": "fumus", "name": "Fumus", "npc": 0, "portrait": "camp_fumus"},
+    {"id": "balfrug", "name": "Balfrug Kreeyath", "npc": 0, "portrait": "balfrug_kreeyath"},
+    {"id": "graardor", "name": "General Graardor", "npc": 0, "portrait": "general_graardor"},
+    {"id": "kril", "name": "K'ril Tsutsaroth", "npc": 0, "portrait": "kril_tsutsaroth"},
+    {"id": "zilyana", "name": "Commander Zilyana", "npc": 0, "portrait": "commander_zilyana"},
+    {"id": "kree", "name": "Kree'arra", "npc": 0, "portrait": "kreearra"}
+  ],
+  "rewards": [
+    {"when": "chapter", "slot": "icon", "id": "nex", "chapter": 3},
+    {"when": "finish", "slot": "title", "id": "keeper_of_the_frozen_door"},
+    {"when": "finish", "slot": "board", "id": "ancient_prison"},
+    {"when": "all_stars", "slot": "frame", "id": "frostbound"},
+    {"when": "legend", "slot": "icon", "id": "gilded_nex"}
+  ],
+  "chapters": [
+    {
+      "id": "bait",
+      "name": "Bait",
+      "goal": "Lure Nex's army into the cavern, then bury it.",
+      "arena": "duel_arena",
+      "intro": "It is the Third Age, and the gods are at war. Nex, the last general of Zaros, kills faster than Saradomin can send soldiers. His commanders have stopped trying to beat her. Deep in the northern mountains they have found a cavern, and over its mouth hangs a glacier. All they need is for her to follow somebody inside.",
+      "outro": "It worked. The glacier came down with a noise like the end of the world, and then there was no noise at all. Nobody is sure she is dead. So they build a temple over the place, put a door in it, and post a guard. It is the sort of thing one puts off explaining to one's grandchildren.",
+      "patron": "saradomin",
+      "champion": "commander_montai",
+      "level": 5,
+      "gold": 14,
+      "income": 5,
+      "stage": 3,
+      "items": ["component"],
+      "favor": {"round": 3, "tier": "rune"},
+      "power_pm": 980,
+      "legend_pm": 1090,
+      "units": [["saradomin_knight", 2, 2, 0], ["saradomin_knight", 1, 4, 0], ["saradomin_ranger", 2, 3, 3]],
+      "twists": [
+        {
+          "id": "closed_hexes",
+          "name": "Fall back!",
+          "text": "Every two rounds you give up the row in front: units can't be placed there any more.",
+          "rounds": [3, 4],
+          "cells": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0]]
+        },
+        {
+          "id": "closed_hexes",
+          "rounds": [5, 6],
+          "cells": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1]]
+        }
+      ],
+      "challenge": {"id": "trait", "text": "Have the Holy Light trait at its second level in the last fight.", "subject": "holy_light", "values": {"tier": 2}},
+      "rounds": [
+        {
+          "name": "Contact",
+          "power_pm": 1067,
+          "items": ["component"],
+          "units": [["zaros_warrior", 2, 1, 0], ["zaros_warrior", 2, 2, 0], ["zaros_warrior", 2, 3, 0], ["zaros_warrior", 2, 4, 0], ["blood_reaver", 2, 5, 0]],
+          "before": [["commander", "Hit them, then walk backwards. That's the plan. The whole plan. Try to look as if you're losing."], ["commander", "It shouldn't be hard."]]
+        },
+        {
+          "name": "They follow",
+          "power_pm": 1481,
+          "units": [
+            ["zaros_warrior", 1, 1, 0], ["zaros_warrior", 1, 2, 0], ["zaros_warrior", 1, 3, 0], ["zaros_warrior", 1, 4, 0], ["zaros_warrior", 1, 5, 0],
+            ["camp_ancient_mage", 1, 1, 3], ["camp_ancient_mage", 1, 3, 3], ["camp_ancient_mage", 1, 5, 3]
+          ],
+          "after": [["commander", "Back to the second line! In good order! Or any order!"]]
+        },
+        {
+          "name": "The pass",
+          "power_pm": 1619,
+          "items": ["component"],
+          "units": [["zaros_warrior", 2, 1, 0], ["zaros_warrior", 2, 2, 0], ["blood_reaver", 1, 4, 0], ["blood_reaver", 1, 5, 0], ["camp_ancient_mage", 1, 3, 3]],
+          "before": [["nex", "Running, Saradominists? Run faster. I get bored."]]
+        },
+        {
+          "name": "The cavern mouth",
+          "power_pm": 1380,
+          "units": [["zaros_warrior", 2, 1, 0], ["zaros_warrior", 2, 3, 0], ["blood_reaver", 2, 5, 0], ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]],
+          "before": [["commander", "That's her voice. Nobody turn around to look."]]
+        },
+        {
+          "name": "The dead end",
+          "power_pm": 1510,
+          "items": ["component"],
+          "units": [
+            ["zaros_warrior", 2, 1, 0], ["zaros_warrior", 2, 2, 0], ["zaros_warrior", 2, 4, 0], ["blood_reaver", 2, 5, 0],
+            ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
+          ],
+          "before": [["cruor", "They've walked into a hole with only one way out. I almost feel insulted."]]
+        },
+        {
+          "name": "Her four lieutenants",
+          "boss": true,
+          "power_pm": 1865,
+          "units": [["camp_glacies", 1, 1, 0], ["camp_glacies", 1, 3, 0], ["camp_umbra", 1, 5, 0], ["camp_cruor", 1, 1, 3], ["camp_cruor", 1, 3, 3], ["camp_fumus", 1, 5, 3]],
+          "before": [["glacies", "The ice up there is loose, Cruor. I can hear it."], ["cruor", "You always hear ice."], ["commander", "Priests! NOW!"]]
+        }
+      ],
+      "won": [["nex", "This is ice. ICE! Do you know how long I can wait?"], ["commander", "Close it. Close it, close it, close it."]],
+      "lost": [["nex", "Was that the trap? Was that all of it?"]]
+    },
+    {
+      "id": "the_godsword_convoy",
+      "name": "The Godsword Convoy",
+      "goal": "Bring the cart through the pass.",
+      "arena": "duel_arena",
+      "intro": "Two thousand years later. After the wars the aviansies carried off the pieces of a weapon that could kill gods, and they mean to take it to the one ruin nobody will search: an old temple in the frozen north, built by somebody for reasons they have forgotten. The cart is slow, the pass is narrow, and the wind smells of sulphur.",
+      "outro": "The convoy reaches the temple with Zamorak's army close behind, and it is not the only one. Saradomin has heard, and Bandos has heard that the others heard. By nightfall there are four camps around one door. The Godsword lies somewhere in the middle of them.",
+      "patron": "armadyl",
+      "champion": "vannaka",
+      "level": 5,
+      "gold": 14,
+      "income": 5,
+      "stage": 3,
+      "items": ["component"],
+      "favor": {"round": 3, "tier": "rune"},
+      "power_pm": 990,
+      "legend_pm": 1050,
+      "units": [["guardian_of_armadyl", 2, 2, 0], ["armadyl_ranger", 1, 3, 3], ["armadyl_warrior", 1, 4, 0]],
+      "twists": [
+        {
+          "id": "guests",
+          "name": "The cart",
+          "text": "The cart with the Godsword can't fight. If it is destroyed, the round is lost. You may choose where it stands.",
+          "values": {"protect": 1},
+          "units": [["camp_cart", 2, 3, 2]]
+        }
+      ],
+      "challenge": {"id": "few_losses", "text": "Lose no more than 12 units in the rounds you win.", "values": {"units": 12}},
+      "rounds": [
+        {
+          "name": "Snow on the road",
+          "power_pm": 1288,
+          "units": [["camp_ice_wolf", 2, 1, 0], ["camp_ice_wolf", 2, 3, 0], ["camp_ice_troll", 2, 5, 0]],
+          "before": [["geerin", "Keep the cart in the middle and your eyes on the sky. No, OUR sky. The bit with the demons in it."]]
+        },
+        {
+          "name": "Imps in the rocks",
+          "power_pm": 1048,
+          "items": ["component"],
+          "units": [["imp", 1, 0, 0], ["imp", 1, 1, 0], ["imp", 1, 2, 0], ["imp", 1, 4, 0], ["imp", 1, 5, 0], ["imp", 1, 6, 0]],
+          "before": [["geerin", "Imps! Count the pieces! Count them again!"]]
+        },
+        {
+          "name": "First ambush",
+          "power_pm": 1462,
+          "units": [["bloodveld", 2, 1, 0], ["bloodveld", 2, 3, 0], ["tstanon_karlak", 1, 5, 0], ["zamorak_ranger", 1, 3, 3]]
+        },
+        {
+          "name": "The narrow bend",
+          "power_pm": 1250,
+          "items": ["component"],
+          "units": [["bloodveld", 2, 2, 0], ["bloodveld", 2, 4, 0], ["zamorak_ranger", 2, 1, 3], ["zamorak_ranger", 2, 3, 3], ["zamorak_monk", 1, 5, 3]],
+          "before": [["geerin", "They want the sword in one piece. They don't want us in any particular number."]]
+        },
+        {
+          "name": "Fire on the slope",
+          "power_pm": 1590,
+          "items": ["component"],
+          "units": [["tstanon_karlak", 1, 1, 0], ["tstanon_karlak", 1, 3, 0], ["bloodveld", 2, 5, 0], ["zakln_gritch", 1, 2, 3], ["zamorak_monk", 1, 4, 3]]
+        },
+        {
+          "name": "The second ambush",
+          "power_pm": 1315,
+          "units": [["tstanon_karlak", 1, 1, 0], ["tstanon_karlak", 1, 2, 0], ["imp", 2, 4, 0], ["imp", 2, 5, 0], ["zakln_gritch", 1, 2, 3], ["zakln_gritch", 1, 4, 3]],
+          "before": [["balfrug", "I can smell it from here, birds. A weapon that has killed a god. It smells delicious."]]
+        },
+        {
+          "name": "Balfrug Kreeyath",
+          "boss": true,
+          "power_pm": 1320,
+          "units": [["tstanon_karlak", 1, 1, 0], ["tstanon_karlak", 1, 3, 0], ["bloodveld", 2, 5, 0], ["balfrug_kreeyath", 2, 3, 2], ["zakln_gritch", 1, 3, 3]],
+          "before": [["balfrug", "Last chance. Leave the cart, keep your feathers."]]
+        }
+      ],
+      "won": [
+        ["balfrug", "You've only carried it... to a smaller room..."],
+        ["geerin", "There's the temple. Who builds a thing like that, out here? And why does the door lock from the OUTSIDE?"]
+      ],
+      "lost": [["geerin", "Back to the last bend! Bring the wheels!"]]
+    },
+    {
+      "id": "battle_for_the_temple",
+      "name": "Battle for the Temple",
+      "goal": "Fight for each army in turn and throw Bandos's general out of the hall.",
+      "arena": "saradomin_encampment",
+      "intro": "Four armies, one temple, and no room to swing anything. Orders change by the hour and so does the paymaster: sell-swords are hired by whoever stands closest. You are one of them. Today you will fight for every god in the war, and by evening you'd better remember which one is paying.",
+      "outro": "Graardor goes down like a wall. For a moment all four armies stop and look, because nobody had thought it could be done. Then somebody picks up a sword, and they all remember why they came.",
+      "patron": "saradomin",
+      "champion": "vannaka",
+      "champion_tier": 1,
+      "level": 6,
+      "gold": 16,
+      "income": 5,
+      "stage": 4,
+      "items": ["component", "component"],
+      "favor": {"round": 4, "tier": "rune"},
+      "power_pm": 1000,
+      "legend_pm": 1065,
+      "units": [["saradomin_knight", 2, 2, 0], ["armadyl_ranger", 2, 3, 3], ["bloodveld", 2, 4, 0]],
+      "twists": [
+        {
+          "id": "patron_changes",
+          "name": "Sell-swords",
+          "text": "A different god hires you each round: the shop sells that god's units and you have that god's power. Your own units stay.",
+          "gods": ["saradomin", "zamorak", "armadyl", "saradomin", "zamorak", "armadyl"]
+        }
+      ],
+      "challenge": {"id": "treasure", "text": "Finish the chapter with 20 gold left.", "values": {"gold": 20}},
+      "rounds": [
+        {
+          "name": "For Saradomin",
+          "power_pm": 1398,
+          "items": ["component"],
+          "units": [["bloodveld", 2, 1, 0], ["bloodveld", 2, 3, 0], ["tstanon_karlak", 1, 5, 0], ["zamorak_ranger", 2, 3, 3]],
+          "before": [["zilyana", "You there, mercenary. You fight for the light today. Stand up straight."]]
+        },
+        {
+          "name": "For Zamorak",
+          "power_pm": 1338,
+          "units": [["saradomin_knight", 2, 1, 0], ["saradomin_knight", 2, 3, 0], ["justiciar_zachariah", 1, 5, 0], ["saradomin_priest", 1, 3, 3]],
+          "before": [["kril", "I will pay you double what she paid. She paid in blessings, yes? Ha!"]]
+        },
+        {
+          "name": "For Armadyl",
+          "power_pm": 929,
+          "items": ["component"],
+          "units": [
+            ["hobgoblin", 2, 1, 0], ["hobgoblin", 2, 2, 0], ["hobgoblin", 2, 3, 0], ["hobgoblin", 2, 4, 0], ["ork_warrior", 1, 5, 0],
+            ["goblin_priest", 2, 2, 3], ["goblin_priest", 2, 4, 3]
+          ],
+          "before": [["kree", "Hear the wind, ground-walker. It says: hit the green ones."]]
+        },
+        {
+          "name": "For Saradomin, again",
+          "power_pm": 1190,
+          "items": ["component"],
+          "units": [
+            ["ork_warrior", 1, 1, 0], ["ork_warrior", 1, 2, 0], ["ork_warrior", 1, 3, 0], ["ork_warrior", 1, 4, 0], ["cyclops", 2, 5, 0],
+            ["goblin_priest", 2, 1, 3], ["goblin_priest", 2, 3, 3], ["goblin_priest", 2, 5, 3]
+          ],
+          "before": [["graardor", "WHO PUT ALL THESE LITTLE GODS IN BANDOS'S HALL?"]]
+        },
+        {
+          "name": "For Zamorak, again",
+          "power_pm": 1560,
+          "units": [["armadyl_warrior", 2, 1, 0], ["armadyl_warrior", 2, 3, 0], ["flight_kilisa", 1, 5, 0], ["wingman_skree", 1, 2, 3], ["armadyl_ranger", 2, 4, 3]],
+          "before": [["kril", "Birds in the rafters. Bring them down, and watch your hat."]]
+        },
+        {
+          "name": "General Graardor",
+          "boss": true,
+          "power_pm": 1495,
+          "units": [["general_graardor", 2, 2, 0, ["berserker_ring"]], ["sergeant_strongstack", 1, 4, 0], ["sergeant_steelwill", 1, 2, 3], ["sergeant_grimspike", 1, 4, 3]],
+          "before": [["graardor", "SMALL ONES FIGHT FOR EVERYONE. GRAARDOR FIGHTS FOR ONE."], ["graardor", "CHOOSE WHICH LEG YOU KEEP."]]
+        }
+      ],
+      "won": [["graardor", "GOOD... FIGHT..."], ["zilyana", "I suppose you expect to be paid by all four of us."]],
+      "lost": [["graardor", "HA! NEXT!"]]
+    },
+    {
+      "id": "four_banners",
+      "name": "Four Banners",
+      "goal": "Break the bodyguards of the generals, in the order you choose.",
+      "arena": "saradomin_encampment",
+      "intro": "The war for the temple has no front any more, only rooms. Each general sits in one of them behind bodyguards who haven't slept in a week. The armies are worn out. Whoever moves first, against the right door, may end it. The question is which door, and it's a question nobody else wants to answer.",
+      "outro": "K'ril kneels in the ruin of his own hall and laughs. 'You've won a cellar,' he says. 'Haven't you heard it? The thing under the floor?' Then everybody is quiet, and everybody hears it.",
+      "patron": "armadyl",
+      "champion": "general_khazard",
+      "champion_tier": 2,
+      "level": 6,
+      "gold": 16,
+      "income": 5,
+      "stage": 4,
+      "items": ["component", "component"],
+      "favor": {"round": 5, "tier": "dragon"},
+      "power_pm": 1035,
+      "legend_pm": 1025,
+      "units": [["guardian_of_armadyl", 2, 2, 0], ["armadyl_ranger", 2, 3, 3], ["flight_kilisa", 1, 4, 0]],
+      "twists": [
+        {
+          "id": "choice",
+          "name": "Which door?",
+          "text": "Choose whose bodyguards you face. Each door can be opened once, and what lies behind it is yours.",
+          "rounds": [2, 3, 4],
+          "values": {"once": 1},
+          "options": [
+            {
+              "id": "white_door",
+              "name": "Zilyana's door",
+              "text": "Starlight, Growler and a wall of knights. Loot: 3 gold and Justiciar armour.",
+              "army": [["starlight", 2, 1, 0], ["justiciar_zachariah", 1, 3, 0], ["saradomin_knight", 2, 5, 0], ["growler", 1, 2, 3], ["saradomin_priest", 2, 4, 3]],
+              "gold": 3,
+              "items": ["justiciar_armour"]
+            },
+            {
+              "id": "green_door",
+              "name": "Graardor's door",
+              "text": "Three sergeants with a grudge. Loot: 5 gold and a berserker ring.",
+              "army": [["sergeant_strongstack", 2, 2, 0], ["ork_warrior", 2, 4, 0], ["sergeant_steelwill", 1, 2, 3], ["sergeant_grimspike", 1, 4, 3]],
+              "gold": 5,
+              "items": ["berserker_ring"]
+            },
+            {
+              "id": "black_door",
+              "name": "The side door",
+              "text": "Demons, and one of them commands. Loot: 4 gold and a staff of the dead.",
+              "army": [["tstanon_karlak", 1, 1, 0], ["tstanon_karlak", 1, 3, 0], ["bloodveld", 3, 5, 0], ["zakln_gritch", 1, 2, 3], ["balfrug_kreeyath", 1, 4, 3]],
+              "gold": 4,
+              "items": ["staff_of_the_dead"]
+            }
+          ]
+        }
+      ],
+      "challenge": {"id": "upgraded", "text": "Have three units of two stars or more against K'ril.", "values": {"star": 2, "count": 3}},
+      "rounds": [
+        {
+          "name": "The common hall",
+          "power_pm": 1067,
+          "units": [["hobgoblin", 2, 1, 0], ["bloodveld", 2, 3, 0], ["saradomin_knight", 2, 5, 0], ["zamorak_ranger", 2, 2, 3], ["saradomin_ranger", 2, 4, 3]],
+          "before": [["kree", "Four banners hang here. I would like there to be one. I do not mind a great deal which door you begin with."]]
+        },
+        {
+          "name": "The first door",
+          "power_pm": 851,
+          "units": [["starlight", 2, 1, 0], ["justiciar_zachariah", 1, 3, 0], ["saradomin_knight", 2, 5, 0], ["growler", 1, 3, 3]]
+        },
+        {
+          "name": "The second door",
+          "power_pm": 975,
+          "units": [["sergeant_strongstack", 2, 2, 0], ["ork_warrior", 2, 4, 0], ["sergeant_steelwill", 1, 2, 3], ["sergeant_grimspike", 1, 4, 3]],
+          "before": [["kree", "They'll have heard you through the wall. Knocking would be a waste of time."]]
+        },
+        {
+          "name": "The third door",
+          "power_pm": 1165,
+          "units": [["tstanon_karlak", 1, 1, 0], ["tstanon_karlak", 1, 3, 0], ["bloodveld", 3, 5, 0], ["zakln_gritch", 1, 2, 3], ["balfrug_kreeyath", 1, 4, 3]]
+        },
+        {
+          "name": "The stair down",
+          "power_pm": 1355,
+          "units": [["tstanon_karlak", 2, 1, 0], ["tstanon_karlak", 2, 2, 0], ["imp", 2, 4, 0], ["imp", 2, 5, 0], ["zamorak_monk", 2, 2, 3], ["zakln_gritch", 1, 4, 3]],
+          "before": [["kril", "So. The sell-sword. You took my gold, and now you have come for the rest of it."]]
+        },
+        {
+          "name": "K'ril Tsutsaroth",
+          "boss": true,
+          "power_pm": 1655,
+          "units": [["kril_tsutsaroth", 2, 2, 0, ["amulet_of_blood_fury"]], ["tstanon_karlak", 1, 4, 0], ["zakln_gritch", 1, 2, 3], ["balfrug_kreeyath", 1, 4, 3]],
+          "before": [["kril", "Attack them! ATTACK THEM, you dogs! Must I do everything?"]]
+        }
+      ],
+      "won": [["kril", "Listen. No, not to me. Listen to the FLOOR."]],
+      "lost": [["kril", "Throw them back up the stairs!"]]
+    },
+    {
+      "id": "the_false_ritual",
+      "name": "The False Ritual",
+      "goal": "Stop the ritual before the ice breaks.",
+      "arena": "ancient_prison",
+      "intro": "A polite man in a mask has been visiting the priests in the ruins. He told them that a god of peace sleeps beneath the temple: wake him, and the war will end. They believed every word. They've been chanting for a week, and the ice has started to crack. It isn't peace they are waking.",
+      "outro": "The chant stops, a little too late. The ice doesn't melt. It opens, neatly, like a door, and somebody inside it draws one long breath after two thousand years.",
+      "patron": "saradomin",
+      "champion_round": 1,
+      "champion_tier": 2,
+      "champion_offer": ["vannaka", "commander_montai"],
+      "level": 7,
+      "gold": 18,
+      "income": 5,
+      "stage": 4,
+      "items": ["component", "component", "component"],
+      "favor": {"round": 3, "tier": "rune"},
+      "power_pm": 960,
+      "legend_pm": 1135,
+      "units": [["saradomin_knight", 2, 2, 0], ["saradomin_ranger", 2, 3, 3], ["justiciar_zachariah", 1, 4, 0], ["saradomin_priest", 1, 5, 3]],
+      "twists": [
+        {
+          "id": "creeping_ice",
+          "name": "Living ice",
+          "text": "Ice spreads over the floor, {hexes} hexes every {interval s}. Your units on it attack {slow_pm%} slower, and are held fast when it forms beneath them.",
+          "rounds": [2, 3, 4, 5, 6],
+          "values": {"interval": 80, "hexes": 7, "slow_pm": 250}
+        }
+      ],
+      "challenge": {"id": "few_rerolls", "text": "Buy at most 6 new shops in the whole chapter.", "values": {"rerolls": 6}},
+      "rounds": [
+        {
+          "name": "The chanting priests",
+          "power_pm": 1242,
+          "items": ["component"],
+          "units": [
+            ["zaros_warrior", 2, 1, 0], ["zaros_warrior", 2, 2, 0], ["zaros_warrior", 2, 3, 0], ["zaros_warrior", 2, 4, 0], ["blood_reaver", 2, 5, 0],
+            ["camp_ancient_mage", 1, 1, 3], ["camp_ancient_mage", 1, 3, 3], ["camp_ancient_mage", 1, 5, 3]
+          ],
+          "before": [
+            ["ashuelot", "Shh! He's nearly awake! The god of balance will end the war, and everybody will go home!"],
+            ["ashuelot", "The man in the mask explained it all. Twice. He was very patient with us."]
+          ]
+        },
+        {
+          "name": "The first crack",
+          "power_pm": 901,
+          "units": [
+            ["camp_ice_warrior", 2, 1, 0], ["camp_ice_warrior", 2, 2, 0], ["camp_ice_warrior", 2, 3, 0], ["camp_ice_warrior", 2, 4, 0], ["zaros_warrior", 3, 5, 0],
+            ["camp_ancient_mage", 3, 2, 3], ["camp_ancient_mage", 3, 4, 3]
+          ],
+          "before": [["sliske", "Do go on, everybody. Don't mind the draught."]]
+        },
+        {
+          "name": "Soldiers in the ice",
+          "power_pm": 1384,
+          "items": ["component"],
+          "units": [["camp_ice_warrior", 2, 1, 0], ["camp_ice_warrior", 2, 3, 0], ["camp_ice_warrior", 2, 5, 0], ["zaros_warrior", 3, 3, 1], ["camp_ancient_mage", 3, 3, 3]],
+          "before": [["commander", "Those men have been in there since the Third Age. Why are they getting UP?"]]
+        },
+        {
+          "name": "The Zarosian vanguard",
+          "power_pm": 1495,
+          "items": ["grimy_herb_sack", "component"],
+          "units": [
+            ["zaros_warrior", 2, 1, 0], ["zaros_warrior", 2, 2, 0], ["zaros_warrior", 2, 4, 0], ["blood_reaver", 3, 5, 0],
+            ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
+          ]
+        },
+        {
+          "name": "Blood on the ice",
+          "power_pm": 1495,
+          "units": [
+            ["blood_reaver", 3, 1, 0], ["blood_reaver", 3, 2, 0], ["blood_reaver", 3, 4, 0], ["camp_ice_warrior", 2, 5, 0],
+            ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
+          ],
+          "after": [["ashuelot", "That isn't the god of balance, is it."]]
+        },
+        {
+          "name": "The four awaken",
+          "boss": true,
+          "power_pm": 1685,
+          "units": [
+            ["camp_glacies", 1, 0, 0], ["camp_glacies", 1, 1, 0], ["camp_umbra", 1, 2, 0], ["camp_umbra", 1, 4, 0], ["zaros_warrior", 2, 5, 0], ["zaros_warrior", 2, 6, 0],
+            ["camp_cruor", 1, 1, 3], ["camp_cruor", 1, 3, 3], ["camp_fumus", 1, 5, 3]
+          ],
+          "before": [["fumus", "How long?"], ["umbra", "Too long. My shadow has gone stiff."], ["glacies", "I told you the ice was loose."]]
+        }
+      ],
+      "won": [["sliske", "Oh dear. I seem to have mistranslated a word. 'Guthix', 'general'... so easily done."], ["ashuelot", "What have we done?"]],
+      "lost": [["glacies", "Stay. It's a dry sort of cold. One gets used to it."]]
+    },
+    {
+      "id": "the_alliance",
+      "name": "The Alliance",
+      "goal": "Four armies against one general: defeat Nex.",
+      "arena": "ancient_prison",
+      "intro": "There's one thing the armies of four gods agree on. They have each lost a thousand soldiers since the ice broke, all to the same pair of hands. So the banners are tied together with rope, the generals have promised not to look at each other, and for exactly one night everyone is on the same side. They need someone nobody trusts less than the others. That's you.",
+      "outro": "She fell, or she let herself fall: nobody found a body, only feathers and a smell of smoke. The ropes between the banners were cut before breakfast. But the door was shut again by four pairs of hands, and somebody still has the key. They gave it to you, since you were the only person there with no god to hand it to.",
+      "patron": "saradomin",
+      "champion_round": 1,
+      "champion_tier": 2,
+      "champion_offer": ["vannaka", "general_khazard", "commander_montai"],
+      "level": 7,
+      "gold": 20,
+      "income": 5,
+      "stage": 5,
+      "items": ["component", "component", "component", "component"],
+      "favor": {"round": 2, "tier": "dragon"},
+      "power_pm": 980,
+      "legend_pm": 1110,
+      "units": [["saradomin_knight", 2, 2, 0], ["bloodveld", 2, 4, 0], ["armadyl_ranger", 2, 3, 3], ["ork_warrior", 2, 3, 0]],
+      "twists": [
+        {
+          "id": "treasures",
+          "name": "Four books",
+          "text": "Each army lends you its holy symbol, if you will carry it. Choose one: its bearer also counts for that god.",
+          "rounds": [3],
+          "items": ["symbol_of_saradomin", "symbol_of_zamorak", "symbol_of_bandos", "symbol_of_armadyl"]
+        },
+        {
+          "id": "alliance",
+          "name": "The alliance",
+          "text": "Four gods send their soldiers to your shop: Saradomin, Zamorak, Bandos and Armadyl.",
+          "gods": ["saradomin", "zamorak", "bandos", "armadyl"]
+        },
+        {
+          "id": "boss_phases",
+          "name": "Five phases",
+          "text": "With every fifth of her health lost Nex changes her magic: smoke, shadow, blood, ice, and then everything. Each time one of her lieutenants comes to her; while that one stands, she takes {reduction_pm%} less damage.",
+          "rounds": [6],
+          "values": {"reduction_pm": 500},
+          "units": [["camp_fumus", 1, 1, 3], ["camp_umbra", 1, 5, 3], ["camp_cruor", 1, 1, 0], ["camp_glacies", 1, 5, 0]],
+          "holder": "camp_nex"
+        }
+      ],
+      "challenge": {"id": "survivors", "text": "Have at least 4 units left when Nex falls.", "values": {"units": 4}},
+      "rounds": [
+        {
+          "name": "The outer hall",
+          "power_pm": 1504,
+          "items": ["component"],
+          "units": [["zaros_warrior", 2, 1, 0], ["zaros_warrior", 2, 2, 0], ["zaros_warrior", 2, 4, 0], ["blood_reaver", 2, 5, 0], ["camp_ancient_mage", 2, 3, 3]],
+          "before": [["zilyana", "For the record, I'm against this."], ["kril", "As am I."], ["graardor", "GRAARDOR DOESN'T MIND."], ["kree", "Then we're agreed."]]
+        },
+        {
+          "name": "The reavers' gallery",
+          "power_pm": 1177,
+          "items": ["component"],
+          "units": [["blood_reaver", 3, 1, 0], ["blood_reaver", 3, 3, 0], ["blood_reaver", 3, 5, 0], ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]],
+          "before": [["kree", "The sky is missing in here. I dislike it."]]
+        },
+        {
+          "name": "The frozen legion",
+          "power_pm": 1573,
+          "units": [
+            ["camp_ice_warrior", 2, 1, 0], ["camp_ice_warrior", 2, 2, 0], ["zaros_warrior", 2, 4, 0], ["zaros_warrior", 2, 5, 0],
+            ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
+          ]
+        },
+        {
+          "name": "The inner door",
+          "power_pm": 1380,
+          "items": ["component"],
+          "units": [
+            ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["blood_reaver", 3, 4, 0], ["blood_reaver", 3, 5, 0],
+            ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
+          ],
+          "before": [["nex", "Four gods, and they sent the staff."], ["graardor", "IT CAN TALK THROUGH THE DOOR?"]]
+        },
+        {
+          "name": "The last guard",
+          "power_pm": 1905,
+          "units": [
+            ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 4, 0], ["zaros_warrior", 3, 5, 0],
+            ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
+          ],
+          "after": [["zilyana", "If we live, I'll deny that I ever stood next to you."], ["kril", "How sweet. Duck."]]
+        },
+        {
+          "name": "Nex",
+          "boss": true,
+          "power_pm": 1780,
+          "units": [["camp_nex", 1, 3, 0]],
+          "before": [["nex", "AT LAST! Two thousand years, and you've brought me company!"], ["nex", "Fumus! Umbra! Cruor! Glacies! Don't fail me!"]]
+        }
+      ],
+      "won": [["nex", "Taste... my wrath..."], ["kree", "It is finished. Go home, all of you, before somebody remembers the Godsword."], ["graardor", "WHAT GODSWORD?"]],
+      "lost": [["nex", "There is NO escape!"]]
+    }
+  ]
+}

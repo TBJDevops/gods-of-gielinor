@@ -1,0 +1,19 @@
+[Unit]
+Description=Copy the Gods of Gielinor database
+
+[Service]
+Type=oneshot
+User=pantheon
+Group=pantheon
+Environment=Platform__StateDir=/var/lib/pantheon
+StateDirectory=pantheon
+StateDirectoryMode=0700
+UMask=0077
+# A copy for every weekday, so there is always a week to go back to. Copy them to another machine too.
+ExecStart=/bin/sh -c 'set -e; f="/var/lib/pantheon/backup-$(date +%%u).db"; rm -f "$f.new"; /usr/bin/dotnet "$(readlink -f /opt/pantheon/current)/Pantheon.Platform.dll" --backup "$f.new"; mv "$f.new" "$f"'
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateNetwork=true
+LimitCORE=0

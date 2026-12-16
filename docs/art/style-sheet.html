@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pantheon Wars style sheet</title>
+<meta name="claude:search" content="Art style sheet for an original Greek-mythology auto-battler: rules for chunky low-poly units, a colour palette and shape language for each god, silhouettes for each unit class, star and cost colours, and a short visual brief for every unit. It includes an AI prompt builder that writes concept-art prompts for any unit. Dark black-glaze page with terracotta black-figure pottery silhouettes, like a game art bible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16110e;--panel:#211914;--ink:#f1e4d3;--mute:#bba996;--terra:#d46a35;--clay:#e9b98c;--line:#3a2c23;--glaze:#120d0a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}
+h3{font-size:22px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--clay)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:18px;max-width:62ch}
+.meander{height:22px;background:var(--glaze) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M2 20V2h18v14H8V8h6' fill='none' stroke='%23d46a35' stroke-width='3'/%3E%3Cpath d='M24 20V2h18v14H30V8h6' fill='none' stroke='%23d46a35' stroke-width='3'/%3E%3C/svg%3E") repeat-x center/44px 22px}
+/* hero: black-figure frieze on terracotta */
+.hero{background:var(--terra);color:#1a0f09}
+.hero .lead{color:#3b1c0c}
+.hero h1{color:#160c07}
+.frieze{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1.4vw,18px);align-items:end;margin-top:28px;color:#160c07}
+.frieze figure{margin:0;text-align:center}
+.frieze svg{width:100%;height:auto;display:block}
+.frieze figcaption{font-family:Marcellus,serif;font-size:15px;margin-top:6px;color:#2a140a}
+.ground{height:6px;background:#160c07;margin-top:-2px;border-radius:3px}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--glaze);border-bottom:1px solid var(--line)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:8px 0}
+.nav a:hover,.nav a:focus-visible{color:var(--clay)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:22px}
+.rule h3{color:var(--clay);margin-bottom:6px}
+.rule p{color:var(--ink);margin:0}
+.prop{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center;margin-top:34px}
+.prop svg{width:100%;height:auto}
+@media(max-width:600px){.prop{grid-template-columns:1fr}}
+/* gods */
+.gods{display:grid;gap:22px;margin-top:22px}
+.god{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);background:var(--panel);border-radius:10px;overflow:hidden}
+@media(max-width:760px){.god{grid-template-columns:1fr}}
+.field{padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:220px}
+.field h3{font-size:34px}
+.field .dom{font-weight:700;opacity:.85}
+.field svg{width:110px;height:auto;align-self:flex-end}
+.gbody{padding:22px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.chip{border-radius:8px;overflow:hidden;background:var(--glaze);font-size:14px}
+.chip i{display:block;height:54px}
+.chip b,.chip span{display:block;padding:0 10px}
+.chip b{padding-top:6px}
+.chip span{color:var(--mute);padding-bottom:8px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 22px}
+.facts div b{display:block;color:var(--clay);font-size:14px}
+/* classes */
+.classes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:22px}
+.cls{background:var(--glaze);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:start}
+.cls svg{width:90px;height:auto;color:var(--terra)}
+.cls h3{margin-bottom:4px}
+.cls p{font-size:15px;margin:0;color:var(--ink)}
+.kin{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.kin div{border-left:3px solid var(--terra);padding-left:12px}
+.kin b{display:block;font-family:Marcellus,serif;font-size:20px;font-weight:400}
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.tier{flex:1 1 90px;border-radius:8px;padding:12px;color:#140c08;font-weight:700;min-height:86px;display:flex;flex-direction:column;justify-content:space-between}
+.tier small{font-weight:600;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.glow{box-shadow:0 0 18px 2px #f2c94c}
+/* do / don't */
+.dd{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:18px}
+.dd ul{margin:0;padding-left:20px}
+.dd li{margin-bottom:6px}
+.dd h3{margin-bottom:10px}
+.yes h3{color:#9fd18b}.no h3{color:#ff8a70}
+/* prompt builder */
+.builder{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;margin-top:22px}
+@media(max-width:760px){.builder{grid-template-columns:1fr}}
+label{display:block;font-weight:600;margin:12px 0 6px}
+select,input{width:100%;font:16px "Source Sans 3",sans-serif;padding:10px 12px;min-height:44px;background:var(--glaze);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.out{background:var(--glaze);border:1px solid var(--line);border-radius:10px;padding:16px}
+.out h3{font-size:18px;color:var(--clay);margin:0 0 8px}
+pre{white-space:pre-wrap;margin:0 0 14px;font:14px/1.5 ui-monospace,Menlo,monospace;color:var(--ink)}
+button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--terra);color:#160c07;cursor:pointer}
+button:hover{background:var(--clay)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+/* briefs */
+.filter{max-width:360px}
+.tbl{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--clay)}
+td:first-child{white-space:nowrap}
+td code{color:var(--mute);font-size:13px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--clay);font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>Pantheon Wars unit style sheet</h1>
+    <p class="lead" style="margin-top:14px">Chunky, smooth-shaded low-poly figures in flat colour, like painted bronze and pottery come to life. The silhouette tells you the unit's class, the colour tells you its god. Everything below serves that one rule.</p>
+    <div class="frieze" id="frieze"></div>
+    <div class="ground"></div>
+  </div>
+</header>
+<div class="meander"></div>
+
+<nav class="nav" aria-label="Sections">
+  <a href="#rules">Core rules</a><a href="#gods">Gods</a><a href="#heroes">Demigods</a><a href="#classes">Classes</a><a href="#kin">Kin</a><a href="#tiers">Stars and cost</a><a href="#dodont">Do and don't</a><a href="#prompts">AI prompts</a><a href="#briefs">Unit briefs</a>
+</nav>
+
+<section class="band" id="rules">
+  <div class="wrap">
+    <h2>Core rules for every unit</h2>
+    <p class="lead">Units are seen from above at about 100 pixels tall. Only shape and colour survive at that size, so they carry all the information.</p>
+    <div class="rules" id="rulesList"></div>
+    <div class="prop">
+      <svg viewBox="0 0 220 300" role="img" aria-label="Proportion guide: a figure five heads tall, with an oversized head, hands and weapon">
+        <g stroke="#3a2c23" stroke-width="1">
+          <line x1="0" y1="20" x2="220" y2="20"/><line x1="0" y1="76" x2="220" y2="76"/><line x1="0" y1="132" x2="220" y2="132"/><line x1="0" y1="188" x2="220" y2="188"/><line x1="0" y1="244" x2="220" y2="244"/><line x1="0" y1="290" x2="220" y2="290"/>
+        </g>
+        <g fill="#d46a35">
+          <circle cx="100" cy="48" r="27"/>
+          <path d="M66 82h68l-8 74H74z"/>
+          <rect x="44" y="86" width="20" height="72" rx="9"/><rect x="136" y="86" width="20" height="72" rx="9"/>
+          <circle cx="54" cy="164" r="14"/><circle cx="146" cy="164" r="14"/>
+          <rect x="74" y="156" width="22" height="122" rx="8"/><rect x="104" y="156" width="22" height="122" rx="8"/>
+          <rect x="66" y="274" width="34" height="16" rx="6"/><rect x="100" y="274" width="34" height="16" rx="6"/>
+          <rect x="160" y="40" width="9" height="240" rx="3"/><path d="M164.5 4l13 40h-26z"/>
+        </g>
+        <g font-family="Source Sans 3,sans-serif" font-size="13" fill="#bba996">
+          <text x="2" y="52">1</text><text x="2" y="108">2</text><text x="2" y="164">3</text><text x="2" y="220">4</text><text x="2" y="272">5</text>
+        </g>
+      </svg>
+      <div>
+        <h3 style="color:var(--clay);margin-bottom:8px">Proportions: five heads tall</h3>
+        <p>A real person is about seven and a half heads tall. Our units are five, so the head, hands and feet read from the game camera. Hands and feet are about 1.5 times life size, and weapons and shields about 1.3 times.</p>
+        <p>Torsos are big blocks and limbs are thick and short. Shoulders are wider than hips on warriors; robed units are widest at the hem.</p>
+        <p>Big units scale up rather than stretch: Giants stand 1.4 times as tall, and 5-cost monsters can fill nearly two hexes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="meander"></div>
+
+<section class="band" id="gods">
+  <div class="wrap">
+    <h2>The gods: colour and shape language</h2>
+    <p class="lead">Each god owns one colour, one material and one direction of shape. A unit takes its god's colour as its main cloth or skin, the god's metal as its armour, and the accent only on its glow, eyes and weapon edge.</p>
+    <div class="gods" id="godList"></div>
+  </div>
+</section>
+
+<section class="band" id="heroes" style="background:var(--glaze)">
+  <div class="wrap">
+    <h2>Demigods and their followers</h2>
+    <p class="lead">A demigod wears both linked gods: cloth in the first god's colour, armour trim in the second's. Every hero also gets three marks no other unit has: a laurel wreath, a cape, and one signature object that is big enough to read from the camera.</p>
+    <p>Followers copy their hero's two colours and carry a small version of the hero's emblem (a lion paw for Heracles' followers, a winged sandal for Perseus'), so you can tell at a glance whose side they are on.</p>
+    <div class="gods" id="heroList"></div>
+  </div>
+</section>
+
+<section class="band" id="classes">
+  <div class="wrap">
+    <h2>Classes: the silhouette</h2>
+    <p class="lead">The class decides the outline. A player should be able to name the class from the shadow alone, before seeing any colour.</p>
+    <div class="classes" id="classList"></div>
+  </div>
+</section>
+
+<section class="band" id="kin" style="background:var(--glaze)">
+  <div class="wrap">
+    <h2>Kin: the body</h2>
+    <p class="lead">Kin changes what the body is made of, on top of the class silhouette.</p>
+    <div class="kin" id="kinList"></div>
+  </div>
+</section>
+
+<section class="band" id="tiers">
+  <div class="wrap">
+    <h2>Star levels and cost</h2>
+    <div class="tiers">
+      <div>
+        <h3 style="margin-bottom:8px">Star levels: same mesh, new trim</h3>
+        <p>2★ and 3★ are not new models. They scale up and swap the trim material.</p>
+        <div class="row" id="stars"></div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:8px">Cost: frame and portrait ring colour</h3>
+        <p>Used on shop cards, portraits and the base ring under each unit. Never on the unit itself.</p>
+        <div class="row" id="costs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="meander"></div>
+
+<section class="band" id="dodont">
+  <div class="wrap">
+    <h2>Do and don't</h2>
+    <div class="dd">
+      <div class="yes"><h3>Do</h3><ul id="doList"></ul></div>
+      <div class="no"><h3>Don't</h3><ul id="dontList"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prompts" style="background:var(--glaze)">
+  <div class="wrap">
+    <h2>AI prompt builder</h2>
+    <p class="lead">Pick a unit and copy a concept-art prompt that already carries the style, the god's palette, the class silhouette and the unit's brief. Generate the concept image first, then feed the best image to an image-to-3D tool.</p>
+    <div class="builder">
+      <div>
+        <label for="pUnit">Unit</label>
+        <select id="pUnit"></select>
+        <label for="pPose">View</label>
+        <select id="pPose">
+          <option value="concept">Concept sheet (front and side)</option>
+          <option value="model">Model reference for image-to-3D (A-pose, front)</option>
+          <option value="icon">Portrait icon</option>
+        </select>
+        <p class="note">Workflow: lock 3 to 5 reference units first, then pass them as style references with every new prompt. Reduce each model to its triangle budget and recolour it to the exact hex values on this page.</p>
+      </div>
+      <div class="out">
+        <h3>Prompt</h3>
+        <pre id="pOut"></pre>
+        <h3>Negative prompt</h3>
+        <pre id="pNeg"></pre>
+        <div class="btns">
+          <button type="button" id="copyP">Copy prompt</button>
+          <button type="button" id="copyN">Copy negative prompt</button>
+        </div>
+        <p class="note" id="copyMsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="briefs">
+  <div class="wrap">
+    <h2>Unit briefs</h2>
+    <p class="lead">One line of visual direction per unit: what it is and the one feature that must read from the camera. Followers get briefs when their demigod is built.</p>
+    <label for="q">Filter</label>
+    <input id="q" class="filter" type="search" placeholder="Unit, god, class or kin">
+    <div class="tbl"><table class="stack"><thead><tr><th>Unit</th><th>God</th><th>Class · Kin</th><th>Brief</th></tr></thead><tbody id="briefRows"></tbody></table></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap">Pantheon Wars art direction, version 1. The repo copy is <code>docs/art/style-sheet.html</code>; budgets and file layout are in <code>docs/06-art-and-content-pipeline.md</code>.</div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+// Silhouettes: 100 x 140, ground at the bottom, filled with currentColor.
+const SIL = {
+  Hoplite: `<rect x="38" y="96" width="9" height="40" rx="3"/><rect x="53" y="96" width="9" height="40" rx="3"/><path d="M33 58h34l-4 42H37z"/><circle cx="50" cy="44" r="12"/><path d="M36 36q14-30 32-4l-5 3q-13-15-23 3z"/><rect x="74" y="10" width="3.5" height="126"/><path d="M75.7 0l5 13h-10z"/><rect x="60" y="62" width="16" height="8" rx="3"/><circle cx="35" cy="80" r="24"/>`,
+  Brute: `<rect x="32" y="100" width="15" height="36" rx="5"/><rect x="53" y="100" width="15" height="36" rx="5"/><path d="M20 50h60l-11 54H31z"/><circle cx="50" cy="42" r="9"/><rect x="9" y="52" width="15" height="44" rx="7"/><rect x="76" y="52" width="15" height="44" rx="7"/><rect x="80" y="8" width="13" height="62" rx="6" transform="rotate(18 86 60)"/>`,
+  Archer: `<rect x="42" y="92" width="6" height="44" rx="2"/><rect x="52" y="92" width="6" height="44" rx="2"/><path d="M40 55h20l-3 40H43z"/><circle cx="50" cy="43" r="10"/><path d="M30 14q-24 58 0 116" fill="none" stroke="currentColor" stroke-width="4.5"/><line x1="30" y1="14" x2="30" y2="130" stroke="currentColor" stroke-width="1.3"/><rect x="29" y="62" width="14" height="5" rx="2"/><rect x="58" y="36" width="9" height="36" rx="3" transform="rotate(24 62 54)"/>`,
+  Stalker: `<path d="M28 136l12-32 12 5-10 27z"/><path d="M56 136l2-28 13-2 1 30z"/><path d="M32 112q2-42 30-48l14 14q-8 26-24 36z"/><path d="M56 70q2-28 22-26 14 10 4 34z"/><path d="M70 92l30-15 2 5-29 16z"/><path d="M36 100L12 120l-3-4 24-20z"/>`,
+  Oracle: `<path d="M50 52l28 84H22z"/><circle cx="50" cy="41" r="11"/><rect x="79" y="24" width="3.5" height="112"/><circle cx="80.7" cy="18" r="10"/><rect x="58" y="62" width="22" height="6" rx="3"/>`,
+  Priest: `<circle cx="50" cy="42" r="21" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M50 54l26 82H24z"/><circle cx="50" cy="42" r="10"/><rect x="60" y="34" width="6" height="30" rx="3" transform="rotate(-22 63 49)"/><path d="M64 28q9 10 20 0z"/><path d="M74 26q-7-11 0-22 7 11 0 22z"/>`,
+  Warlord: `<path d="M33 52h34l15 82H18z"/><rect x="40" y="96" width="9" height="40" rx="3"/><rect x="52" y="96" width="9" height="40" rx="3"/><circle cx="50" cy="40" r="11"/><path d="M42 30q8-22 20-6l-5 3q-6-8-11 5z"/><rect x="72" y="2" width="3.5" height="86"/><path d="M75.5 4l22 7-22 10z"/>`,
+  Beast: `<ellipse cx="50" cy="90" rx="34" ry="17"/><rect x="22" y="98" width="8" height="38" rx="3"/><rect x="35" y="100" width="8" height="36" rx="3"/><rect x="60" y="100" width="8" height="36" rx="3"/><rect x="72" y="98" width="8" height="38" rx="3"/><path d="M76 80l14-20 10 4-8 26z"/><path d="M90 60l-6-15 10 11z"/><path d="M17 86q-14-6-12-20 4 12 15 16z"/>`
+};
+const svg = (name, extra='') => `<svg viewBox="0 0 100 140" fill="currentColor" aria-hidden="true" ${extra}>${SIL[name]}</svg>`;
+
+$('frieze').innerHTML = Object.keys(SIL).map(k => `<figure>${svg(k)}<figcaption>${k}</figcaption></figure>`).join('');
+
+const RULES = [
+  ['Silhouette first', 'Every unit must be recognisable as a solid black shape. If two units share a silhouette, change one: a different weapon, headgear or stance.'],
+  ['Colour means god', 'The god colour covers at least 40% of the unit. Nothing else on the board may use another god\'s main colour.'],
+  ['Smooth low poly', '3k to 8k triangles (up to 12k for 5-costs, monsters and heroes). Smooth shading with soft bevels; no faceted gem look.'],
+  ['Flat colour, no painted light', 'Textures carry colour and simple patterns only. All light and shadow comes from the game. A one-step darker tone may mark big folds.'],
+  ['Few, big details', 'Nothing smaller than one twentieth of the unit\'s height. Three to five details per unit, all chunky: crest, shield emblem, belt, weapon.'],
+  ['Pottery patterns', 'Meanders, waves, palmettes and dots, painted large on shields, hems and capes in the god\'s metal colour.'],
+];
+$('rulesList').innerHTML = RULES.map(([h,p]) => `<div class="rule"><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const GODS = [
+  {id:'zeus', name:'Zeus', dom:'Thunder', ink:'#160c07',
+   sw:[['#f2b705','Electric gold','main'],['#f4f1ea','Marble white','second'],['#3d6fd6','Storm blue','accent'],['#b8863b','Polished bronze','metal']],
+   shape:'Upward and vertical: raised crests, spread wings, points that aim at the sky.',
+   motif:'Lightning zigzags, eagle feathers, laurel, cloud scrolls.',
+   mat:'Polished bronze, white marble, thin gold edges.',
+   vfx:'Forked white-gold bolts with a blue core; sharp, fast, straight lines.', sil:'Hoplite'},
+  {id:'poseidon', name:'Poseidon', dom:'Tide', ink:'#06211f',
+   sw:[['#12a39a','Sea teal','main'],['#0b4f5c','Deep sea','second'],['#ff7a59','Coral','accent'],['#8fe3d2','Sea-glass','metal']],
+   shape:'Curved and flowing: S-lines, fins and crests that sweep back like water.',
+   motif:'Waves, scales, shells, tridents, fins.',
+   mat:'Sea-glass, mother-of-pearl, coral, verdigris bronze.',
+   vfx:'Rolling arcs of water with white foam edges; round, heavy shapes.', sil:'Beast'},
+  {id:'hades', name:'Hades', dom:'Shade', ink:'#f1e4d3',
+   sw:[['#6b3fa0','Shade violet','main'],['#8c8a93','Ash grey','second'],['#9bf0c9','Soul-fire','accent'],['#1c1a22','Obsidian','metal']],
+   shape:'Downward and drooping: hoods, tattered hems, long points that hang to the ground.',
+   motif:'Asphodel flowers, skulls, keys, coins, torn cloth.',
+   mat:'Obsidian, bone, tarnished silver, smoke.',
+   vfx:'Pale green-white soul fire and drifting smoke; slow, sinking shapes.', sil:'Oracle'},
+  {id:'ares', name:'Ares', dom:'Bloodlust', ink:'#f1e4d3',
+   sw:[['#c2182b','Crimson','main'],['#1f1b1c','Black iron','second'],['#ffb02e','Ember','accent'],['#7a2a1f','Red lacquer','metal']],
+   shape:'Angular and forward: spikes, jagged edges, bodies leaning into the fight.',
+   motif:'Spears, boar tusks, vultures, flame tongues, notched blades.',
+   mat:'Dark iron, red lacquer, battered brass.',
+   vfx:'Red slashes and ember sparks; jagged, short, aggressive bursts.', sil:'Stalker'},
+  {id:'neutral', name:'Neutral', dom:'No domain', ink:'#160c07',
+   sw:[['#c8643b','Terracotta','main'],['#7a7f3a','Olive','second'],['#e2b07a','Clay','accent'],['#7a4e2d','Leather','metal']],
+   shape:'Rustic and natural: rounded, a little lopsided, made by hand.',
+   motif:'Olive branches, vines, simple bands and dots.',
+   mat:'Clay, leather, rough wood, plain bronze.',
+   vfx:'Earth-coloured dust and leaves; soft, simple puffs.', sil:'Warlord'},
+];
+const godCard = g => `<article class="god">
+  <div class="field" style="background:${g.sw[0][0]};color:${g.ink}">
+    <div><h3>${g.name}</h3><div class="dom">${g.dom}</div></div>${svg(g.sil)}
+  </div>
+  <div class="gbody">
+    <div class="sw">${g.sw.map(([hex,n,role]) => `<div class="chip"><i style="background:${hex}"></i><b>${n}</b><span>${hex} · ${role}</span></div>`).join('')}</div>
+    <div class="facts">
+      <div><b>Shape</b>${g.shape}</div><div><b>Motifs</b>${g.motif}</div>
+      <div><b>Materials</b>${g.mat}</div><div><b>Effects</b>${g.vfx}</div>
+    </div>
+  </div></article>`;
+$('godList').innerHTML = GODS.map(godCard).join('');
+
+const HEX = Object.fromEntries(GODS.map(g => [g.id, g.sw[0][0]]));
+const HEROES = [
+  ['heracles','Heracles',['zeus','ares'],'Brute','Lion-skin cloak with the lion\'s head as a hood; a huge olive-wood club.','Lion paw'],
+  ['perseus','Perseus',['zeus','hades'],'Stalker','Winged sandals, curved sickle sword, mirror shield; holds the Gorgon\'s head when casting.','Winged sandal'],
+  ['bellerophon','Bellerophon',['zeus','poseidon'],'Archer','Rides a white winged horse; the wings make him the widest hero on the board.','Feather'],
+  ['achilles','Achilles',['poseidon','ares'],'Hoplite','Tall crested helmet and a huge round shield; a glint of gold on one heel.','Shield rim'],
+  ['theseus','Theseus',['poseidon','hades'],'Warlord','Short sword and a large ball of red thread on his belt; a labyrinth pattern on the cape.','Thread knot'],
+  ['penthesilea','Penthesilea',['ares','hades'],'Stalker','Crescent-shaped shield and a double axe; tall horse-hair crest.','Crescent'],
+];
+$('heroList').innerHTML = HEROES.map(([id,n,links,cls,look,emb]) => `<article class="god">
+  <div class="field" style="background:linear-gradient(135deg,${HEX[links[0]]} 0 50%,${HEX[links[1]]} 50% 100%);color:#160c07">
+    <div><h3 style="color:#160c07;text-shadow:0 1px 0 #ffffff55">${n}</h3><div class="dom">${links.map(l=>l[0].toUpperCase()+l.slice(1)).join(' + ')}</div></div>${svg(cls)}
+  </div>
+  <div class="gbody"><div class="facts">
+    <div><b>Class</b>${cls}</div><div><b>Signature</b>${look}</div>
+    <div><b>Cloth / trim</b>${links[0][0].toUpperCase()+links[0].slice(1)} colour / ${links[1][0].toUpperCase()+links[1].slice(1)} colour, laurel gold #e8c35a</div><div><b>Followers' emblem</b>${emb}</div>
+  </div></div></article>`).join('');
+
+const CLASSES = [
+  ['Hoplite','Tank','Big round shield held in front, crested helmet, spear upright. Wide, planted stance; the shield is a third of the outline.'],
+  ['Brute','Bruiser','Huge shoulders and arms, small head, short legs. Two-handed club or hammer. The widest humanoid.'],
+  ['Archer','Ranged carry','Lean body, bow taller than the head, quiver on the back. Narrow outline with one long curve.'],
+  ['Stalker','Assassin','Crouched and leaning forward, hood or mask, a blade in each hand. The smallest outline.'],
+  ['Oracle','Caster','Floor-length robe in a triangle, staff topped with a glowing orb above head height.'],
+  ['Priest','Healer','Robe, one hand raised, a disc or wreath behind the head, a bowl of fire or a vessel.'],
+  ['Warlord','Aura','Cape spreading to the ground and a banner pole on the back. The tallest humanoid outline.'],
+  ['Beast','Monster bruiser','Horizontal body on four legs, or coiled; head and horns or jaws pointing forward. Never upright.'],
+];
+$('classList').innerHTML = CLASSES.map(([n,r,d]) => `<div class="cls">${svg(n)}<div><h3>${n}</h3><p style="color:var(--clay);font-weight:600">${r}</p><p>${d}</p></div></div>`).join('');
+
+const KIN = [
+  ['Mortal','Human skin tones, cloth, leather and bronze. Feet on the ground.'],
+  ['Spirit','Lower body fades into cloud, water or smoke; no feet. Glows softly in the god\'s accent colour.'],
+  ['Giant','1.4 times as tall, rough stone or clay skin, heavy brow. Cyclopes have one large glowing eye.'],
+  ['Monster','Non-human anatomy: animal parts, extra heads, wings, tails. Eyes glow in the accent colour.'],
+  ['Titanblood','Towering, with cracks of golden ichor glowing through the skin.'],
+];
+$('kinList').innerHTML = KIN.map(([n,d]) => `<div><b>${n}</b>${d}</div>`).join('');
+
+const STARS = [['1★','#b07a3b','Bronze trim','scale 100%',''],['2★','#c9ced6','Silver trim','scale 110%',''],['3★','#f2c94c','Gold trim + glow','scale 120%','glow']];
+$('stars').innerHTML = STARS.map(([s,c,n,sc,g]) => `<div class="tier ${g}" style="background:${c}"><span>${s} ${n}</span><small>${c} · ${sc}</small></div>`).join('');
+const COSTS = [['1','#8a7f74','Clay'],['2','#6e9b3a','Olive'],['3','#2f6fd0','Lapis'],['4','#8e3fb0','Porphyry'],['5','#e0a526','Gold']];
+$('costs').innerHTML = COSTS.map(([c,h,n]) => `<div class="tier" style="background:${h};color:${c==='3'||c==='4'?'#f8efe4':'#140c08'}"><span>${c} gold · ${n}</span><small>${h}</small></div>`).join('');
+
+const DO = ['Check every unit at game-camera size (about 100 px) before calling it done.','Exaggerate one feature per unit: Cyclops eye, Charon\'s oar, Cerberus\' three heads.','Keep weapons and props as separate meshes so rigging stays clean.','Use the exact hex values on this page; recolour AI output to match.','Reuse kitbash parts across units of the same god.','Give every Monster and Spirit glowing eyes in the god\'s accent colour.'];
+const DONT = ['Realistic anatomy, skin pores, strands of hair or thin loose cloth.','Shadows, highlights or ambient occlusion painted into textures.','Thin parts that vanish at 100 px: whips, chains, single feathers, fingers.','Another god\'s main colour, even as a small accent.','Gore, nudity or real-world flags and symbols.','Anything copied or prompted from other games, films or named artists.'];
+$('doList').innerHTML = DO.map(x => `<li>${x}</li>`).join('');
+$('dontList').innerHTML = DONT.map(x => `<li>${x}</li>`).join('');
+
+// Unit briefs: [id, name, god, classes, kin, brief]
+const U = [
+  ['storm_hoplite','Storm Hoplite','zeus','Hoplite','Mortal','Young hoplite with a round bronze shield bearing a lightning bolt; white horse-hair crest; sparks along the shield rim.'],
+  ['sky_herald','Sky Herald','zeus','Archer','Spirit','Floating youth with winged sandals and a golden bow; lower body trails into a white cloud.'],
+  ['thunder_priest','Thunder Priest','zeus','Oracle','Mortal','Bearded elder in a white robe with a storm-blue hood; staff shaped like a lightning bolt.'],
+  ['cloudrunner','Cloudrunner','zeus','Stalker','Spirit','Lean cloud spirit, crouched, with two short blades crackling at the tips; body made of swirling white cloud.'],
+  ['cyclops_forgehand','Cyclops Forgehand','zeus','Brute','Giant','One-eyed giant smith in a leather apron with an enormous forge hammer; the eye glows gold.'],
+  ['dodona_seer','Dodona Seer','zeus','Priest','Mortal','Priestess with an oak-leaf crown holding a gilded oak branch; golden leaves drift around her.'],
+  ['aetos_dios','Aetos Dios','zeus','Beast, Archer','Monster','Giant golden eagle with wings spread wide; wingtip feathers end in small lightning forks.'],
+  ['hecatoncheir','Hecatoncheir','zeus','Brute, Warlord','Titanblood','Towering titan with six arms, each gripping a boulder; storm-blue ichor cracks over stone skin.'],
+  ['triton_spearman','Triton Spearman','poseidon','Hoplite','Spirit','Merman warrior on a coiled fish tail, scale armour, shell shield and a trident; fin-shaped helmet crest.'],
+  ['nereid_tidecaller','Nereid Tidecaller','poseidon','Priest','Spirit','Sea nymph whose hair and lower body are flowing water; holds a large shell bowl of glowing water.'],
+  ['hippocampus_rider','Hippocampus Rider','poseidon','Brute','Mortal','Warrior with a long lance riding a horse with a fish tail; the mount makes the outline long and low.'],
+  ['siren','Siren','poseidon','Oracle','Monster','Bird-bodied woman with broad sea-green wings and a lyre; coral talons.'],
+  ['telchine_sorcerer','Telchine Sorcerer','poseidon','Oracle','Spirit','Seal-headed sorcerer with flipper hands and a branching coral staff; robe of kelp.'],
+  ['scylla','Scylla','poseidon','Stalker, Beast','Monster','Woman\'s upper body above a ring of six dog heads on long serpent necks; tentacles below.'],
+  ['proteus','Proteus','poseidon','Oracle, Warlord','Titanblood','Old man of the sea with a seaweed beard; half of his body is mid-change into a seal and water.'],
+  ['cetus','Cetus','poseidon','Beast, Brute','Monster','Huge sea serpent-whale with a gaping toothed maw and coral growing on its back.'],
+  ['shade_legionnaire','Shade Legionnaire','hades','Hoplite','Mortal','Ghostly hoplite in cracked violet-black armour with glowing pale eyes and a torn cloak.'],
+  ['stygian_archer','Stygian Archer','hades','Archer','Mortal','Hooded archer with a black bow; arrows drip pale green Styx water.'],
+  ['lampad_torchbearer','Lampad Torchbearer','hades','Priest','Spirit','Underworld nymph holding two torches of pale green fire; lower body is smoke.'],
+  ['erinys','Erinys (Fury)','hades','Stalker','Monster','Winged Fury with bat wings, snakes for hair and a bronze-studded whip held short and thick.'],
+  ['charon','Charon','hades','Oracle','Titanblood','Tall hooded ferryman with a long oar and a lantern; a gold coin clasps his cloak.'],
+  ['empusa','Empusa','hades','Brute','Monster','Demon woman with one bronze leg and one donkey leg, and hair of violet flame.'],
+  ['thanatos','Thanatos','hades','Stalker, Oracle','Titanblood','Calm winged youth with large black wings, a sword and an upside-down extinguished torch.'],
+  ['cerberus','Cerberus','hades','Beast, Hoplite','Monster','Three-headed hound in a spiked collar; each mouth glows a different colour (fire, frost, poison).'],
+  ['spartoi_warrior','Spartoi Warrior','ares','Brute','Mortal','Warrior grown from dragon teeth: bronze armour, a ridge of teeth down the helmet, earth clinging to the legs.'],
+  ['thracian_archer','Thracian Archer','ares','Archer','Mortal','Archer in a fox-fur cap with a crescent shield on the back and a short recurve bow.'],
+  ['bistonian_raider','Bistonian Raider','ares','Stalker','Mortal','Wild raider mid-leap with an axe in each hand and a horse-hair topknot.'],
+  ['enyo_priestess','Priestess of Enyo','ares','Priest','Mortal','War priestess in a red veil holding a bronze bowl of ember fire and a war horn.'],
+  ['stymphalian_flock','Stymphalian Flock','ares','Beast, Archer','Monster','Three bronze birds with blade-edged feathers, flying in a tight triangle.'],
+  ['makhai','Makhai','ares','Warlord','Spirit','Three smoky battle spirits swirling around a single crimson war banner.'],
+  ['phobos_deimos','Phobos & Deimos','ares','Stalker, Oracle','Titanblood','Twin figures back to back, one in a screaming mask and one in a grim mask, sharing a cloak.'],
+  ['ismenian_dragon','Ismenian Dragon','ares','Beast, Brute','Monster','Serpentine crimson dragon with bronze teeth and a crest of spikes; embers between its scales.'],
+  ['satyr_piper','Satyr Piper','neutral','Priest','Spirit','Goat-legged satyr with curled horns playing large panpipes; vine wreath.'],
+  ['harpy','Harpy','neutral','Stalker','Monster','Bird-woman with ragged brown wings and big hooked talons, hunched forward.'],
+  ['centaur_archer','Centaur Archer','neutral','Archer','Monster','Centaur with a long bow and a quiver on the horse back; olive-green cloth.'],
+  ['hoplite_mercenary','Hoplite Mercenary','neutral','Hoplite','Mortal','Worn hoplite in mismatched leather and bronze with a patched, dented shield.'],
+  ['laestrygonian','Laestrygonian','neutral','Brute','Giant','Hulking giant with a crude tree-trunk club and a boulder in the other hand.'],
+  ['gigas','Gigas','neutral','Warlord','Giant','Giant with serpent tails for legs, rock armour and a banner of stitched hides.'],
+  ['sphinx','Sphinx','neutral','Oracle','Monster','Lion body with a woman\'s head and tall eagle wings; sits upright like a statue.'],
+  ['talos','Talos','neutral','Hoplite, Brute','Giant','Bronze colossus of riveted plates with a single glowing vein running down to one ankle.'],
+];
+// The demigod heroes are briefed in the Demigods section; add them here for the builder.
+for (const [id,n,links,cls,look] of HEROES) U.push([id,n,links.join('+'),cls,'Hero','Demigod hero with a laurel wreath and a cape. '+look]);
+
+const godName = g => g.split('+').map(x => x[0].toUpperCase()+x.slice(1)).join(' + ');
+const dot = g => g.split('+').map(x => `<span class="dot" style="background:${HEX[x]}"></span>`).join('');
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const renderBriefs = () => {
+  const q = $('q').value.trim().toLowerCase();
+  $('briefRows').innerHTML = U.filter(u => !q || u.join(' ').toLowerCase().includes(q))
+    .map(([id,n,g,c,k,b]) => `<tr><td>${esc(n)}<br><code>${id}</code></td><td>${dot(g)}${godName(g)}</td><td>${c} · ${k}</td><td>${esc(b)}</td></tr>`).join('');
+};
+$('q').addEventListener('input', renderBriefs);
+renderBriefs();
+
+// Prompt builder
+const GODP = {
+  zeus:'palette of electric gold #f2b705 and marble white #f4f1ea with polished bronze armour and small storm-blue #3d6fd6 accents, upward-pointing shapes, lightning and eagle-feather motifs',
+  poseidon:'palette of sea teal #12a39a and deep sea #0b4f5c with sea-glass and pearl details and coral #ff7a59 accents, flowing curved shapes, wave and scale motifs',
+  hades:'palette of shade violet #6b3fa0 and ash grey #8c8a93 with obsidian and bone details and pale green soul-fire #9bf0c9 glow, drooping hooded shapes, tattered hems',
+  ares:'palette of crimson #c2182b and black iron #1f1b1c with red lacquer and ember orange #ffb02e accents, angular spiky shapes leaning forward',
+  neutral:'palette of terracotta #c8643b, olive #7a7f3a and clay, with leather and plain bronze, rustic rounded shapes',
+};
+const CLSP = Object.fromEntries(CLASSES.map(([n,,d]) => [n, d.split('.')[0].toLowerCase()]));
+const KINP = Object.fromEntries(KIN.map(([n,d]) => [n, d.split('.')[0].toLowerCase()]));
+KINP.Hero = 'heroic demigod with a laurel wreath and a cape';
+const BASE = 'Stylized low-poly 3D game character for a top-down auto-battler, chunky proportions about five heads tall, oversized hands, feet and weapon, smooth shading with soft bevels, flat colours with large simple pottery patterns (meanders, waves, dots), no painted lighting, bold readable silhouette, ancient Greek myth, painted bronze and terracotta pottery look';
+// Beasts (and other non-upright bodies) need their own base, or image models turn them into humanoids.
+const BASE_CREATURE = 'Stylized low-poly 3D game creature for a top-down auto-battler, NOT a humanoid: follow the anatomy in the description exactly (animal body, four legs, wings, coils or extra heads; a human head or upper body only where described), chunky simplified forms, oversized head and claws, smooth shading with soft bevels, flat colours with large simple pottery patterns (meanders, waves, dots), no painted lighting, bold readable silhouette, ancient Greek myth, painted bronze and terracotta pottery look';
+const CREATURES = new Set(['sphinx']);  // units that are creatures without the Beast class
+const isCreature = (id, cls) => cls.split(', ').includes('Beast') || CREATURES.has(id);
+const POSE = {
+  concept:'character concept sheet, front view and side view, full body, plain light grey background',
+  model:'single character, full body, A-pose, arms away from body, front view, even flat lighting, plain light grey background, centred',
+  icon:'head and shoulders portrait, three-quarter view, plain dark background, strong rim light',
+};
+const NEG = 'realistic, photorealistic, high detail skin, pores, hair strands, thin loose cloth, chains, transparent parts, painted shadows on texture, dramatic lighting, text, logo, watermark, multiple characters, cropped body, gore, nudity, modern clothing, characters or styles from existing games or films';
+
+$('pUnit').innerHTML = U.map((u,i) => `<option value="${i}">${esc(u[1])} (${godName(u[2])})</option>`).join('');
+const build = () => {
+  const [id, n, g, c, k, b] = U[+$('pUnit').value];
+  const gs = g.split('+');
+  const godP = gs.length > 1 ? `cloth in the ${gs[0]} palette (${GODP[gs[0]]}); armour trim in the ${gs[1]} palette (${GODP[gs[1]]})` : GODP[g];
+  const cr = isCreature(id, c);
+  // Creatures take only the Beast silhouette: other class lines (shield, robe, staff) make them stand upright.
+  const clsP = cr ? CLSP.Beast + '; horizontal body, never standing upright on two legs, no held weapons' : c.split(', ').map(x => CLSP[x]).join('; ');
+  $('pOut').textContent = `${cr ? BASE_CREATURE : BASE}. ${n}: ${b} Silhouette: ${clsP}. Body: ${KINP[k]}. Colour: ${godP}. ${POSE[$('pPose').value]}.`;
+  $('pNeg').textContent = NEG;
+};
+$('pUnit').addEventListener('change', build);
+$('pPose').addEventListener('change', build);
+build();
+
+const copy = id => {
+  navigator.clipboard.writeText($(id).textContent)
+    .then(() => { $('copyMsg').textContent = 'Copied.'; })
+    .catch(() => { $('copyMsg').textContent = 'Copy was blocked here: select the text and copy it by hand.'; });
+};
+$('copyP').addEventListener('click', () => copy('pOut'));
+$('copyN').addEventListener('click', () => copy('pNeg'));
+}
+</script>
+</body>
+</html>

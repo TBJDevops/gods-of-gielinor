@@ -1,0 +1,91 @@
+{
+  "_comment": "Champions. 'followers' lists unit IDs per champion tier (novice, veteran, master). The hero unit's star level equals its tier. 'kit' is what only this champion does: values are per tier, the text takes its numbers from them. Vannaka's 'slayer_tasks' are the pool his tasks are drawn from each round.",
+  "champions": [
+    {
+      "id": "vannaka",
+      "name": "Vannaka",
+      "links": ["saradomin", "zamorak"],
+      "hero_unit": "vannaka",
+      "followers": {
+        "novice": ["basilisk", "turael"],
+        "veteran": ["gargoyle", "nieve"],
+        "master": ["aberrant_spectre", "dark_beast"]
+      },
+      "kit": {
+        "name": "Slayer Tasks",
+        "text": "New Slayer tasks each round: {tasks}. Each one completed gives Vannaka {hp} health and {ad} attack damage for the rest of the game.",
+        "values": { "tasks": [1, 2, 3], "hp": 55, "ad": 5 }
+      },
+      "slayer_tasks": [
+        { "id": "win_combat", "text": "Win the fight" },
+        { "id": "slay", "text": "Kill {count} enemies", "count": 4 },
+        { "id": "endure", "text": "Vannaka survives the fight" },
+        { "id": "hunt", "text": "Vannaka kills an enemy himself" }
+      ]
+    },
+    {
+      "id": "general_khazard",
+      "name": "General Khazard",
+      "links": ["zamorak", "bandos"],
+      "hero_unit": "general_khazard",
+      "followers": {
+        "novice": ["khazard_trooper", "khazard_scorpion"],
+        "veteran": ["khazard_ogre", "khazard_warlord"],
+        "master": ["bouncer", "hazeel"]
+      },
+      "kit": {
+        "name": "Challenge",
+        "text": "Challenges the enemy with the most max health: it must fight him for {taunt_ticks s}, and he deals {damage_pm%} more damage to it. When it dies, he challenges the next.",
+        "values": { "damage_pm": [300, 500, 800], "taunt_ticks": [40, 60, 80] }
+      }
+    },
+    {
+      "id": "commander_montai",
+      "name": "Commander Montai",
+      "links": ["bandos", "armadyl"],
+      "hero_unit": "commander_montai",
+      "followers": {
+        "novice": ["tortoise_archer", "terrorbird_rider"],
+        "veteran": ["tortoise_mage", "tortoise_driver"],
+        "master": ["hazelmere", "battle_tortoise"]
+      },
+      "kit": {
+        "name": "Ballista",
+        "text": "While he stands, his ballista hits the healthiest enemy for {damage} physical damage every {interval s}.",
+        "values": { "damage": [200, 400, 900], "interval": [140, 120, 100] }
+      }
+    },
+    {
+      "id": "lucien",
+      "name": "Lucien",
+      "links": ["armadyl", "zaros"],
+      "hero_unit": "lucien",
+      "followers": {
+        "novice": ["mercenary_axeman", "mercenary_mage"],
+        "veteran": ["fire_warrior_of_lesarkus", "movario"],
+        "master": ["elite_black_knight", "tormented_demon"]
+      },
+      "kit": {
+        "name": "Stolen Power",
+        "text": "Every enemy your team kills makes Lucien's ability {power_pm%} stronger for the rest of the game.",
+        "values": { "power_pm": [5, 8, 10] }
+      }
+    },
+    {
+      "id": "dharok",
+      "name": "Dharok the Wretched",
+      "links": ["zaros", "saradomin"],
+      "hero_unit": "dharok",
+      "followers": {
+        "novice": ["crypt_spider", "torag"],
+        "veteran": ["verac", "karil"],
+        "master": ["guthan", "ahrim"]
+      },
+      "kit": {
+        "name": "Barrows Chest",
+        "text": "Every {fights} fights, a random follower of his joins your bench for free.",
+        "values": { "fights": [4, 3, 2] }
+      }
+    }
+  ]
+}

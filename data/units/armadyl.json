@@ -1,0 +1,93 @@
+{
+  "_comment": "Armadyl units. Stats are 1-star; 'as' is attack speed in per-mille attacks per second. Ability value arrays are per star [1,2,3]; texts take their numbers from them.",
+  "units": [
+    {
+      "id": "guardian_of_armadyl", "name": "Guardian of Armadyl", "category": "god", "cost": 1,
+      "domains": ["tempest"], "classes": ["knight"], "kin": "human",
+      "attack_style": "slash",
+      "stats": { "hp": 740, "ad": 40, "as": 680, "windup": 5, "armor": 40, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "guardians_oath", "name": "Guardian's Oath",
+        "text": "Shields himself and the most wounded other ally for {shield} during {duration s}.",
+        "values": { "shield": [160, 240, 380], "duration": 80 }
+      }
+    },
+    {
+      "id": "armadyl_ranger", "name": "Aviansie Ranger", "category": "god", "cost": 1,
+      "domains": ["tempest"], "classes": ["ranger"], "kin": "winged",
+      "attack_style": "bow",
+      "stats": { "hp": 430, "ad": 42, "as": 740, "windup": 4, "armor": 25, "mr": 25, "range": 4, "mana_start": 0, "mana_max": 60 },
+      "ability": {
+        "id": "piercing_bolt", "name": "Piercing Bolt",
+        "text": "Shoots through every enemy in a line for {damage} physical damage.",
+        "values": { "damage": [150, 225, 340] }
+      }
+    },
+    {
+      "id": "armadyl_warrior", "name": "Aviansie Warrior", "category": "god", "cost": 2,
+      "domains": ["tempest"], "classes": ["brute"], "kin": "winged",
+      "attack_style": "stab",
+      "stats": { "hp": 890, "ad": 63, "as": 700, "windup": 5, "armor": 35, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "wing_buffet", "name": "Wing Buffet",
+        "text": "Throws enemies next to it back for {damage} physical damage, then takes {reduction_pm%} less damage for {duration s}.",
+        "values": { "damage": [120, 180, 270], "reduction_pm": [250, 300, 400], "duration": 60 }
+      }
+    },
+    {
+      "id": "armadyl_mage", "name": "Aviansie Mage", "category": "god", "cost": 2,
+      "domains": ["tempest"], "classes": ["mage", "priest"], "kin": "winged",
+      "attack_style": "magic",
+      "stats": { "hp": 520, "ad": 66, "as": 580, "windup": 6, "armor": 30, "mr": 30, "range": 3, "mana_start": 0, "mana_max": 70 },
+      "ability": {
+        "id": "updraft", "name": "Updraft",
+        "text": "Heals the {targets} most wounded allies for {heal} and makes them attack {attack_speed_pm%} faster for {duration s}.",
+        "values": { "targets": 2, "heal": [140, 210, 320], "attack_speed_pm": [200, 300, 450], "duration": 80 }
+      }
+    },
+    {
+      "id": "wingman_skree", "name": "Wingman Skree", "category": "god", "cost": 3,
+      "domains": ["tempest"], "classes": ["mage"], "kin": "winged",
+      "attack_style": "magic",
+      "stats": { "hp": 650, "ad": 81, "as": 620, "windup": 6, "armor": 35, "mr": 35, "range": 4, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "howling_gale", "name": "Howling Gale",
+        "text": "A gale in the tightest group: {damage} magic damage to an enemy and everyone next to it. They can't use abilities for {silence_ticks s}.",
+        "values": { "damage": [170, 255, 380], "silence_ticks": [40, 50, 60] }
+      }
+    },
+    {
+      "id": "flight_kilisa", "name": "Flight Kilisa", "category": "god", "cost": 3,
+      "domains": ["tempest"], "classes": ["rogue", "berserker"], "kin": "winged",
+      "attack_style": "slash",
+      "stats": { "hp": 910, "ad": 64, "as": 950, "windup": 4, "armor": 35, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "ability": {
+        "id": "death_from_above", "name": "Death from Above",
+        "text": "Dives on the enemy with the least health for {damage} physical damage. If it dies, Kilisa dives again (up to {dives} times).",
+        "values": { "damage": [250, 375, 570], "dives": 3 }
+      }
+    },
+    {
+      "id": "flockleader_geerin", "name": "Flockleader Geerin", "category": "god", "cost": 4,
+      "domains": ["tempest"], "classes": ["ranger", "slayer"], "kin": "winged",
+      "attack_style": "bow",
+      "stats": { "hp": 760, "ad": 74, "as": 850, "windup": 4, "armor": 45, "mr": 45, "range": 4, "mana_start": 30, "mana_max": 100 },
+      "ability": {
+        "id": "feather_storm", "name": "Feather Storm",
+        "text": "Fires {arrows} arrows at random enemies for {damage} physical damage. Each breaks {sunder_pm%} of the enemy's armor for {sunder_ticks s}.",
+        "values": { "arrows": [5, 5, 7], "damage": [130, 195, 330], "sunder_pm": [300, 400, 500], "sunder_ticks": 80 }
+      }
+    },
+    {
+      "id": "kreearra", "name": "Kree'arra", "category": "god", "cost": 5,
+      "domains": ["tempest"], "classes": ["ranger", "commander"], "kin": "winged",
+      "attack_style": "bow",
+      "stats": { "hp": 1210, "ad": 110, "as": 720, "windup": 5, "armor": 55, "mr": 55, "range": 3, "mana_start": 40, "mana_max": 120 },
+      "ability": {
+        "id": "whirlwind", "name": "Whirlwind",
+        "text": "A whirlwind in the tightest group: enemies within {radius} hexes take {damage} magic damage and are thrown {push} hexes back.",
+        "values": { "damage": [250, 375, 900], "radius": 2, "push": 2 }
+      }
+    }
+  ]
+}

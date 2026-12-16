@@ -1,0 +1,69 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Unity (client/)
+client/[Ll]ibrary/
+client/[Tt]emp/
+client/[Oo]bj/
+client/[Bb]uild/
+client/[Bb]uilds/
+client/[Ll]ogs/
+client/[Uu]ser[Ss]ettings/
+client/*.csproj
+client/*.sln
+balance-out/
+
+# Copied into the client by the Pantheon.Sim post-build step (see sim/Pantheon.Sim/Pantheon.Sim.csproj)
+client/Assets/Plugins/Pantheon.Sim/*.dll
+client/Assets/Plugins/Pantheon.Sim/*.pdb
+client/Assets/StreamingAssets/data/
+client/Assets/StreamingAssets/data.meta
+
+# Local art drafts staged for upload (Tripo etc.)
+art-staging/
+
+# Exported from the OSRS cache: Jagex's content, never committed (docs/06-art-and-content-pipeline.md)
+client/Assets/StreamingAssets/osrs/
+client/Assets/StreamingAssets/osrs.meta
+client/Assets/Game/Resources/Osrs/*.ttf
+client/Assets/Game/Resources/Osrs/*.ttf.meta
+
+# Built server packages and real settings (deploy/)
+deploy/bin/
+deploy/.env
+
+# Hosting for friends: downloaded programs, database and key, logs
+deploy/friends/programs/
+deploy/friends/state/
+deploy/friends/logs/
+
+# A copy of the game for playing while work goes on
+playtest/
+release/
+# Holds music and pictures of the exported files
+brand/trailer.mp4
+
+# Written into the client by the build from VERSION and deploy/release.json
+client/Assets/Game/Resources/server.txt
+client/Assets/Game/Resources/server.txt.meta
+
+# Secrets: the release key and its backup, settings with keys
+*.pem
+*.key
+release-key.dat
+.env
+.env.*
+!*.env.example
+*.db
+*.db-wal
+*.db-shm
+
+# Python
+__pycache__/
+
+# Claude's own settings of one computer
+.claude/settings.local.json

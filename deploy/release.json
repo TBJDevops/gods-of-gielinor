@@ -1,7 +1,7 @@
 {
   "server": "https://api.godsofgielinor.com",
   "downloads": "https://dl.godsofgielinor.com/",
-  "installer": false,
+  "installer": true,
   "cloudflare_account": "a5c3a7a83b246924863b71e62d63a746",
   "discord": ""
 }

@@ -2,7 +2,7 @@
 #   dotnet match-server/Pantheon.Server.dll --host
 # it is a game host. On a single machine the platform can also start each match as a process beside itself.
 # Build from the repo's root: docker build -f deploy/Dockerfile .
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY sim/Pantheon.Sim sim/Pantheon.Sim
 COPY server server

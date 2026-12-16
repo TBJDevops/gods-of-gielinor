@@ -12,7 +12,7 @@ RUN dotnet publish server/Pantheon.Platform -c Release -o /out \
  && cp -r data /out/data
 
 # .NET 10 gets security updates until November 2028.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 WORKDIR /app
 COPY --from=build /out .
 # No VOLUME here: Railway refuses it. Compose and Railway mount /state themselves.

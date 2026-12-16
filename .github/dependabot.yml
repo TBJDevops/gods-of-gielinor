@@ -6,3 +6,7 @@ updates:
   - package-ecosystem: docker
     directory: /deploy
     schedule: { interval: monthly }
+    # The server is built for .NET 10 (updates until November 2028). Another major version is a change to the projects too, not only to the image.
+    ignore:
+      - dependency-name: "dotnet/*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]

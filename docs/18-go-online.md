@@ -99,7 +99,7 @@ You need a GitHub account. Turn on two-factor sign-in for it: whoever has the ac
    ```
 7. **The database's disk:** right-click the empty canvas (or Ctrl+K) → **Volume** → `platform` → mount path `/state`. Without it all accounts are gone at every update.
 8. **Settings of both services:**
-   - Source: branch `main`, and **Wait for CI** on.
+   - Source: your branch (`main` or `master`, as GitHub shows it), and **Wait for CI** on.
    - Networking → Public Networking → **Generate Domain**. If it asks for a port: **5100** for `platform`, **5200** for `matches`. Never make 5101 public.
    - Healthcheck path: `/healthz`
    - Watch paths, one per line: `/sim/**`, `/server/**`, `/data/**`, `/deploy/Dockerfile`

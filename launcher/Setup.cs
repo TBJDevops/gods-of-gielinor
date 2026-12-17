@@ -93,12 +93,15 @@ namespace Gielinor.Launcher
 
         // ---------------- the game's process ----------------
 
-        /// <summary>Waits until the game of this installation isn't running any more.</summary>
+        /// <summary>
+        /// Waits until the game of this installation isn't running any more. A game that was closed but hangs while ending has no
+        /// window any more and would block every update until the computer restarts: after five seconds it is ended.
+        /// </summary>
         public static bool GameEnds(string root, int ms)
         {
             var game = Path.GetFullPath(Game(root));
             var clock = Stopwatch.StartNew();
-            while (Running(game))
+            while (Running(game, endLeftovers: clock.ElapsedMilliseconds > 5000))
             {
                 if (clock.ElapsedMilliseconds > ms) return false;
                 Thread.Sleep(200);
@@ -106,11 +109,19 @@ namespace Gielinor.Launcher
             return true;
         }
 
-        private static bool Running(string game)
+        private static bool Running(string game, bool endLeftovers)
         {
             foreach (var p in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(game)))
                 using (p)
-                    try { if (string.Equals(p.MainModule.FileName, game, StringComparison.OrdinalIgnoreCase) && !p.HasExited) return true; }
+                    try
+                    {
+                        if (!string.Equals(p.MainModule.FileName, game, StringComparison.OrdinalIgnoreCase) || p.HasExited) continue;
+                        // One that has just started has no window yet either.
+                        bool leftover = p.MainWindowHandle == IntPtr.Zero && DateTime.Now - p.StartTime > TimeSpan.FromMinutes(1);
+                        if (!leftover || !endLeftovers) return true;
+                        p.Kill();
+                        if (!p.WaitForExit(3000)) return true;
+                    }
                     catch (InvalidOperationException) { } // just ended
                     catch (System.ComponentModel.Win32Exception) { }
             return false;

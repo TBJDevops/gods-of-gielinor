@@ -114,13 +114,20 @@ namespace Gielinor.Launcher
                     // Started from the game to update it, or started twice: the files are in use until it has closed.
                     Say("Looking for updates");
                     bool free = await Task.Run(() => Setup.GameEnds(_root, 15000));
+                    if (!free) Log("the game is still open");
                     Release latest = null;
-                    if (free)
-                        try { latest = await Task.Run(() => up.Latest(_stop.Token)); }
-                        catch (UpdateException e) when (File.Exists(Setup.Game(_root)) && up.Installed() != null)
-                        {
-                            Log(e.Message + " " + e.InnerException?.Message); // play what is there
-                        }
+                    try { latest = await Task.Run(() => up.Latest(_stop.Token)); }
+                    catch (UpdateException e) when (File.Exists(Setup.Game(_root)) && up.Installed() != null)
+                    {
+                        Log(e.Message + " " + e.InnerException?.Message); // play what is there
+                    }
+                    if (!free && latest != null)
+                    {
+                        // Never start an old version without a word: the player would think there is no update.
+                        if (Repair || !(up.Installed() is Release have) || have.Build < latest.Build)
+                            throw new UpdateException("Version " + latest.Version + " is ready, but the game is still open. Close it and try again.");
+                        latest = null;
+                    }
                     if (latest != null)
                     {
                         if (!Updated)

@@ -55,7 +55,7 @@ public static class PlatformApp
     private sealed record ProfileRequest(string? Name, string? Board, LookRequest? Look);
     private sealed record UnlockRequest(string? Slot, string? Id);
     private sealed record CampaignRequest(string? Progress);
-    private sealed record QueueRequest(string? Mode);
+    private sealed record QueueRequest(string? Mode, string? Release);
     private sealed record SignInRequest(string? Name, string? Password);
     private sealed record RecoverRequest(string? Name, string? Code, string? Password);
     private sealed record PasswordRequest(string? Password, string? NewPassword);
@@ -94,7 +94,8 @@ public static class PlatformApp
             services.AddSingleton<ProcessMatchAllocator>().AddSingleton<IMatchAllocator>(sp => sp.GetRequiredService<ProcessMatchAllocator>());
             services.AddHostedService(sp => sp.GetRequiredService<ProcessMatchAllocator>()); // first: it finds running matches again
         }
-        services.AddSingleton<Matchmaker>().AddSingleton<SocialHub>().AddSingleton<PasswordGate>();
+        services.AddSingleton<Matchmaker>().AddSingleton<SocialHub>().AddSingleton<PasswordGate>().AddSingleton<ReleaseWatch>();
+        services.AddHostedService(sp => sp.GetRequiredService<ReleaseWatch>());
         services.AddHostedService(sp => sp.GetRequiredService<Matchmaker>());
         services.AddHostedService(sp => sp.GetRequiredService<SocialHub>());
         services.AddCors(o => o.AddDefaultPolicy(p => p.WithOrigins(options.WebOrigins.ToArray())
@@ -279,9 +280,10 @@ public static class PlatformApp
             RecoveryCode = recoveryCode,
         }, Wire.Json);
 
+        var releases = app.Services.GetRequiredService<ReleaseWatch>();
         app.MapGet("/healthz", () => Results.Json(new { status = "ok" }));
         // The game asks this before it goes online.
-        app.MapGet("/v1/info", () => Results.Json(new { protocol = Protocol.Version, options.DownloadUrl, online = hub.OnlineCount, maintenance = app.Services.GetRequiredService<IMatchAllocator>().Draining }, Wire.Json));
+        app.MapGet("/v1/info", () => Results.Json(new { protocol = Protocol.Version, release = releases.Required, options.DownloadUrl, online = hub.OnlineCount, maintenance = app.Services.GetRequiredService<IMatchAllocator>().Draining }, Wire.Json));
 
         app.MapPost("/v1/auth/guest", async (HttpContext context) =>
         {
@@ -440,7 +442,9 @@ public static class PlatformApp
             // Rather no match than one in which the player sees other rules than the server plays by.
             if (!int.TryParse(context.Request.Headers[Protocol.Header], out int version) || version < Protocol.Version) throw new ApiError(426, "update_required");
             if (version > Protocol.Version) throw new ApiError(503, "maintenance"); // this server is about to be updated
-            if ((await Read<QueueRequest>(context)).Mode != "normal") throw new ApiError(400, "unknown_mode");
+            var request = await Read<QueueRequest>(context);
+            if (Protocol.IsOlder(request.Release, releases.Required)) throw new ApiError(426, "update_required");
+            if (request.Mode != "normal") throw new ApiError(400, "unknown_mode");
             return Results.Json(new { TicketId = matchmaker.Join(account, Hosting.AddressKey(context)) }, Wire.Json);
         });
 

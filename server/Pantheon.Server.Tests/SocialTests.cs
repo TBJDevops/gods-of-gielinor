@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging.Abstractions;
 using Pantheon.Client.Net;
 using Pantheon.Common;
@@ -246,6 +248,56 @@ public class SocialTests
         }
         using var client = platform.Client();
         Assert.Equal(Protocol.Version, (await Ok(client.GetInfo())).Protocol);
+    }
+
+    [Theory]
+    [InlineData("0.8.1", "0.8.2", true)]
+    [InlineData("0.9.0", "0.10.0", true)]
+    [InlineData("0.8.2", "0.8.2", false)]
+    [InlineData("0.8.3", "0.8.2", false)]
+    [InlineData(null, "0.8.2", true)]
+    [InlineData("nonsense", "0.8.2", true)]
+    [InlineData(null, null, false)]
+    public void Releases_compare_by_number(string? mine, string? newest, bool old) => Assert.Equal(old, Protocol.IsOlder(mine, newest));
+
+    [Fact]
+    public async Task Only_the_newest_release_may_play()
+    {
+        var list = "{\"version\":\"0.8.2\"}";
+        var files = WebApplication.CreateSlimBuilder().Build();
+        files.Urls.Add($"http://127.0.0.1:{Setup.FreePort()}");
+        files.MapGet("/latest.json", () => list == "" ? Results.StatusCode(500) : Results.Text(list));
+        await files.StartAsync();
+        await using var _ = files;
+        await using var platform = await Platform(o => { o.ReleaseUrl = files.Urls.First() + "/latest.json"; o.ReleaseCheckMs = 30; o.ReleaseGraceMs = 1500; o.MaxQueuedPerAddress = 100; });
+        using var ann = await Join(platform, "Ann");
+        using var bob = await Join(platform, "Bob");
+        async Task<string> Release() => (await Ok(ann.Client.GetInfo())).Release;
+        async Task Shows(string version) { for (int i = 0; await Release() != version; i++) { Assert.True(i < 200, "the platform sees " + version); await Task.Delay(30); } }
+        async Task<string?> Play(string? release) { ann.Client.Release = release; return (await ann.Client.FindMatch(_ => { }, After(30))).Error; }
+
+        await Shows("0.8.2");
+        Assert.Equal(PlatformErrors.UpdateRequired, await Play("0.8.1"));
+        Assert.Equal(PlatformErrors.UpdateRequired, await Play(null)); // the games of before this check
+        Assert.Null(await Play("0.8.2"));
+
+        // Both connected without saying their release: a party is no way around it.
+        await Befriend(ann, bob);
+        ann.Social.Invite(bob.Id);
+        await Until(() => bob.Social.Invites.Count == 1, "the invitation arrives", ann, bob);
+        bob.Social.Answer(bob.Social.Invites[0], true);
+        await Until(() => ann.Social.Party?.Members.Count == 2, "a party of two", ann, bob);
+        ann.Social.StartParty(true);
+        await Until(() => ann.Refused.Contains(PlatformErrors.UpdateRequired), "the party is refused", ann, bob);
+        Assert.Empty(bob.Tickets);
+
+        // A new release leaves time for the browser version; a list that can't be read changes nothing.
+        list = "{\"version\":\"0.8.3\"}";
+        await Task.Delay(300);
+        Assert.Equal("0.8.2", await Release());
+        await Shows("0.8.3");
+        foreach (var broken in new[] { "", "{}", "[1]", "nothing", "{\"version\":7}", "{\"version\":\"9.9\"}" }) { list = broken; await Task.Delay(100); }
+        Assert.Equal("0.8.3", await Release());
     }
 
     [Fact]

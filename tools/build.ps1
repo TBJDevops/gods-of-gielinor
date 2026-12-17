@@ -14,6 +14,9 @@ function Build-Client($name, $arguments) {
     if (Get-CimInstance Win32_Process -Filter "Name='Unity.exe'" | Where-Object { $_.CommandLine -match 'auto-chess-god-game|projectPath "?client' }) { throw 'Close the Unity editor first.' }
     New-Item -ItemType Directory -Force $logs | Out-Null
     $log = Join-Path $logs "build-$name.log"
+    # Online play needs the newest release, so a build made here counts as the last one released.
+    $tag = git -C $root describe --tags --abbrev=0 --match 'v*'
+    if ($tag -match '^v(\d+\.\d+\.\d+)$' -and [version]$Matches[1] -gt [version](Get-Content "$root\VERSION" -Raw).Trim()) { Set-Content "$root\VERSION" $Matches[1] -Encoding ascii }
     # The rules and /data go into the client first.
     dotnet build "$root\sim\Pantheon.Sim" -v q
     if ($LASTEXITCODE -ne 0) { throw 'The rules did not compile.' }

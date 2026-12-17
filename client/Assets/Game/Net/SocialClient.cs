@@ -307,7 +307,7 @@ namespace Pantheon.Client.Net
                         using (var ending = CancellationTokenSource.CreateLinkedTokenSource(_cts.Token))
                         {
                             await socket.Connect(_platform.SocialUri, 10000, ending.Token).ConfigureAwait(Threads.Same);
-                            await socket.Send(Message("hello").Prop("token", token).End().ToString(), ending.Token).ConfigureAwait(Threads.Same);
+                            await socket.Send(Message("hello").Prop("token", token).Prop("release", _platform.Release ?? "").End().ToString(), ending.Token).ConfigureAwait(Threads.Same);
                             var link = new Link { Socket = socket };
                             var sending = SendLoop(link, ending);
                             try

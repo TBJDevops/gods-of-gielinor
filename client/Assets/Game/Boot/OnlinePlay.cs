@@ -61,12 +61,16 @@ namespace Pantheon.Client
             _use(null);
             // A self-playing test run must not touch the player's own account.
             var client = _client = AutoPilot.Requested ? new PlatformClient(_url, new MemoryTokenStore()) : PlatformAccess.Create(_url);
+            client.Release = Application.version;
+            _outdated = false;
+            _checked = Time.realtimeSinceStartup;
             if (AutoPilot.SkipsLogin) return;
             Gate(LoginScreen.Stage.Checking);
             var info = await client.GetInfo();
             if (client != _client) return;
             if (!info.Ok) { NoServer(info.Error); return; }
             Latest = info.Value;
+            if (IsOld(info.Value)) { AskUpdate(); return; }
             if (!client.HasAccount) Gate(LoginScreen.Stage.Form);
             else
             {
@@ -82,7 +86,6 @@ namespace Pantheon.Client
                 else if (r.Error == PlatformErrors.Banned) Gate(LoginScreen.Stage.Form, OnlineScreens.Explain(r.Error));
                 else { NoServer(r.Error); return; }
             }
-            if (info.Value.Protocol > Protocol.Version) AskUpdate();
         }
 
         private void NoServer(string error) => Gate(LoginScreen.Stage.NoServer,
@@ -107,6 +110,7 @@ namespace Pantheon.Client
         /// <summary>Signed in: the menu opens, and with it a game that is still running.</summary>
         private async void Pass()
         {
+            if (_outdated) return;
             int turn = Step();
             PlayerPrefs.SetString(NameKey, _account.Name);
             _hud.SetGate(null);
@@ -141,7 +145,11 @@ namespace Pantheon.Client
         }
 
         /// <summary>Call every frame.</summary>
-        public void Update() => Social?.Update();
+        public void Update()
+        {
+            Social?.Update();
+            if (Latest != null && !_outdated && Time.realtimeSinceStartup - _checked > RecheckSeconds) Recheck();
+        }
 
         private string Host => new Uri(_url).Authority;
 
@@ -150,7 +158,8 @@ namespace Pantheon.Client
         /// <summary>"Play online" was chosen.</summary>
         public void Open()
         {
-            if (_account == null && !AutoPilot.SkipsLogin) Connect(); // was offline
+            if (_outdated) AskUpdate();
+            else if (_account == null && !AutoPilot.SkipsLogin) Connect(); // was offline
             else if (Social?.Party != null && Social.Party.Members.Count > 1)
             {
                 if (Social.IsLeader) Social.StartParty(false);
@@ -364,16 +373,38 @@ namespace Pantheon.Client
         /// <summary>The launcher says where it is when it starts the game (docs/15-multiplayer.md).</summary>
         private static string Launcher => Environment.GetEnvironmentVariable("GIELINOR_LAUNCHER");
 
+        private const float RecheckSeconds = 300;
+        private bool _outdated;
+        private float _checked;
+
+        private static bool IsOld(PlatformInfo info) => info.Protocol > Protocol.Version || Protocol.IsOlder(Application.version, info.Release);
+
+        /// <summary>A game that stays open for hours learns of a new version too.</summary>
+        private async void Recheck()
+        {
+            _checked = Time.realtimeSinceStartup;
+            var client = _client;
+            var info = await client.GetInfo();
+            if (client != _client || !info.Ok) return;
+            Latest = info.Value;
+            if (IsOld(info.Value)) AskUpdate();
+        }
+
+        /// <summary>Nothing but the update from here on. A running game goes on to its end; the screen comes with the menu.</summary>
         private void AskUpdate()
         {
+            Stop();
+            _outdated = true;
             var launcher = Launcher;
             var page = Latest?.DownloadUrl;
-            if (Application.platform == RuntimePlatform.WebGLPlayer) _hud.Show(AccountScreens.Update("Reload this page to get it.", null, Leave));
+            if (Application.platform == RuntimePlatform.WebGLPlayer) Show("Reload this page to get it.", null);
             else if (!string.IsNullOrEmpty(launcher) && File.Exists(launcher))
-                _hud.Show(AccountScreens.Update("The game closes, updates itself and starts again.", () => { Process.Start(launcher); Application.Quit(); }, Leave));
-            else if (page != null && page.StartsWith("https://", StringComparison.Ordinal))
-                _hud.Show(AccountScreens.Update("You can get it from the download page.", () => Application.OpenURL(page), Leave));
-            else _hud.Show(AccountScreens.Update("Ask whoever gave you the game for it.", null, Leave));
+                Show("The game closes, updates itself and starts again.", () => { Process.Start(launcher); Application.Quit(); });
+            else if (page != null && page.StartsWith("https://", StringComparison.Ordinal)) Show("You can get it from the download page.", () => Application.OpenURL(page));
+            else Show("Ask whoever gave you the game for it.", null);
+
+            void Show(string how, Action update) => _hud.SetGate(() => LoginScreen.Build(LoginScreen.Stage.Outdated, "You need it to play. " + how, null,
+                new LoginScreen.Actions { Update = update, Settings = _hud.ShowSettings, Quit = () => _hud.OnQuit?.Invoke() }));
         }
 
         private void Leave()

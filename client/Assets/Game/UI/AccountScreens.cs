@@ -146,16 +146,5 @@ namespace Pantheon.Client.UI
             f.Go("Delete", () => password && p.value.Length == 0 ? "Type your password." : null, () => go(p?.value));
             return f.D;
         }
-
-        /// <summary>The server speaks a newer protocol than this build.</summary>
-        public static Dialog Update(string how, Action update, Action back)
-        {
-            var d = new Dialog("A new version is out", Width, back: back);
-            var t = Skin.Paragraph(d.Body, "Online games need the newest version. " + how, Skin.White);
-            t.style.unityTextAlign = TextAnchor.MiddleCenter;
-            d.Action("Later", back, 200);
-            if (update != null) d.Action("Update now", update, 260).style.color = Skin.Yellow;
-            return d;
-        }
     }
 }

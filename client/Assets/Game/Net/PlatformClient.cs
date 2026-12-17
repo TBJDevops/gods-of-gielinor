@@ -148,6 +148,8 @@ namespace Pantheon.Client.Net
     public sealed class PlatformInfo
     {
         public int Protocol { get; internal set; }
+        /// <summary>The release that playing online needs, e.g. "0.8.2"; "" if any will do.</summary>
+        public string Release { get; internal set; }
         public string DownloadUrl { get; internal set; }
         public int Online { get; internal set; }
         public bool Maintenance { get; internal set; }
@@ -291,7 +293,7 @@ namespace Pantheon.Client.Net
             var a = await Send("GET", "v1/info", null, null, false).ConfigureAwait(Threads.Same);
             return a.Error != null ? PlatformResult<PlatformInfo>.Failure(a.Error) : PlatformResult<PlatformInfo>.Success(new PlatformInfo
             {
-                Protocol = Number(a.Body, "protocol"), DownloadUrl = Text(a.Body, "download_url") ?? "", Online = Number(a.Body, "online"), Maintenance = Fields.Flag(a.Body, "maintenance"),
+                Protocol = Number(a.Body, "protocol"), Release = Text(a.Body, "release") ?? "", DownloadUrl = Text(a.Body, "download_url") ?? "", Online = Number(a.Body, "online"), Maintenance = Fields.Flag(a.Body, "maintenance"),
             });
         });
 
@@ -319,6 +321,9 @@ namespace Pantheon.Client.Net
             Call("POST", "v1/profile/campaign", new JsonWriter().Obj().Prop("progress", progress).End().ToString(), true,
                 o => new CampaignSync { Profile = ReadProfile((Dictionary<string, object>)o["profile"]), Progress = (string)o["progress"] });
 
+        /// <summary>Which release this game is. The platform lets only the newest one play.</summary>
+        public string Release { get; set; }
+
         /// <summary>Queues and waits until a match is ready. Cancelling leaves the queue.</summary>
         /// <param name="onProgress">Called about once a second; in Unity on the main thread.</param>
         /// <param name="ticket">Follow this ticket, which the party's leader has made.</param>
@@ -335,7 +340,7 @@ namespace Pantheon.Client.Net
                 }
                 if (ticket == null)
                 {
-                    var joined = await Call("POST", "v1/matchmaking", "{\"mode\":\"normal\"}", true, o => Text(o, "ticket_id"));
+                    var joined = await Call("POST", "v1/matchmaking", new JsonWriter().Obj().Prop("mode", "normal").Prop("release", Release ?? "").End().ToString(), true, o => Text(o, "ticket_id"));
                     if (!joined.Ok) return PlatformResult<MatchTicket>.Failure(joined.Error);
                     ticket = joined.Value;
                     continue;

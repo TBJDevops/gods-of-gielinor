@@ -29,6 +29,7 @@ public sealed class SocialHub : BackgroundService
         public required Session Session;
         public required string Address;
         public required WebSocket Socket;
+        public string? Release; // of the game, as it says
         public readonly Channel<byte[]> Out = Channel.CreateBounded<byte[]>(256);
         public long Waiting; // bytes in Out
         public readonly CancellationTokenSource Closing = new();
@@ -78,8 +79,11 @@ public sealed class SocialHub : BackgroundService
     /// <summary>Somebody was banned: their access tokens must stop working.</summary>
     public event Action? Revoked;
 
-    public SocialHub(PlatformOptions options, Store store, Matchmaker matchmaker, IMatchAllocator allocator, TimeProvider time, ILogger<SocialHub> log)
+    private readonly ReleaseWatch _releases;
+
+    public SocialHub(PlatformOptions options, Store store, Matchmaker matchmaker, IMatchAllocator allocator, ReleaseWatch releases, TimeProvider time, ILogger<SocialHub> log)
     {
+        _releases = releases;
         _options = options;
         _store = store;
         _matchmaker = matchmaker;
@@ -117,6 +121,7 @@ public sealed class SocialHub : BackgroundService
                 if (account == null) { await Close(socket, CloseCodes.BadJoin, "unauthorized"); return; }
                 connection = Enter(account, address, socket);
                 if (connection == null) { await Close(socket, CloseCodes.Full, "too many connections"); return; }
+                connection.Release = Text(hello!.RootElement, "release");
             }
             Refresh(connection.Session.Id); // the friends see it
             using var ending = CancellationTokenSource.CreateLinkedTokenSource(context.RequestAborted, connection.Closing.Token);
@@ -476,6 +481,8 @@ public sealed class SocialHub : BackgroundService
             if (s.Party == null) throw new ApiError(409, "no_party");
             if (s.Party.Leader != s) throw new ApiError(403, "not_leader");
             if (s.Party.Members.Any(m => m.Connections.Count == 0)) throw new ApiError(409, "member_offline");
+            if (Protocol.IsOlder(s.Connections[0].Release, _releases.Required)) throw new ApiError(426, "update_required");
+            if (s.Party.Members.Any(m => Protocol.IsOlder(m.Connections[0].Release, _releases.Required))) throw new ApiError(409, "member_outdated");
             players = s.Party.Members.OrderBy(m => m == s ? 0 : 1).Select(m => new QueuePlayer(m.Id, m.Connections[0].Address)).ToList();
         }
         _matchmaker.Join(players, isPrivate);

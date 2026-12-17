@@ -11,12 +11,14 @@ namespace Pantheon.Client.UI
     /// </summary>
     public static class LoginScreen
     {
-        public enum Stage { Checking, Form, NoServer }
+        public enum Stage { Checking, Form, NoServer, Outdated }
 
         public struct Actions
         {
             public Action<string, string> SignIn;
             public Action Create, Forgot, Again, Offline, Settings, Quit;
+            /// <summary>Null if the game can't do it itself.</summary>
+            public Action Update;
         }
 
         private const float Width = 460;
@@ -29,15 +31,19 @@ namespace Pantheon.Client.UI
 
             var box = Skin.Panel(column, FlexDirection.Column);
             box.style.width = Width;
+            if (stage == Stage.Outdated) Skin.Text(box, "A new version is out", Skin.Head, Skin.Yellow, "b12").style.marginBottom = 8;
             if (note != null)
             {
-                var n = Skin.Paragraph(box, note, stage == Stage.NoServer ? Skin.White : Skin.Red);
+                var n = Skin.Paragraph(box, note, stage == Stage.NoServer || stage == Stage.Outdated ? Skin.White : Skin.Red);
                 n.style.marginBottom = 10;
             }
             switch (stage)
             {
                 case Stage.Checking:
                     Skin.Text(box, "Signing in...", Skin.Head, Skin.Yellow, "b12");
+                    break;
+                case Stage.Outdated:
+                    if (go.Update != null) Wide("Update now", go.Update, true);
                     break;
                 case Stage.NoServer:
                     Wide("Try again", go.Again, true);

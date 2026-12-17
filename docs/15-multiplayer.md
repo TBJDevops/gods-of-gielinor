@@ -74,7 +74,8 @@ The domain `godsofgielinor.com` is at Cloudflare (bought 2026-12-16).
    | `Platform__AddressHeader` | `X-Real-IP` |
    | `Platform__HostKey` | a long random text, see below |
    | `Platform__Admins__0` | your account's id: create your account in the game and type `/me` into the chat. It is the id and not the name, because names can change hands |
-   | `Platform__DownloadUrl` | the page with the download |
+   | `Platform__DownloadUrl` | the page with the download, shown by a game that is too old and has no launcher |
+   | `Platform__ReleaseUrl` | `https://dl.godsofgielinor.com/latest.json`: only the newest release may play, see "Updates" |
    | `Platform__WebOrigins__0` | the address of the browser version, e.g. `https://play.example.com` |
 
 4. **matches:** generate a public domain for port 5200. Start command `dotnet match-server/Pantheon.Server.dll --host`. Variables:
@@ -106,6 +107,7 @@ A push to `main` → tests → Railway builds and replaces both services. What p
 - **platform:** away for some seconds, because the volume can only be on one instance. The game reconnects; games go on.
 - **matches:** the old instance plays its games to the end while the new one takes new games. But a player who loses the connection during that time reaches the new instance and can't get back into the old game. So push server changes when few people play, or type `/drain` in the chat first and `/resume` after.
 - **A new protocol version** (`Protocol.Version`): release the game first, then the server. Older games are told to update and can't connect.
+- **Only the newest release plays** (`Platform__ReleaseUrl`, `ReleaseWatch`): the platform reads the launchers' list every minute. Ten minutes after a new version appears there (the website follows a little later) it refuses older games in the queue and in parties; a match that runs goes on to its end. The game compares itself when it starts and every five minutes, and then shows only "Update now", also for games against bots. Without internet the offline game still starts. If the list can't be read, nothing changes. Remove the variable to let every release play. **Set it only once 0.8.2 is out:** 0.8.1 and older don't say which release they are, so they are always refused.
 
 ## Accounts
 
@@ -125,7 +127,7 @@ One WebSocket (`/v1/social`, `SocialHub.cs`, `SocialClient.cs` in the client) ca
 
 ## Releases for players
 
-Players download **one small setup program** once. It installs itself and the game for that Windows user, without administrator rights, and is also the launcher: at every start it looks for a new version, fetches only the files that changed, and starts the game. Without internet it starts what is there. Code: `launcher/` (.NET Framework 4.8, which is part of Windows), tests: `UpdaterTests`.
+Players download **one small setup program** once. It installs itself and the game for that Windows user, without administrator rights, and is also the launcher: at every start it looks for a new version, fetches only the files that changed, and starts the game. Without internet it starts what is there. If the game is still open when there is a new version, it says so instead of starting the old one; a closed game that hangs without a window is ended after five seconds (the game also ends itself: `CleanExit`). Code: `launcher/` (.NET Framework 4.8, which is part of Windows), tests: `UpdaterTests`.
 
 - **A release** is `latest.json` (every file with its size and SHA-256), its signature, `game.pack` (all files, each compressed by itself, fetched in pieces) and the setup program.
 - **The signature** is what protects players: the launcher has the public key built in and takes nothing that the private key didn't sign, nor an older version than it has. The key is made at the first release and kept encrypted for this Windows user in `%USERPROFILE%\.gielinor\release-key.dat`. **Export it once and keep it somewhere else** (`release.ps1 -ExportKey E:\`): without it, installed games can never be updated again.

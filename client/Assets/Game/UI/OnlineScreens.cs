@@ -98,7 +98,7 @@ namespace Pantheon.Client.UI
                 case PlatformErrors.TooManyMatches: return "You are still in other games. Try again when they are over.";
                 case PlatformErrors.BadResponse: return "The server answered in a way this version doesn't understand. Is the game up to date?";
                 case PlatformErrors.BadName: return "The server doesn't accept that name. Try another.";
-                case PlatformErrors.UpdateRequired: return "This version is too old for online games. Update it first.";
+                case PlatformErrors.UpdateRequired: return "A new version is out. Restart the game to update.";
                 case PlatformErrors.Banned: return "This account is banned for now.";
                 case PlatformErrors.WrongPassword: return "That name and password don't belong together.";
                 case PlatformErrors.BadPassword: return "The password needs 8 to 100 characters, and can't be your name.";
@@ -108,6 +108,7 @@ namespace Pantheon.Client.UI
                 case "unknown_player": return "There is no player with that name.";
                 case "not_friends": return "You can only do that with friends.";
                 case "member_offline": return "Somebody in your party is not online.";
+                case "member_outdated": return "Somebody in your party has to update the game first.";
                 case "party_full": return "The party is full.";
                 case "no_party": case "invite_gone": return "That party doesn't exist any more.";
                 case "not_leader": return "Only the party's leader can do that.";

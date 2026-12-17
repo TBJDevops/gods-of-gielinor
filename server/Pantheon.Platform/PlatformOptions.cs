@@ -82,6 +82,12 @@ public sealed class PlatformOptions
     public List<string> WebOrigins { get; set; } = new();
     /// <summary>Where players get the newest version; shown by a game that is too old.</summary>
     public string DownloadUrl { get; set; } = "";
+    /// <summary>The launchers' list, e.g. https://dl.example.com/latest.json. Games older than its version can't play online.
+    /// Empty: every release may (a server of one's own).</summary>
+    public string ReleaseUrl { get; set; } = "";
+    public int ReleaseCheckMs { get; set; } = 60000;
+    /// <summary>How long after a new release appears the old one may still be used.</summary>
+    public int ReleaseGraceMs { get; set; } = 600000;
 
     public string DatabasePath => Path.Combine(StateDir, "platform.db");
 

@@ -67,6 +67,11 @@ namespace Pantheon.Sim.Net
         public const int Version = 2;
         /// <summary>The HTTP header in which a client tells its version when it queues.</summary>
         public const string Header = "X-Pantheon-Protocol";
+
+        /// <summary>Whether a game of this release ("0.8.2") is older than the newest one. One that doesn't say what it is counts as
+        /// old; if nobody knows the newest, nothing is.</summary>
+        public static bool IsOlder(string? release, string? newest) =>
+            System.Version.TryParse(newest, out var now) && !(System.Version.TryParse(release, out var mine) && mine >= now);
     }
 
     /// <summary>Names for ranges of the online rating, after the game's metals.</summary>

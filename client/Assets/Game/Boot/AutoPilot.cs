@@ -513,7 +513,9 @@ namespace Pantheon.Client
             yield return Screen("account_wrong", () => { hud.Show(UI.AccountScreens.Create(null, "krizz", (_, __) => { }, hud.Close)); Press("Create"); });
             yield return Screen("account_recover", () => hud.Show(UI.AccountScreens.Recover(null, "Zezima", (_, __, ___) => { }, hud.Close)));
             yield return Screen("account_code", () => hud.Show(UI.AccountScreens.Code("ABCD-EFGH-JKLM-NPQR-STUV", hud.Close)));
-            yield return Screen("account_update", () => hud.Show(UI.AccountScreens.Update("The game closes, updates itself and starts again.", hud.Close, hud.Close)));
+            yield return Screen("account_update", () => hud.SetGate(() => UI.LoginScreen.Build(UI.LoginScreen.Stage.Outdated, "You need it to play. The game closes, updates itself and starts again.", null,
+                new UI.LoginScreen.Actions { Update = hud.Close, Settings = hud.ShowSettings, Quit = hud.Close })));
+            hud.SetGate(null);
             var queue = new UI.OnlineScreens.Searching(ui, hud.Close);
             yield return Screen("online_search", () => { hud.Show(queue); queue.Set(3, TimeSpan.FromSeconds(12), TimeSpan.FromSeconds(18)); });
             yield return Screen("online_offline", () => hud.Show(UI.OnlineScreens.Problem(UI.OnlineScreens.Explain(Net.PlatformErrors.Offline), () => { }, hud.Close)));
@@ -1317,6 +1319,7 @@ namespace Pantheon.Client
             if (shot != null) yield return Shot(shot);
             yield return new WaitForSeconds(0.5f);
             Log($"quit {code}");
+            CleanExit.Code = code;
             Application.Quit(code);
         }
 

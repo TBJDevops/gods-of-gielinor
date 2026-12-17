@@ -221,7 +221,7 @@ git push origin v0.8.0
 ## 6. Finish
 
 1. Make yourself admin: type `/me` into the game's chat, and put the id into `Platform__Admins__0` in Railway. Then `/help` in the chat lists what you can do.
-2. Add `Platform__DownloadUrl` with the download link from part 5: old games show it when they need an update.
+2. Add `Platform__DownloadUrl` with the download link from part 5: old games show it when they need an update. Add `Platform__ReleaseUrl` = `https://dl.godsofgielinor.com/latest.json`: then only the newest release can play.
 3. `platform` → **Backups** → daily and weekly.
 
 **Later updates.** Server or numbers: push, and Railway does the rest; push when few people play. The game and the website: push a tag (part 5). If the protocol between game and server changed, old games can't play online until they are updated, so do both when few people play.

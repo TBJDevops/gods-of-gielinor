@@ -38,7 +38,7 @@ namespace Pantheon.Client.Osrs
 
         private sealed class Floater { public Transform T; public Vector3 At; public float Bob, Spin, Phase; }
 
-        private sealed class Guest { public OsrsBody Body; public Vector3 At; public float Hop, Wait; }
+        private sealed class Guest { public OsrsBody Body; public float Wait; public bool Glad; }
 
         private sealed class Walker { public OsrsBody Body; public Vector3[] Way; public int To; public float Speed, Rest; }
 
@@ -54,7 +54,7 @@ namespace Pantheon.Client.Osrs
         private readonly List<Walker> _walkers = new List<Walker>();
         private ParticleSystem _flame, _halo, _ember, _smoke, _drop, _ring, _mist;
         private Func<float, float, float> _edge;
-        private float _deep, _cheer;
+        private float _deep;
         private Kind? _around;
         private Color _wet;
 
@@ -93,7 +93,7 @@ namespace Pantheon.Client.Osrs
 
         public void Float(Transform t, float bob, float spin) => _floats.Add(new Floater { T = t, At = t.localPosition, Bob = bob, Spin = spin, Phase = Random.value * 6.28f });
 
-        public void Watch(OsrsBody b) => _crowd.Add(new Guest { Body = b, At = b.transform.localPosition, Wait = Random.Range(2f, 14f) });
+        public void Watch(OsrsBody b) => _crowd.Add(new Guest { Body = b, Wait = Random.Range(3f, 20f) });
 
         public void Walk(OsrsBody b, Vector3[] way, float speed)
         {
@@ -101,13 +101,38 @@ namespace Pantheon.Client.Osrs
             _walkers.Add(new Walker { Body = b, Way = way, To = 1, Speed = speed });
         }
 
-        /// <summary>Birds, bats and butterflies: a body and two wings that beat. They go round a place.</summary>
+        /// <summary>The OSRS animal that fits: crows, gulls, bats and butterflies, which fly in their walk.</summary>
+        private static string Animal(Color wing, float beat, bool flutters)
+        {
+            Color.RGBToHSV(wing, out float h, out float s, out float v);
+            if (flutters) return s < 0.25f ? "life_butterfly_white" : h < 0.1f ? "life_butterfly_orange" : h < 0.2f ? "life_butterfly_yellow" : "life_butterfly_blue";
+            if (beat >= 14f) return "life_bat";
+            return v > 0.7f && s < 0.2f ? "life_gull" : "life_crow";
+        }
+
+        /// <summary>Birds, bats and butterflies that go round a place. Without the exported animals: a body and two wings that beat.</summary>
         public void Fly(int count, Vector3 mid, float wide, float deep, float size, Color body, Color wing, float speed, float beat, bool flutters)
         {
+            var animal = Animal(wing, beat, flutters);
+            var model = OsrsFiles.Model("model.unit." + animal);
+            // Bigger than they are, or the camera sees specks: birds most, bats a little.
+            float grow = animal == "life_bat" ? 1.25f : animal.StartsWith("life_butterfly", StringComparison.Ordinal) ? 1.8f : 2.2f;
             for (int i = 0; i < count; i++)
             {
                 var t = new GameObject("Flyer").transform;
                 t.SetParent(transform, false);
+                var f = new Flyer
+                {
+                    Body = t, Mid = mid + Random.insideUnitSphere * (flutters ? 0.3f : 0.9f), Wide = wide * Random.Range(0.7f, 1.15f), Deep = deep * Random.Range(0.7f, 1.15f),
+                    Speed = speed * Random.Range(0.8f, 1.25f) * (i % 3 == 2 && flutters ? -1 : 1), Phase = i * 6.28f / count + Random.value * 0.8f, Beat = beat * Random.Range(0.85f, 1.15f), Bob = flutters ? 0.35f : 0.5f, Flutters = flutters,
+                };
+                _flyers.Add(f);
+                if (model != null)
+                {
+                    t.localScale = Vector3.one * (grow * Random.Range(0.85f, 1.05f));
+                    OsrsBody.Create(model, t).Moving = true;
+                    continue;
+                }
                 t.localScale = Vector3.one * (size * Random.Range(0.85f, 1.2f));
                 Piece(t, body, new Vector3(-0.09f, 0, -0.42f), new Vector3(0, 0.07f, 0.5f), new Vector3(0.09f, 0, -0.42f));
                 var l = new GameObject("Left").transform;
@@ -118,11 +143,7 @@ namespace Pantheon.Client.Osrs
                 Piece(l, tip, new Vector3(-0.62f, 0, 0.16f), new Vector3(-1.15f, 0, -0.18f), new Vector3(-0.3f, 0, -0.16f));
                 Piece(r, wing, new Vector3(0, 0, 0.3f), new Vector3(0.62f, 0, 0.16f), new Vector3(0, 0, -0.26f));
                 Piece(r, tip, new Vector3(0.62f, 0, 0.16f), new Vector3(1.15f, 0, -0.18f), new Vector3(0.3f, 0, -0.16f));
-                _flyers.Add(new Flyer
-                {
-                    Body = t, Left = l, Right = r, Mid = mid + Random.insideUnitSphere * (flutters ? 0.3f : 0.9f), Wide = wide * Random.Range(0.7f, 1.15f), Deep = deep * Random.Range(0.7f, 1.15f),
-                    Speed = speed * Random.Range(0.8f, 1.25f) * (i % 3 == 2 && flutters ? -1 : 1), Phase = i * 6.28f / count + Random.value * 0.8f, Beat = beat * Random.Range(0.85f, 1.15f), Bob = flutters ? 0.35f : 0.5f, Flutters = flutters,
-                });
+                f.Left = l; f.Right = r;
             }
         }
 
@@ -143,11 +164,11 @@ namespace Pantheon.Client.Osrs
 
         // ---------------- answering the player ----------------
 
-        /// <summary>The player's side won: the spectators jump.</summary>
+        /// <summary>The player's side won: the spectators cheer, clap and jump for joy.</summary>
         public static void Cheer(bool won)
         {
             if (_now == null) return;
-            if (won) _now._cheer = 2.6f;
+            if (won) foreach (var g in _now._crowd) { g.Glad = true; g.Wait = Random.Range(0.05f, 0.7f); }
             foreach (var s in _now._sources) if (s.Is == Kind.Fire || s.Is == Kind.Volcano) s.Flare = won ? 1f : 0.35f;
         }
 
@@ -169,7 +190,7 @@ namespace Pantheon.Client.Osrs
             {
                 var p = cam.WorldToScreenPoint(g.Body.transform.position + Vector3.up * 0.8f);
                 if (p.z <= 0 || Vector2.Distance(p, screen) > Screen.height * 0.05f) continue;
-                g.Hop = 0.9f;
+                g.Body.Play(g.Body.Has("wave") ? "wave" : "block");
                 Audio.Sound.Play("put", 0.4f);
                 return true;
             }
@@ -261,16 +282,23 @@ namespace Pantheon.Client.Osrs
                 f.T.Rotate(0, f.Spin * dt, 0, Space.World);
             }
             foreach (var b in _beams) Juice.Paint(b.R, Fade(b.C, 2.2f * b.C.a * (0.75f + 0.35f * Mathf.Sin(t * 0.5f + b.Phase))));
-            _cheer = Mathf.Max(0, _cheer - dt);
             foreach (var g in _crowd)
             {
                 g.Wait -= dt;
-                if (g.Hop <= 0 && (_cheer > 0 && g.Wait < 13f || g.Wait <= 0)) { g.Hop = 0.45f; g.Wait = _cheer > 0 ? Random.Range(0.05f, 0.3f) + 12.8f : Random.Range(6f, 20f); }
-                if (g.Hop <= 0) continue;
-                g.Hop = Mathf.Max(0, g.Hop - dt);
-                g.Body.transform.localPosition = g.At + Vector3.up * (0.34f * Mathf.Abs(Mathf.Sin(g.Hop / 0.45f * Mathf.PI)));
+                if (g.Wait > 0 || g.Body.Action != null) continue;
+                // Glad after a won fight; otherwise now and then a clap or a wave, as people watching do.
+                var clip = g.Glad ? Pick(g.Body, "cheer", "jump", "clap", "cheer") : Random.value < 0.4f ? Pick(g.Body, "clap", "wave", "clap") : null;
+                if (clip != null) g.Body.Play(clip);
+                g.Glad = false;
+                g.Wait = Random.Range(8f, 26f);
             }
             foreach (var w in _walkers) Step(w, dt);
+        }
+
+        private static string Pick(OsrsBody b, params string[] clips)
+        {
+            var c = clips[Random.Range(0, clips.Length)];
+            return b.Has(c) ? c : null;
         }
 
         private static void Step(Walker w, float dt)
@@ -303,6 +331,7 @@ namespace Pantheon.Client.Osrs
             if (ahead.sqrMagnitude > 1e-6f) f.Body.localRotation = Quaternion.LookRotation(ahead, Vector3.up) * Quaternion.Euler(0, 0, f.Flutters ? 0 : 14f * Mathf.Sign(-f.Speed));
             // birds beat their wings for a while, then glide
             float glide = f.Flutters ? 1f : Mathf.Clamp01(Mathf.Sin(t * 0.6f + f.Beat * 5f) * 3f + 1.4f) * 0.9f + 0.1f + f.Fright;
+            if (f.Left == null) return; // an animal from the game flaps by itself
             float wing = Mathf.Sin(t * f.Beat) * Mathf.Min(1f, glide) * (f.Flutters ? 62f : 34f) + (f.Flutters ? 20f : 8f);
             f.Left.localRotation = Quaternion.Euler(0, 0, -wing);
             f.Right.localRotation = Quaternion.Euler(0, 0, wing);

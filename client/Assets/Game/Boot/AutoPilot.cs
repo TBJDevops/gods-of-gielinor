@@ -317,6 +317,9 @@ namespace Pantheon.Client
                 for (int f = 0; f < 120; f++) yield return null;
                 Log($"{b.Id}: {(Time.realtimeSinceStartup - from) / 120 * 1000:0.00} ms a frame");
                 yield return Shot("light_" + b.Id);
+                Osrs.BoardLife.Cheer(true);
+                yield return new WaitForSeconds(1.1f);
+                yield return Shot("cheer_" + b.Id);
                 Destroy(units.gameObject);
                 ui.style.display = UnityEngine.UIElements.DisplayStyle.Flex;
             }

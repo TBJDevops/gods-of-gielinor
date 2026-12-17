@@ -37,7 +37,7 @@ namespace Pantheon.Client.Osrs
             {
                 case "duel_arena":
                 {
-                    var crowd = new[] { "khazard_trooper", "barbarian", "thief", "varrock_guard", "druid", "menaphite_guard", "fremennik_warrior", "camp_bandit", "black_guard", "gnome_guard", "camp_khazard_guard" };
+                    var crowd = new[] { "khazard_trooper", "barbarian", "thief", "varrock_guard", "druid", "menaphite_guard", "fremennik_warrior", "camp_bandit", "camp_stranger", "dark_wizard", "camp_khazard_guard" };
                     foreach (int s in new[] { -1, 1 })
                     {
                         k.Stands(s * 11.7f, -0.2f, 9.6f, s * 90f, 3, Rgb(0xb59a70), crowd, 40 + s);

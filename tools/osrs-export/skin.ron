@@ -3,9 +3,9 @@
 // Clip ids are Jagex's own sequence names (117 HD's gamevals.json), noted where they aren't obvious.
 {
     // ---------------- Saradomin ----------------
-    "model.unit.saradomin_knight": NpcAnims(2214, {"attack": 390, "block": 388, "death": 836, "cast": 392}),
+    "model.unit.saradomin_knight": NpcAnims(2214, {"attack": 390, "block": 388, "death": 836, "cast": 392, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}),
     "model.unit.saradomin_ranger": Worn(1675, [10390, 10386, 10388, 10384, 861], {"attack": 426, "block": 424, "death": 836, "cast": 426}), // Saradomin d'hide; the Spiritual ranger is a ghost without a head
-    "model.unit.saradomin_priest": NpcAnims(2209, {"attack": 711, "block": 424, "death": 836, "cast": 811}),
+    "model.unit.saradomin_priest": NpcAnims(2209, {"attack": 711, "block": 424, "death": 836, "cast": 811, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}),
     "model.unit.starlight": NpcAnims(2206, {"attack": 6376, "block": 6375, "death": 6377}),
     "model.unit.justiciar_zachariah": NpcAnims(5977, {"attack": 7853, "death": 7854}),
     "model.unit.abbot_langley": NpcAnims(2577, {"attack": 711, "block": 424, "death": 836, "cast": 709}),
@@ -15,7 +15,7 @@
     "model.unit.bloodveld": NpcAnims(3138, {"attack": 1552, "block": 1550, "death": 1553}),
     "model.unit.zamorak_ranger": NpcAnims(7420, {"attack": 426, "block": 424, "death": 836, "cast": 426}), // Zamorak ranger
     "model.unit.imp": NpcAnims(3134, {"attack": 169, "block": 170, "death": 172}),
-    "model.unit.zamorak_monk": NpcAnims(529, {"attack": 711, "block": 424, "death": 836, "cast": 709}),
+    "model.unit.zamorak_monk": NpcAnims(529, {"attack": 711, "block": 424, "death": 836, "cast": 709, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}),
     "model.unit.zakln_gritch": NpcAnims(3131, {"attack": 64, "block": 65, "death": 67, "cast": 69}),
     "model.unit.tstanon_karlak": NpcAnims(3130, {"attack": 64, "block": 65, "death": 67, "cast": 69}),
     "model.unit.balfrug_kreeyath": NpcAnims(3132, {"attack": 64, "block": 65, "death": 67, "cast": 4630}), // DEMON_UPDATE_FIREBALL_CAST
@@ -48,10 +48,10 @@
     "model.unit.flockleader_geerin": NpcAnims(3164, {"attack": 6956, "block": 6958, "death": 6959, "cast": 6955}),
     "model.unit.kreearra": NpcAnims(3162, {"attack": 6981, "block": 6978, "death": 6979, "cast": 6980}),
     // ---------------- No god ----------------
-    "model.unit.druid": NpcAnims(3258, {"attack": 711, "block": 424, "death": 836, "cast": 709}),
-    "model.unit.thief": NpcAnims(3252, {"attack": 386, "block": 388, "death": 836, "cast": 390}),
+    "model.unit.druid": NpcAnims(3258, {"attack": 711, "block": 424, "death": 836, "cast": 709, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}),
+    "model.unit.thief": NpcAnims(3252, {"attack": 386, "block": 388, "death": 836, "cast": 390, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}),
     "model.unit.skeleton": NpcAnims(77, {"attack": 5487, "block": 5489, "death": 5491, "cast": 5485}),
-    "model.unit.barbarian": NpcAnims(3055, {"attack": 395, "block": 424, "death": 836, "cast": 2067}),
+    "model.unit.barbarian": NpcAnims(3055, {"attack": 395, "block": 424, "death": 836, "cast": 2067, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}),
     "model.unit.moss_giant": NpcAnims(2090, {"attack": 4658, "block": 4657, "death": 4659}),
     "model.unit.duradel": NpcAnims(13441, {"attack": 390, "block": 388, "death": 836, "cast": 392}),
     "model.unit.wise_old_man": NpcAnims(8154, {"attack": 1162, "block": 415, "death": 836, "cast": 811}),
@@ -66,7 +66,7 @@
     "model.unit.dark_beast": NpcAnims(4005, {"attack": 2731, "block": 2732, "death": 2733}),
     // ---------------- General Khazard and his followers ----------------
     "model.unit.general_khazard": NpcAnims(12026, {"attack": 9877, "block": 11412, "death": 9881, "cast": 9878}),
-    "model.unit.khazard_trooper": NpcAnims(4969, {"attack": 428, "block": 415, "death": 836, "cast": 429}),
+    "model.unit.khazard_trooper": NpcAnims(4969, {"attack": 428, "block": 415, "death": 836, "cast": 429, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}),
     "model.unit.khazard_scorpion": NpcAnims(1226, {"attack": 6254, "block": 6255, "death": 6256}),
     "model.unit.khazard_ogre": NpcAnims(1225, {"attack": 359, "block": 360, "death": 361}),
     "model.unit.khazard_warlord": NpcAnims(6390, {"attack": 401, "block": 424, "death": 836, "cast": 406}),
@@ -107,8 +107,8 @@
     "model.unit.callisto": NpcAnims(6503, {"attack": 4925, "block": 4927, "death": 4929, "cast": 8835}),
     "model.unit.chaos_elemental": NpcAnims(2054, {"attack": 3146, "death": 3147, "cast": 3148}),
     // ---------------- Faction: Varrock ----------------
-    "model.unit.varrock_guard": NpcAnims(11911, {"attack": 390, "block": 1156, "death": 836, "cast": 392}),
-    "model.unit.aubury": NpcAnims(10681, {"attack": 711, "block": 424, "death": 836, "cast": 1818}),
+    "model.unit.varrock_guard": NpcAnims(11911, {"attack": 390, "block": 1156, "death": 836, "cast": 392, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}),
+    "model.unit.aubury": NpcAnims(10681, {"attack": 711, "block": 424, "death": 836, "cast": 1818, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}),
     "model.unit.captain_rovin": NpcAnims(5085, {"attack": 390, "block": 388, "death": 836, "cast": 392}),
     "model.unit.king_roald": NpcAnims(4163, {"attack": 422, "block": 424, "death": 836, "cast": 811}),
     // ---------------- Faction: Morytania ----------------
@@ -117,12 +117,12 @@
     "model.unit.vanstrom_klause": NpcAnims(3735, {"attack": 4716, "block": 4705, "death": 4708, "cast": 4729}),
     "model.unit.verzik_vitur": NpcAnims(8374, {"attack": 8124, "death": 8128, "cast": 8125}), // her last form
     // ---------------- Faction: Fremennik ----------------
-    "model.unit.fremennik_warrior": NpcAnims(3941, {"attack": 395, "block": 397, "death": 836, "cast": 811}),
+    "model.unit.fremennik_warrior": NpcAnims(3941, {"attack": 395, "block": 397, "death": 836, "cast": 811, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}),
     "model.unit.dagannoth": NpcAnims(2259, {"attack": 1343, "block": 1340, "death": 1342}),
     "model.unit.koschei": NpcAnims(3897, {"attack": 395, "block": 397, "death": 836, "cast": 811}),
     "model.unit.brundt": NpcAnims(8153, {"attack": 395, "block": 397, "death": 836, "cast": 811}),
     // ---------------- Faction: Kharidian Desert ----------------
-    "model.unit.menaphite_guard": NpcAnims(11527, {"attack": 390, "block": 430, "death": 836, "cast": 811}),
+    "model.unit.menaphite_guard": NpcAnims(11527, {"attack": 390, "block": 430, "death": 836, "cast": 811, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}),
     "model.unit.high_priest_of_scabaras": NpcAnims(11480, {"attack": 711, "block": 424, "death": 836, "cast": 811}),
     "model.unit.locust_rider": NpcAnims(796, {"attack": 5451, "block": 5448, "death": 5449}),
     "model.unit.kalphite_queen": NpcAnims(963, {"attack": 6241, "block": 6232, "death": 6242, "cast": 6240}),
@@ -150,7 +150,7 @@
     "model.unit.king_narnode": NpcAnims(8019, {"attack": 3968, "block": 12046, "death": 12048, "cast": 12049}),
     // ---------------- Wild monsters ----------------
     "model.unit.goblin": NpcAnims(655, {"attack": 6184, "block": 6183, "death": 6182}),
-    "model.unit.dark_wizard": NpcAnims(510, {"attack": 711, "block": 424, "death": 836}),
+    "model.unit.dark_wizard": NpcAnims(510, {"attack": 711, "block": 424, "death": 836, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}),
     "model.unit.cow": NpcAnims(2790, {"attack": 5849, "block": 5850, "death": 5851}),
     "model.unit.aviansie": NpcAnims(3169, {"attack": 6956, "block": 6958, "death": 6959}),
     "model.unit.hill_giant": NpcAnims(2098, {"attack": 4652, "block": 4651, "death": 4653}),
@@ -174,6 +174,14 @@
     "model.unit.camp_chaos_dwarf": NpcAnims(291, {"attack": 99, "block": 100, "death": 102}), // Chaos Dwarf
     "model.unit.camp_door_guardian": NpcAnims(2836, {"attack": 153, "block": 154, "death": 156}), // The Vault's Guardian
     "model.unit.camp_pirate": NpcAnims(521, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Pirate
+    // Life around the boards (BoardLife): their walk is how they fly.
+    "model.unit.life_crow": NpcAnims(2069, {}), // CROW_UPDATE_FLY
+    "model.unit.life_gull": NpcAnims(284, {}), // BIRD_FLYING_UPDATE_READY
+    "model.unit.life_bat": NpcAnims(2827, {}), // BAT_REWORK_FLYING
+    "model.unit.life_butterfly_white": NpcAnims(234, {}), // BUTTERFLY_HOVER
+    "model.unit.life_butterfly_blue": NpcAnims(236, {}), // Blue morpho
+    "model.unit.life_butterfly_yellow": NpcAnims(237, {}), // Tiger swallowtail
+    "model.unit.life_butterfly_orange": NpcAnims(238, {}), // Viceroy
     "model.unit.camp_seagull": NpcAnims(1338, {"attack": 3467, "block": 1014, "death": 1015}), // Seagull
     "model.unit.camp_pirate_captain": NpcAnims(523, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Pirate Captain
     "model.unit.camp_moss_king": NpcAnims(2090, {"attack": 4658, "block": 4657, "death": 4659}), // King of the Ruins
@@ -186,10 +194,10 @@
     "model.unit.camp_jackal": NpcAnims(4185, {"attack": 6568, "block": 6566, "death": 6567}), // Jackal
     "model.unit.camp_desert_champion": NpcAnims(11504, {"attack": 390, "block": 388, "death": 836, "cast": 811}), // Menaphite Guard
     "model.unit.camp_relic_keeper": NpcAnims(3293, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Keeper of the Relic
-    "model.unit.camp_legionary": NpcAnims(531, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Zarosian Legionary
+    "model.unit.camp_legionary": NpcAnims(531, {"attack": 390, "block": 388, "death": 836, "cast": 392, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}), // Zarosian Legionary
     "model.unit.camp_ancient_mage": NpcAnims(7307, {"attack": 1978, "block": 424, "death": 836, "cast": 1979}), // Ancient Mage
     "model.unit.camp_inquisitor": NpcAnims(13465, {"attack": 407, "block": 410, "death": 836, "cast": 406}), // The Suspicious Commander
-    "model.unit.camp_praetor": NpcAnims(13463, {"attack": 407, "block": 410, "death": 836, "cast": 406}), // Captain of the Guard
+    "model.unit.camp_praetor": NpcAnims(13463, {"attack": 407, "block": 410, "death": 836, "cast": 406, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}), // Captain of the Guard
     "model.unit.camp_bodyguard": NpcAnims(13464, {"attack": 407, "block": 410, "death": 836, "cast": 406}), // Bodyguard of Zaros
     "model.unit.camp_shade": NpcAnims(5633, {"attack": 1283, "block": 1286, "death": 1287}), // Shade
     "model.unit.camp_hazeel": NpcAnims(12050, {"attack": 9869, "block": 11412, "death": 9872, "cast": 9870}), // Hazeel
@@ -202,8 +210,8 @@
     "model.unit.camp_umbra": NpcAnims(11284, {"attack": 1978, "block": 424, "death": 836, "cast": 1979}), // Umbra
     "model.unit.camp_fumus": NpcAnims(11283, {"attack": 1978, "block": 424, "death": 836, "cast": 1979}), // Fumus
     "model.unit.camp_nex": NpcAnims(11278, {"attack": 9180, "block": 9185, "death": 9184, "cast": 9189}), // Nex
-    "model.unit.camp_bandit": NpcAnims(690, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Bandit
-    "model.unit.camp_stranger": NpcAnims(685, {"attack": 386, "block": 388, "death": 836, "cast": 390}), // The Stranger
+    "model.unit.camp_bandit": NpcAnims(690, {"attack": 390, "block": 388, "death": 836, "cast": 392, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}), // Bandit
+    "model.unit.camp_stranger": NpcAnims(685, {"attack": 386, "block": 388, "death": 836, "cast": 390, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}), // The Stranger
     "model.unit.camp_ghoul": NpcAnims(289, {"attack": 422, "block": 424, "death": 836}), // Ghoul
     "model.unit.camp_bat": NpcAnims(2834, {"attack": 4915, "block": 4916, "death": 4917}), // Giant Bat
     "model.unit.camp_werewolf": NpcAnims(2593, {"attack": 6536, "block": 6538, "death": 6537}), // Werewolf
@@ -228,7 +236,7 @@
     "model.unit.camp_assassin": NpcAnims(13514, {"attack": 386, "block": 388, "death": 836, "cast": 390}), // Assassin
     "model.unit.camp_lucien": NpcAnims(13526, {"idle": 10120, "walk": 10121, "attack": 10123, "death": 10127, "cast": 11408}), // Lucien; his own idle and the block clip wrap him in a black cloak
     "model.unit.camp_lucien_staff": NpcAnims(13525, {"attack": 10123, "block": 11412, "death": 10127, "cast": 11408}), // Lucien, Bearer of the Staff
-    "model.unit.camp_khazard_guard": NpcAnims(13531, {"attack": 407, "block": 410, "death": 836, "cast": 406}), // Elite Khazard Guard
+    "model.unit.camp_khazard_guard": NpcAnims(13531, {"attack": 407, "block": 410, "death": 836, "cast": 406, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}), // Elite Khazard Guard
     "model.unit.camp_khazard_bowman": NpcAnims(13532, {"attack": 426, "block": 424, "death": 836, "cast": 426}), // Elite Khazard Guard
     "model.unit.camp_darve": NpcAnims(2342, {"attack": 407, "block": 410, "death": 836, "cast": 406}), // Darve
     "model.unit.camp_elite_knight": NpcAnims(13463, {"attack": 407, "block": 410, "death": 836, "cast": 406}), // Elite Black Knight

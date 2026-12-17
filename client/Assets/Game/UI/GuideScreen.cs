@@ -102,7 +102,7 @@ namespace Pantheon.Client.UI
                 list.Add(new Faction { Id = t.Id, Name = t.Name, Icon = Glyphs.Faction(t.Id), People = true, Has = u => Look.FactionOf(u) == t.Id });
             // Creeps that are in no monster round only join a fight as a summon.
             var pve = _ui.Data.Pve;
-            var monsters = new HashSet<string>(pve == null ? new string[0] : pve.Rounds.Values.Append(pve.Late).SelectMany(v => v).SelectMany(r => r).Select(u => u.UnitId));
+            var monsters = new HashSet<string>(pve == null ? new string[0] : pve.All.SelectMany(v => v.Units).Select(u => u.UnitId));
             foreach (var c in _ui.Data.Champions)
                 list.Add(new Faction { Id = "champions", Name = c.Name + " and followers", Icon = Glyphs.Icon("crown", Ui.Gold), Has = u => u.Id == c.HeroUnit || c.Followers.Any(f => f.Contains(u.Id)) });
             list.Add(new Faction { Id = "monsters", Name = "Monsters", Icon = Osrs.OsrsFiles.Crisp("ui.skill.slayer"), Has = u => u.Category == UnitCategory.Creep && monsters.Contains(u.Id) });

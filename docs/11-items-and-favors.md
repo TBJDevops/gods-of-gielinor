@@ -70,16 +70,17 @@ Genre mechanics only: no names, terms, art or exact numbers from other auto-batt
 
 | Source | What |
 |---|---|
-| Monster rounds | 1-1: 1 component · 1-2: an extra · 1-3: 1 component · 2-6, 3-6, 4-6: 1 component and an extra · later: 2 and an extra. Won or lost, the same number for everyone |
+| Monster rounds | 1-1: 1 component · 1-2: an extra · 1-3: 1 component · 2-6, 4-6: 1 component and an extra · later: 2 and an extra. Won or lost, the same number for everyone |
+| Bosses | 3-6: 2 components, a unit, gold · 5-6: 1 component, 1 of 3 finished items, a unit, gold · 7-6: 2 components, 1 of 4 finished items, a unit, gold. Slaying the boss adds a component (7-6: a finished item) and gold |
 | The extra | Rolled once for the lobby: 3 gold, a unit, a component, a herb sack, or (stage 4+) a god symbol |
 | Grand Exchange | One pick a stage |
 | Favors | Rune pack, Master smith, God symbol, Full set, Heroic |
 
-Without favors that is about 3 finished items at the end of stage 3 and 5 to 6 in stage 5. A player's components come from a bag with two of each, so nobody gets five of the same.
+Without favors that is 4 to 5 finished items at the end of stage 3 and 6 to 7 in stage 5. A player's components come from a bag with two of each, so nobody gets five of the same.
 
 **Grand Exchange:** before the planning of 2-4, 3-4, 4-4 and so on, the players pick in pairs from a shared row of 9, the lowest health first (ties are random). Each offer is an item with a cheap unit. Components until stage 3, finished items from stage 4. Who doesn't choose in time gets a random offer. Units on offer come out of the shared pool; what is left goes back.
 
-**Data:** `data/items.json` (items; `good_on` says who can use it: fighter, caster, tank; bots use it and the UI may show it) and `data/loot.json` (drops, exchange). One class per effect in `sim/Pantheon.Sim/Items`, registered in `ItemRegistry`, built on the same hooks as traits. Every effect goes through `CombatSim`, so it appears in the event log.
+**Data:** `data/items.json` (items; `good_on` says who can use it: fighter, caster, tank; bots use it and the UI may show it) and `data/loot.json` (drops, exchange). A round there can give `components`, `combined`, `choose` (pick one of so many finished items), `gold`, `units` (with `unit_min_cost`, `unit_max_cost`) and `extra`, and `slain` adds to it for whoever won the fight. One class per effect in `sim/Pantheon.Sim/Items`, registered in `ItemRegistry`, built on the same hooks as traits. Every effect goes through `CombatSim`, so it appears in the event log.
 
 **Pictures:** `item.<id>` and `favor.<id>` in `tools/osrs-export/skin.ron`, written to `StreamingAssets/osrs/icons/item.<id>.png` and `favor.<id>.png` (36 x 32, transparent). The symbols use the five god books, the herb sack the OSRS herb sack. The game must run without them.
 
@@ -179,7 +180,7 @@ A new phase `exchange` comes before `planning` in rounds 2-4, 3-4, ... A `phase`
 `exchange`: `done`, `turn`, `ms_left`, `groups` (seats per turn, in order), `waiting` (seats still to choose this turn), `slots` (`item`, `unit` or null, `taken_by` seat or null). Sent at the start of every turn and after every pick, and once more with `done: true` before planning starts.
 
 ### Results
-- `round_result.loot`: `[{seat, gold, unit, items}]` for monster rounds, `unit` may be null.
+- `round_result.loot`: `[{seat, gold, unit, units, items, slain, choice}]` for monster rounds. `unit` is the first of `units`, or null; `slain`: beat the boss; `choice`: an `item_offer` follows when planning begins.
 - `combat.report`: one entry per unit: `id` (as in the event log), `team`, `unit`, `star`, `physical`, `magic`, `true` (damage dealt by type), `taken`, `shielded`, `healed`, `kills`. It comes with the fight, so show it after the playback, or count along from the events.
 
 ### New combat events
@@ -197,8 +198,8 @@ Damage, heals, shields and statuses from items and favors carry the item or favo
 | Option | Default | Meaning |
 |---|---|---|
 | `FavorMs` | 10000 | Extra planning time in a favor round |
-| `ExchangeTurnMs` | 7000 | A turn with a human in it |
-| `ExchangeBotTurnMs` | 1200 | A turn of only bots |
+| `ExchangeTurnMs` | 14000 | A turn with a human in it |
+| `ExchangeBotMinMs`, `ExchangeBotTurnMs` | 2500, 5500 | A bot chooses somewhere between these; a turn of only bots is over when the slowest has |
 
 ## Order of work
 1. Done: items, favors, Grand Exchange, shop lock, report, scouting data, bots, pictures. 2. The UI for all of it, and the quick keys.

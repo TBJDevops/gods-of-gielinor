@@ -574,6 +574,8 @@ namespace Pantheon.Client
                     Sound.Music(_arena.Current);
                     if (State == null || State.Alive) _visit = -1; // everyone starts a phase at home
                     _hud.SetPhase(Phase, J.Int(msg, "ms_left"), J.Str(msg, "round"), J.Bool(msg, "untimed"));
+                    _boss = BossOf(msg);
+                    if (_chapter == null) _board.ShowBoss(_boss);
                     if (Phase == SessionPhases.PatronPick)
                     {
                         var gods = new List<string>();
@@ -586,6 +588,7 @@ namespace Pantheon.Client
                         ShowArena(null);
                         _board.SetPlanningVisible(true);
                         _board.Interactive = true;
+                        if (_boss != null) _hud.Toast($"Boss round: {Data.Unit(_boss.Boss).Name}. Slay it for the best loot.", 6f);
                     }
                     else if (Phase == SessionPhases.Exchange)
                     {
@@ -603,7 +606,9 @@ namespace Pantheon.Client
                 case MessageTypes.State:
                     var old = State;
                     State = ClientState.Parse(msg);
-                    if (_playback.Playing && old?.Round != State.Round) { var told = State; _held.Add(() => GameSounds.Changed(Data, old, told)); }
+                    bool outcome = _outcome; // the first state after a fight, sent together with it
+                    _outcome = false;
+                    if (_playback.Playing && (outcome || old?.Round != State.Round)) { var told = State; _held.Add(() => GameSounds.Changed(Data, old, told)); }
                     else GameSounds.Changed(Data, old, State);
                     if (_chapter == null) Scorer.Earned(State.Points);
                     _board.Render(State);
@@ -675,6 +680,7 @@ namespace Pantheon.Client
                     break;
 
                 case MessageTypes.RoundResult:
+                    _outcome = true;
                     if (_playback.Playing) _held.Add(() => ShowRoundResult(msg));
                     else ShowRoundResult(msg);
                     break;
@@ -730,6 +736,19 @@ namespace Pantheon.Client
             _held.Clear();
         }
 
+        private bool _outcome;
+        private PveGroup _boss;
+
+        /// <summary>The boss a planning phase announces, or null.</summary>
+        private PveGroup BossOf(Dictionary<string, object> msg)
+        {
+            var foes = J.Arr(msg, "foes");
+            if (foes.Count == 0 || !Data.HasUnit(J.Str(msg, "boss") ?? "")) return null;
+            var b = new PveGroup { Boss = J.Str(msg, "boss"), HpPm = J.Int(msg, "boss_hp_pm", 1000), DamagePm = J.Int(msg, "boss_damage_pm", 1000) };
+            CampaignInfo.Army(Data, foes, b.Units);
+            return b;
+        }
+
         private void ShowRoundResult(Dictionary<string, object> msg)
         {
             foreach (var f in J.Arr(msg, "fights"))
@@ -748,7 +767,9 @@ namespace Pantheon.Client
                 var items = new List<string>();
                 J.Ids(o, "items", items);
                 Sound.Play("loot", 0.5f);
-                _hud.ShowLoot(J.Int(o, "gold"), J.Str(o, "unit"), items);
+                var units = new List<string>();
+                J.Ids(o, "units", units);
+                _hud.ShowLoot(J.Int(o, "gold"), units, items, J.Bool(o, "slain"), J.Bool(o, "choice"));
             }
             foreach (var e in J.Arr(msg, "eliminated"))
             {

@@ -132,21 +132,13 @@ namespace Pantheon.Sim.Campaign
             {
                 var def = Data.Unit(foe.UnitId);
                 var place = new Placement(foe.UnitId, foe.Star, foe.Col, foe.Row);
-                Strengthen(place, def, foe.Star, PowerPm);
+                place.Strengthen(def, PowerPm, PowerPm);
                 place.Items.AddRange(foe.Items);
                 setup.Teams[1].Add(place);
             }
             setup.AddEffect(0, new EffectRef("fixtures", new ValueTable()));
             foreach (var t in Active) TwistRegistry.Get(t.Id).OnSetup(this, t, setup);
             _fought = p.Board.Where(CanFight).OrderBy(u => u.InstanceId).ToList();
-        }
-
-        internal static void Strengthen(Placement place, UnitDef def, int star, int powerPm)
-        {
-            int more = powerPm - 1000;
-            place.With(StatKind.MaxHp, Pm.Of(Pm.Of(def.Stats.Hp, CombatRules.StarMultiplierPm[star - 1]), more))
-                .With(StatKind.AttackDamage, Pm.Of(Pm.Of(def.Stats.AttackDamage, CombatRules.StarMultiplierPm[star - 1]), more))
-                .With(StatKind.AbilityPowerPm, more);
         }
 
         private List<OwnedUnit> _fought = new List<OwnedUnit>();

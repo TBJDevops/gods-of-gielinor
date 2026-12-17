@@ -108,7 +108,7 @@ public class RosterTests
     [Fact]
     public void Pve_rounds_have_variants_and_every_monster_is_met()
     {
-        var met = Data.Pve!.Rounds.Values.Append(Data.Pve.Late).SelectMany(v => v).SelectMany(v => v).Select(u => u.UnitId).ToHashSet();
+        var met = Data.Pve!.All.SelectMany(v => v.Units).Select(u => u.UnitId).ToHashSet();
         foreach (var ch in Data.Campaigns.SelectMany(c => c.Chapters)) // campaign foes, helpers and those who join during a fight
         {
             met.UnionWith(ch.Rounds.SelectMany(r => r.Units).Select(u => u.UnitId));

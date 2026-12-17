@@ -41,13 +41,26 @@ Lobby (8 players) → Pick Patron God
 |---|---|---|
 | 1 | 1-1 … 1-3 | PvE only (goblins, rats, spiders, dark wizards, cows). The patron's power works from the first fight. |
 | 2 | 2-1 … 2-6 | 2-1: Champion Offering + first Divine Favor. 2-6: PvE (aviansies or spiders). |
-| 3 | 3-1 … 3-6 | 3-2: Divine Favor. 3-6: PvE (hill giants, ice trolls or lesser demons). |
-| 4 | 4-1 … 4-6 | 4-2: Divine Favor. 4-6: PvE (King Black Dragon, Giant Mole or abyssal demons). |
-| 5+ | x-1 … x-6 | x-6: PvE (King Black Dragon, Cerberus or Giant Mole at full strength), from Stage 5 on. |
+| 3 | 3-1 … 3-6 | 3-2: Divine Favor. 3-6: **boss** (Giant Mole or King Black Dragon). |
+| 4 | 4-1 … 4-6 | 4-2: Divine Favor. 4-6: PvE (hill giants, ice trolls or abyssal demons). |
+| 5 | 5-1 … 5-6 | 5-6: **boss** (Cerberus or a Tormented Demon). |
+| 6 | 6-1 … 6-6 | 6-6: PvE (a big monster with a full group). |
+| 7 | 7-1 … 7-6 | 7-6: **boss** (King Black Dragon or Cerberus, at their worst). |
+| 8+ | x-1 … x-6 | x-6: PvE as in stage 6. |
 
 Each PvE round has several versions; the lobby meets one of them at random, the same for everyone. Monsters use abilities too.
 
-Planning phase: 30 s (stage 1: 20 s). Combat: up to 30 s, then sudden death (Fury of the Gods: all units take ramping true damage).
+**Boss rounds.** One boss with a little company, seen on the far half of the board and named while everyone plans. Each player fights it on their own board. It leaves far more than other monsters to everyone, and more again to whoever slays it. The aim is a fight that about 80% of players win, with no god far behind the others; losing costs health like any lost round. All of it is data:
+
+| What | Where |
+|---|---|
+| Which stage, which boss, its health (`hp_pm`) and damage (`damage_pm`), who stands with it | the round's entries in `data/pve.json` |
+| What everyone gets, and what `slain` adds | the same round in `data/loot.json` |
+| How often it is beaten | "Monster rounds" at the end of the balance runner's output |
+
+To make a boss harder raise `damage_pm` before `hp_pm`. A boss with a lot of health turns the round into a race against sudden death, which Zamorak wins and Zaros loses (97% and 41% when it was tried).
+
+Planning phase: 60 s (stage 1: 40 s), shorter once every player is ready. The round begins with it: income, experience and the fresh shop come when planning starts, not when the fight does. Combat: up to 30 s, then sudden death (Fury of the Gods: all units take ramping true damage).
 
 ## 4. Patron gods
 

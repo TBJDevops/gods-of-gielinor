@@ -75,6 +75,68 @@ public class ItemNetTests
     }
 
     [Fact]
+    public void The_shop_is_refreshed_when_planning_begins_and_not_when_the_fight_does()
+    {
+        Start();
+        RunTo("2-2", "planning");
+        var shop = List(You["shop"]);
+        var gold = You["gold"];
+        Send("{\"type\":\"ready\"}");
+        Assert.Equal("combat", _lobby.Phase);
+        Assert.Equal(shop, List(You["shop"]));
+        Assert.Equal("2-2", Last("state")["round"]);
+        _lobby.Game.Players[_seat].Gold += 50;
+        Assert.Null(Send("{\"type\":\"reroll\"}")); // still works during the fight
+        shop = List(You["shop"]);
+        RunTo("2-3", "planning");
+        Assert.NotEqual(shop, List(You["shop"]));
+        Assert.NotEqual(gold, You["gold"]);
+
+        shop = List(You["shop"]);
+        Send("{\"type\":\"ready\"}");
+        Assert.Null(Send("{\"type\":\"lock\",\"locked\":true}")); // locked during the fight: it stays
+        RunTo("2-4", "exchange");
+        Assert.Equal(shop, List(You["shop"]));
+    }
+
+    [Fact]
+    public void A_boss_is_announced_while_players_plan()
+    {
+        Start();
+        RunTo("3-6", "planning");
+        var phase = Last("phase");
+        Assert.Contains(List(phase["foes"]), f => List(f)[0]!.Equals(phase["boss"]));
+        Assert.True((long)phase["boss_hp_pm"]! > 1000);
+        Send("{\"type\":\"ready\"}");
+        Assert.Equal(phase["boss"], Last("phase")["boss"]);
+        Assert.False(Last("phase").ContainsKey("foes"));
+        RunTo("4-1", "planning");
+        Assert.False(Last("phase").ContainsKey("boss"));
+    }
+
+    [Fact]
+    public void Bots_take_their_time_in_the_exchange()
+    {
+        _lobby = new LobbySession("t", TestData.Data, 1, new LobbyOptions { PatronPickMs = 1000, PlanningMs = 1000, Stage1PlanningMs = 1000, CombatGraceMs = 1000, MsPerTick = 1 });
+        _seat = _lobby.AddHuman("Tester", json => _inbox.Add(Obj(Json.Parse(json))));
+        _lobby.Start(0);
+        RunTo("2-4", "exchange");
+        var o = new LobbyOptions();
+        var ex = _lobby.Game.Exchange!;
+        for (int turn = 0; turn < 4; turn++)
+        {
+            long began = _now;
+            bool mine = ex.Groups[turn].Contains(_seat);
+            Assert.Equal(mine ? o.ExchangeTurnMs : o.ExchangeBotTurnMs, (int)(long)Last("phase")["ms_left"]!);
+            while (_now < began + o.ExchangeBotMinMs - 100) _lobby.Tick(_now += 100);
+            Assert.Equal(turn * 2, ex.Slots.Count(s => s.TakenBy >= 0)); // nobody picks at once
+            while (_lobby.Game.Exchange == ex && ex.Turn == turn) _lobby.Tick(_now += 100);
+            Assert.InRange(_now - began, o.ExchangeBotMinMs, mine ? o.ExchangeTurnMs : o.ExchangeBotTurnMs);
+        }
+        Assert.Equal("planning", _lobby.Phase);
+    }
+
+    [Fact]
     public void Favors_are_offered_and_picked_over_the_wire()
     {
         Start();

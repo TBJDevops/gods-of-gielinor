@@ -19,7 +19,7 @@ public class DataTests
         Assert.NotNull(TestData.Data.Economy);
         Assert.NotNull(TestData.Data.Pve);
         Assert.Equal(9, TestData.Data.Economy!.ShopOddsPct.Length);
-        Assert.All(TestData.Data.Pve!.ForRound("1-1"), v => Assert.Equal(2, v.Count));
+        Assert.All(TestData.Data.Pve!.ForRound("1-1"), v => Assert.Equal(2, v.Units.Count));
         Assert.Same(TestData.Data.Pve.Late, TestData.Data.Pve.ForRound("9-6"));
     }
 

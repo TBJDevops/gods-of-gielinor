@@ -589,7 +589,7 @@ namespace Pantheon.Client.UI
             SetVisit(Out ? _visit : -1);
         }
 
-        /// <summary>During a fight the shop is already the next round's. What would give the fight away stays as it was.</summary>
+        /// <summary>The shop also works during a fight. What would give the fight away stays as it was.</summary>
         public void RenderShop(ClientState s) => _shop.Render(s, _ui.State);
 
         public void Render(ClientState s)
@@ -707,15 +707,18 @@ namespace Pantheon.Client.UI
         }
 
         /// <summary>What the player got from a monster round, in the middle of the screen for a few seconds.</summary>
-        public void ShowLoot(int gold, string unit, List<string> items)
+        /// <param name="slain">The boss was beaten, which pays more.</param>
+        /// <param name="choice">There is also an item to choose when planning begins.</param>
+        public void ShowLoot(int gold, List<string> units, List<string> items, bool slain = false, bool choice = false)
         {
-            if (gold <= 0 && unit == null && items.Count == 0) return;
+            if (gold <= 0 && units.Count == 0 && items.Count == 0) return;
             _loot.Clear();
-            Skin.Text(_loot, "You found", Skin.Head, Skin.Orange, "b12").style.marginBottom = 8;
+            Skin.Text(_loot, slain ? "Boss slain! You found" : "You found", Skin.Head, Skin.Orange, "b12").style.marginBottom = 8;
             var row = Skin.Row(_loot, Justify.Center);
             foreach (var i in items) Thing(ItemTile.Build(_ui, null, i, 84, card: false), Explain.FindItem(_ui.Data, i)?.Name);
-            if (unit != null && _ui.Data.HasUnit(unit)) Thing(_ui.UnitTile(null, unit, 84, 1, card: false), _ui.Data.Unit(unit).Name);
+            foreach (var unit in units) if (_ui.Data.HasUnit(unit)) Thing(_ui.UnitTile(null, unit, 84, 1, card: false), _ui.Data.Unit(unit).Name);
             if (gold > 0) Thing(Skin.Icon(null, Glyphs.Icon("coin", Ui.Gold), 84), gold + " gold");
+            if (choice) Skin.Text(_loot, "and an item to choose", Skin.Body, Skin.Yellow, "b12").style.marginTop = 8;
             foreach (var e in _loot.Query().ToList()) e.pickingMode = PickingMode.Ignore;
             _loot.style.display = DisplayStyle.Flex;
             _lootUntil = Time.time + 5f;

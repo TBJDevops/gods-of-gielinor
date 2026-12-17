@@ -11,7 +11,7 @@ Replace *[website]* and *[discord]*. Put the disclaimer from [README.md](README.
 | World | Old School RuneScape's Gielinor |
 | Where | Browsers on computer, phone and tablet; Windows 10 and 11 |
 | Price | Free. No ads, nothing to buy |
-| Length of a game | About half an hour |
+| Length of a game | 30 to 45 minutes |
 | In it | 5 gods with 40 followers, 5 champions with 30 followers of their own, dozens of neutral units and monsters, 50 items, 32 traits, 13 boards, 5 campaigns with 30 chapters |
 | Online | Accounts without an e-mail address, friends, parties, chat, ranks from Bronze to Dragon |
 | Made by | One person |

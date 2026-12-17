@@ -290,19 +290,23 @@ namespace Pantheon.Sim.Data
         private static PveConfig ParsePve(string json, string w)
         {
             var o = AsObject(Json.Parse(json), w);
-            List<PveUnit> Units(object? arr) => AsArray(arr, w).Select(x =>
+            PveGroup Group(object? arr) => new PveGroup { Units = AsArray(arr, w).Select(x =>
             {
                 var a = AsArray(x, w);
                 if (a.Count != 4) throw new FormatException($"{w}: PvE unit must be [id, star, col, row]");
                 return new PveUnit { UnitId = AsString(a[0], w), Star = AsInt(a[1], w), Col = AsInt(a[2], w), Row = AsInt(a[3], w) };
-            }).ToList();
-            var pve = new PveConfig { GoldPerKill = AsInt(Get(o, "gold_per_kill", w), w), Late = AsArray(Get(o, "late", w), w).Select(Units).ToList() };
+            }).ToList() };
+            var pve = new PveConfig { GoldPerKill = AsInt(Get(o, "gold_per_kill", w), w), Late = AsArray(Get(o, "late", w), w).Select(Group).ToList() };
             foreach (var r in AsArray(Get(o, "rounds", w), w))
             {
                 var ro = AsObject(r, w);
                 string name = AsString(Get(ro, "round", w), w);
-                if (!pve.Rounds.TryGetValue(name, out var variants)) pve.Rounds[name] = variants = new List<List<PveUnit>>();
-                variants.Add(Units(Get(ro, "units", w)));
+                if (!pve.Rounds.TryGetValue(name, out var variants)) pve.Rounds[name] = variants = new List<PveGroup>();
+                var group = Group(Get(ro, "units", w));
+                if (ro.TryGetValue("boss", out var boss)) group.Boss = AsString(boss, w);
+                if (ro.TryGetValue("hp_pm", out var hp)) group.HpPm = AsInt(hp, w);
+                if (ro.TryGetValue("damage_pm", out var damage)) group.DamagePm = AsInt(damage, w);
+                variants.Add(group);
             }
             return pve;
         }
@@ -463,9 +467,17 @@ namespace Pantheon.Sim.Data
                 if (e.PoolCopies.Length != 5) errors.Add("economy: pool_copies needs 5 entries");
             }
             if (Pve != null)
-                foreach (var variants in Pve.Rounds.Values.Append(Pve.Late))
-                    foreach (var pu in variants.SelectMany(v => v))
+            {
+                foreach (var group in Pve.All)
+                {
+                    foreach (var pu in group.Units)
                         if (!HasUnit(pu.UnitId)) errors.Add($"pve: unknown unit '{pu.UnitId}'");
+                    if (group.Boss != null && group.Units.Count(u => u.UnitId == group.Boss) != 1) errors.Add($"pve: the boss '{group.Boss}' must be one of its round's units, once");
+                    if (group.HpPm < 100 || group.DamagePm < 100) errors.Add("pve: hp_pm and damage_pm are per mille (1000 = normal) and at least 100");
+                }
+                foreach (var r in Pve.Rounds.OrderBy(r => r.Key, StringComparer.Ordinal))
+                    if (r.Value.Any(v => (v.Boss != null) != (r.Value[0].Boss != null))) errors.Add($"pve: every version of {r.Key} must have a boss, or none");
+            }
             if (Boards.Boards.Count > 0)
             {
                 if (!Boards.Boards.Any(b => b.Price == 0)) errors.Add("boards: one board must be free");

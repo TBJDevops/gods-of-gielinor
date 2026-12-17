@@ -1,12 +1,14 @@
 {
-  "_comment": "Where items come from. See docs/11-items-and-favors.md. Every player gets the same number of components from a monster round, won or lost. 'extra' rolls once for the whole lobby. 'late' is for every monster round without an entry of its own.",
+  "_comment": "Where items come from. See docs/11-items-and-favors.md. Every player gets the same number of components from a monster round, won or lost. 'extra' rolls once for the whole lobby. A round can give: components, combined (random finished items), choose (pick one of this many finished items), gold, units with unit_min_cost and unit_max_cost, and extra. 'slain' is added for whoever won the fight: used for boss rounds (pve.json). 'late' is for every monster round without an entry of its own.",
   "rounds": [
     { "round": "1-1", "components": 1 },
     { "round": "1-2", "components": 0, "extra": true },
     { "round": "1-3", "components": 1 },
     { "round": "2-6", "components": 1, "extra": true },
-    { "round": "3-6", "components": 1, "extra": true },
-    { "round": "4-6", "components": 1, "extra": true }
+    { "round": "3-6", "components": 2, "gold": 4, "units": 1, "unit_min_cost": 3, "unit_max_cost": 3, "slain": { "gold": 4, "components": 1 } },
+    { "round": "4-6", "components": 1, "extra": true },
+    { "round": "5-6", "components": 1, "choose": 3, "gold": 8, "units": 1, "unit_min_cost": 4, "unit_max_cost": 4, "slain": { "gold": 6, "components": 1 } },
+    { "round": "7-6", "components": 2, "choose": 4, "gold": 12, "units": 1, "unit_min_cost": 5, "unit_max_cost": 5, "slain": { "gold": 8, "combined": 1 } }
   ],
   "late": { "components": 2, "extra": true },
   "extras": [

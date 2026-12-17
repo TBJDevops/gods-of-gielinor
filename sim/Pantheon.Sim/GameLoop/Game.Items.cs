@@ -10,7 +10,12 @@ namespace Pantheon.Sim.GameLoop
         public int PlayerId;
         public List<ItemDef> Items = new List<ItemDef>();
         public int Gold;
-        public UnitDef? Unit;
+        public List<UnitDef> Units = new List<UnitDef>();
+        public UnitDef? Unit => Units.FirstOrDefault();
+        /// <summary>Beat the boss, and got more for it.</summary>
+        public bool Slain;
+        /// <summary>Also has a finished item to choose, when planning begins.</summary>
+        public bool Choice;
     }
 
     /// <summary>One offer in the Grand Exchange: an item and the unit that comes with it.</summary>
@@ -38,7 +43,7 @@ namespace Pantheon.Sim.GameLoop
     // Items: inventory, combining, loot and the Grand Exchange. Rules: docs/11-items-and-favors.md.
     public sealed partial class Game
     {
-        /// <summary>Set while players watch a fight (the next planning phase has already begun for the game itself):
+        /// <summary>Set while players watch a fight (it is over for the game itself):
         /// units on the board can't be given items until it's over, bench units can.</summary>
         public bool BoardLocked { get; set; }
 
@@ -210,20 +215,41 @@ namespace Pantheon.Sim.GameLoop
             foreach (var p in AlivePlayers.Where(p => p.Hp > 0))
             {
                 var loot = new LootRecord { PlayerId = p.Id };
-                for (int i = 0; i < drop.Components; i++) loot.Items.Add(DrawComponent(p));
+                Take(p, drop, loot);
+                if (drop.Slain != null && record.Fights.Any(f => f.PlayerA == p.Id && f.Winner == p.Id))
+                {
+                    loot.Slain = true;
+                    Take(p, drop.Slain, loot);
+                }
                 switch (extra?.Id)
                 {
-                    case "gold": loot.Gold = extra.Amount; break;
-                    case "unit": loot.Unit = RandomPoolUnit(System.Math.Min(Stage, 3), System.Math.Min(Stage + 1, 4)); break;
+                    case "gold": loot.Gold += extra.Amount; break;
+                    case "unit": FindUnit(p, loot, 0, 0); break;
                     case "component": loot.Items.Add(DrawComponent(p)); break;
                     case "sack": loot.Items.AddRange(RandomItems(ItemKind.Sack, 1)); break;
                     case "symbol": loot.Items.AddRange(RandomItems(ItemKind.Symbol, 1)); break;
                 }
                 foreach (var item in loot.Items) GiveItem(p, item);
                 p.Gold += loot.Gold;
-                if (loot.Unit != null) GiveUnit(p, loot.Unit);
                 record.Loot.Add(loot);
             }
+        }
+
+        private void Take(Player p, LootRound drop, LootRecord loot)
+        {
+            for (int i = 0; i < drop.Components; i++) loot.Items.Add(DrawComponent(p));
+            if (drop.Combined > 0) loot.Items.AddRange(RandomItems(ItemKind.Combined, drop.Combined));
+            if (drop.Choose > 0) { p.ItemOffers.Add(RandomItems(ItemKind.Combined, drop.Choose)); loot.Choice = true; }
+            loot.Gold += drop.Gold;
+            for (int i = 0; i < drop.Units; i++) FindUnit(p, loot, drop.UnitMinCost, drop.UnitMaxCost);
+        }
+
+        private void FindUnit(Player p, LootRecord loot, int minCost, int maxCost)
+        {
+            var unit = maxCost > 0 ? RandomPoolUnit(minCost, maxCost) : RandomPoolUnit(System.Math.Min(Stage, 3), System.Math.Min(Stage + 1, 4));
+            if (unit == null) return;
+            loot.Units.Add(unit);
+            GiveUnit(p, unit);
         }
 
         // =====================================================================

@@ -221,9 +221,17 @@ namespace Pantheon.Sim.Net
         {
             var w = new JsonWriter().Obj().Prop("type", MessageTypes.Phase).Prop("phase", phase).Prop("ms_left", msLeft);
             if (round != null)
-                w.Prop("round", round.Round).Prop("pve", round.Pve);
+                w.Prop("round", round.Round).Prop("pve", round.Pve).Prop("boss", round.Boss);
             else if (game != null)
+            {
                 w.Prop("round", game.RoundName).Prop("stage", game.Stage).Prop("pve", game.IsPveRound);
+                if (game.Monsters?.Boss != null && phase == SessionPhases.Planning) // a boss is seen coming
+                {
+                    w.Prop("boss", game.Monsters.Boss).Prop("boss_hp_pm", game.Monsters.HpPm).Prop("boss_damage_pm", game.Monsters.DamagePm).Arr("foes");
+                    foreach (var u in game.Monsters.Units) w.Arr().Value(u.UnitId).Value(u.Star).Value(u.Col).Value(u.Row).End();
+                    w.End();
+                }
+            }
             if (gods != null)
             {
                 w.Arr("gods");

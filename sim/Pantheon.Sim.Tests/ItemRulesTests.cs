@@ -169,7 +169,7 @@ public class ItemRulesTests
     public void Monster_rounds_give_everyone_the_same_number_of_items()
     {
         var g = NewGame(players: 8);
-        foreach (var round in new[] { "1-1", "1-2", "1-3", "2-6", "3-6" })
+        foreach (var round in new[] { "1-1", "1-2", "1-3", "2-6", "4-6" })
         {
             SkipTo(g, round);
             var loot = g.EndPlanning().Loot;
@@ -179,6 +179,46 @@ public class ItemRulesTests
         }
         // Won or lost, with nothing on the board: at least two full items' worth by now, from loot alone.
         Assert.All(g.Players, p => Assert.True(p.Inventory.Count(i => i.Kind == ItemKind.Component) >= 4));
+    }
+
+    [Fact]
+    public void A_boss_leaves_more_to_whoever_slays_it()
+    {
+        var g = NewGame(players: 2);
+        SkipTo(g, "5-6");
+        Assert.NotNull(g.Monsters!.Boss);
+        var (a, b) = (g.Players[0], g.Players[1]);
+        a.Hp = b.Hp = 100;
+        a.Units.Clear(); // loses
+        b.Units.Clear();
+        b.Level = 9;
+        for (int i = 0; i < 9; i++) b.Units.Add(new OwnedUnit(9000 + i, Data.Unit("general_graardor")) { Star = 3, OnBoard = true, Col = i % 7, Row = i / 7 });
+        int held = a.Inventory.Count;
+        var drop = Data.Loot.ForRound("5-6")!;
+        var record = g.Fight();
+
+        Assert.Equal(g.Monsters.Boss, record.Boss);
+        var (lost, won) = (record.Loot.Single(l => l.PlayerId == 0), record.Loot.Single(l => l.PlayerId == 1));
+        Assert.False(lost.Slain);
+        Assert.True(won.Slain);
+        Assert.Equal((drop.Components, drop.Gold), (lost.Items.Count, lost.Gold));
+        Assert.Equal((drop.Components + drop.Slain!.Components, drop.Gold + drop.Slain.Gold), (won.Items.Count, won.Gold));
+        Assert.All(record.Loot, l => Assert.InRange(l.Units.Single().Cost, drop.UnitMinCost, drop.UnitMaxCost));
+        Assert.Equal(held + drop.Components, a.Inventory.Count);
+        Assert.Equal(drop.Choose, a.ItemOffers.Single().Count); // to choose when planning begins
+        g.NextRound();
+        Assert.Equal("6-1", g.RoundName);
+        Assert.Null(g.Monsters);
+        Assert.Equal(ActionError.None, g.PickItem(0, a.ItemOffers[0][1].Id));
+    }
+
+    [Fact]
+    public void A_boss_is_as_strong_as_the_data_says()
+    {
+        var def = Data.Unit("cerberus");
+        int Hp(int pm) { var p = new Placement("cerberus", 2, 3, 0); p.Strengthen(def, pm, 1000); return p.Bonuses.Where(b => b.Kind == StatKind.MaxHp).Sum(b => b.Value); }
+        Assert.Equal(0, Hp(1000));
+        Assert.Equal(def.Stats.Hp * CombatRules.StarMultiplierPm[1] / 1000 * 2, Hp(3000));
     }
 
     [Fact]
@@ -230,7 +270,7 @@ public class ItemRulesTests
     }
 
     [Fact]
-    public void By_the_end_of_stage_3_bots_have_about_three_items_and_by_stage_5_five_or_six()
+    public void By_the_end_of_stage_3_bots_have_four_or_five_items_and_by_stage_5_six_or_seven()
     {
         var atThree = new List<int>();
         var atFive = new List<int>();
@@ -251,8 +291,8 @@ public class ItemRulesTests
                 game.EndPlanning();
             }
         }
-        Assert.InRange(atThree.Average() / 2, 2.7, 4.2);
-        Assert.InRange(atFive.Average() / 2, 4.8, 7.0);
+        Assert.InRange(atThree.Average() / 2, 3.5, 5.2);
+        Assert.InRange(atFive.Average() / 2, 5.5, 8.0);
         Assert.True(atThree.Min() >= 5); // nobody is left without
     }
 

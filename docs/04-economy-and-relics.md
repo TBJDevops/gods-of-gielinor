@@ -128,6 +128,7 @@ Items (once called relics), god symbols, the Grand Exchange and divine favors ar
 | Source | Amount |
 |---|---|
 | Extra of a monster round | sometimes 3 gold or a unit, the same kind for everyone |
+| Boss rounds (3-6, 5-6, 7-6) | 4, 8, 12 gold and a unit of cost 3, 4, 5; slaying the boss adds 4, 6, 8 gold (`data/loot.json`) |
 | Coin pouch, Bank interest, Blood money, God's whisper and others | gold now, +2 interest cap, or gold for kills |
 | Stocked shop | 8 free rerolls |
 | Shop lock | free: keeps the shop for one round |

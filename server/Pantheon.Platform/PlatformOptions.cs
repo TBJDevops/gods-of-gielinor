@@ -54,7 +54,7 @@ public sealed class PlatformOptions
     public int MatchHeapMb { get; set; } = 200;
     public int MatchStartTimeoutMs { get; set; } = 20000;
     public int MatchHealthEveryMs { get; set; } = 10000;
-    public int MatchMaxMinutes { get; set; } = 75;
+    public int MatchMaxMinutes { get; set; } = 120;
     public int MatchJoinWaitMs { get; set; } = 30000;
     /// <summary>True: running matches survive a restart of the platform, which finds them again (systemd setup).
     /// False: they end with it.</summary>
@@ -119,9 +119,12 @@ public sealed class PlatformOptions
 public sealed class MatchTimings
 {
     public int PatronPickMs { get; set; } = 20000;
-    public int Stage1PlanningMs { get; set; } = 20000;
-    public int PlanningMs { get; set; } = 30000;
+    public int Stage1PlanningMs { get; set; } = 40000;
+    public int PlanningMs { get; set; } = 60000;
     public int CombatGraceMs { get; set; } = 2000;
+    /// <summary>Grand Exchange: a turn with a human in it, and how long a bot takes at most.</summary>
+    public int ExchangeTurnMs { get; set; } = 14000;
+    public int ExchangeBotTurnMs { get; set; } = 5500;
     public int MsPerTick { get; set; } = 50;
     public int ReconnectGraceMs { get; set; } = 120000;
     /// <summary>How long a knocked-out player has to choose between watching and leaving, when only bots play on.</summary>
@@ -130,6 +133,7 @@ public sealed class MatchTimings
     public LobbyOptions ToLobbyOptions() => new()
     {
         PatronPickMs = PatronPickMs, Stage1PlanningMs = Stage1PlanningMs, PlanningMs = PlanningMs, CombatGraceMs = CombatGraceMs,
-        MsPerTick = MsPerTick, ReconnectGraceMs = ReconnectGraceMs, WatchDecisionMs = WatchDecisionMs, CosmeticsLocked = true,
+        MsPerTick = MsPerTick, ReconnectGraceMs = ReconnectGraceMs, WatchDecisionMs = WatchDecisionMs,
+        ExchangeTurnMs = ExchangeTurnMs, ExchangeBotTurnMs = ExchangeBotTurnMs, CosmeticsLocked = true,
     };
 }

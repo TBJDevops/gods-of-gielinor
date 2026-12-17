@@ -1,6 +1,6 @@
 using Pantheon.Server;
 
-// Usage: dotnet run --project server/Pantheon.Server -- [--port 5080] [--data path] [--fill-wait-ms 15000] [--planning-ms 30000]
+// Usage: dotnet run --project server/Pantheon.Server -- [--port 5080] [--data path] [--fill-wait-ms 15000] [--planning-ms 60000]
 //        --host: many matches for the platform, settings from the environment (see HostApp)
 //        --match: one match for the platform, config on standard input (see MatchApp)
 var options = new ServerOptions();

@@ -25,8 +25,8 @@ namespace Pantheon.Client.Units
         public int OwnedId = -1;
         public int CombatId = -1;
         public int Team;
-        /// <summary>Campaign: how strong a foe is in this round, in per-mille.</summary>
-        public int PowerPm = 1000;
+        /// <summary>A foe of the campaign or a boss: its damage and its health in this round, in per-mille of the usual.</summary>
+        public int PowerPm = 1000, HpPm = 1000;
 
         /// <summary>How many hitsplats it has shown (they take turns over four spots).</summary>
         public int Splats;

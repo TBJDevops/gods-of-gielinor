@@ -53,9 +53,12 @@ namespace Pantheon.Sim.Net
         {
             var waiting = Game.Exchange!.Waiting;
             bool human = waiting.Any(id => !_seats[id].IsBot);
-            if (human) BotsPick(waiting); // at once, so the human sees what is left
-            int ms = human ? _options.ExchangeTurnMs : _options.ExchangeBotTurnMs;
+            int last = human ? System.Math.Min(_options.ExchangeBotTurnMs, _options.ExchangeTurnMs / 2) : _options.ExchangeBotTurnMs;
+            int first = System.Math.Min(_options.ExchangeBotMinMs, last);
+            int ms = human ? _options.ExchangeTurnMs : last;
             _deadline = nowMs + ms;
+            foreach (int id in waiting) // a human who leaves now isn't replaced before their time is up
+                _seats[id].PicksAt = _seats[id].IsBot ? nowMs + first + (int)((PublicNumber / 7 + (ulong)(id * 977 + Game.RoundNumber * 613)) % (ulong)(last - first + 1)) : _deadline;
             Broadcast(ServerMessages.Phase(Phase, Game, ms));
             BroadcastExchange(nowMs);
         }
@@ -75,6 +78,23 @@ namespace Pantheon.Sim.Net
             if (Game.Exchange != null) { StartExchangeTurn(nowMs); return; }
             BroadcastExchange(nowMs);
             BeginPlanning(nowMs);
+        }
+
+        /// <summary>Bots whose moment has come make their choice. True if that ended the turn.</summary>
+        private bool BotPicks(long nowMs)
+        {
+            var ex = Game.Exchange!;
+            int turn = ex.Turn;
+            bool picked = false;
+            foreach (int id in ex.Waiting)
+            {
+                if (!_seats[id].IsBot || nowMs < _seats[id].PicksAt) continue;
+                _seats[id].Bot!.PickFromExchange(Game);
+                picked = true;
+            }
+            if (Game.Exchange == null || Game.Exchange.Turn != turn) { NextExchangeTurn(nowMs); return true; }
+            if (picked) BroadcastExchange(nowMs);
+            return false;
         }
 
         private void BotsPick(List<int> seats)

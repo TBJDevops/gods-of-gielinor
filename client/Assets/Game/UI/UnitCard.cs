@@ -74,6 +74,7 @@ namespace Pantheon.Client.UI
 
             if (live != null && live.CombatId >= 0)
                 Skin.Text(text, $"{Mathf.Max(0, live.Hp)} of {live.MaxHp} health" + (live.Shield > 0 ? $", {live.Shield} shield" : ""), Skin.Body, Skin.Green);
+            else if (live != null && live.HpPm != live.PowerPm) Skin.Paragraph(text, $"A boss: {live.HpPm / 1000f:0.#} times the health and {live.PowerPm / 1000f:0.#} times the damage below", Skin.Red);
             else if (live != null && live.PowerPm != 1000) Skin.Paragraph(text, $"{live.PowerPm / 10f:0.#}% health and damage in this round", live.PowerPm > 1000 ? Skin.Red : Skin.Green);
             else if (live != null && live.OwnedId >= 0 && ui.State?.Find(live.OwnedId)?.Guest == true) Skin.Paragraph(text, ui.Guide.Tip("guest"), Skin.Green);
             else if (ui.State != null && def.Category != UnitCategory.Creep && def.Category != UnitCategory.Hero) Copies(ui, text, def);

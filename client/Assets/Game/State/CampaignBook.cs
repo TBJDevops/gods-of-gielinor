@@ -195,7 +195,7 @@ namespace Pantheon.Client.State
             return i;
         }
 
-        private static void Army(GameData data, List<object> from, List<PveUnit> to)
+        public static void Army(GameData data, List<object> from, List<PveUnit> to)
         {
             foreach (var x in from)
                 if (x is List<object> u && u.Count >= 4)

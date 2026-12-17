@@ -82,7 +82,7 @@ Two forums instead of chat for bugs and ideas: every report keeps its own thread
 > 🌐 In your browser, on a computer, phone or tablet: *[website]*/play
 > 🪟 For Windows, with automatic updates: *[website]*
 >
-> **First time?** Start a game against bots, about half an hour long. Or try the campaign, *The Dragon of Crandor*.
+> **First time?** Start a game against bots, 30 to 45 minutes long. Or try the campaign, *The Dragon of Crandor*.
 > **With friends?** Make an account, add them under Friends, and invite them to a party. Up to eight of you can play a private game.
 > **Keep the recovery code** you get with your account. There is no e-mail address to send a new password to.
 >

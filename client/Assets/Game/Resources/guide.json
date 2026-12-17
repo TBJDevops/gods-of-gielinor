@@ -3,7 +3,7 @@
   "tips": {
     "gold": "Every round pays {base_income} gold; the first few pay less. Saving pays more: 1 extra for each {interest_per_gold} gold you hold, up to {interest_max}. So do winning or losing several fights in a row, up to {streak_max}, and a won fight gives {pvp_win_gold} more.",
     "level": "Your level is how many units you can have on the board, and better units turn up in the shop. You gain {passive_xp} experience each round, or buy {xp_per_buy} for {xp_cost} gold.",
-    "reroll": "Pay {reroll_cost} gold for {shop_size} new units. A new round also refills the shop.",
+    "reroll": "Pay {reroll_cost} gold for {shop_size} new units. The shop also refills when planning begins.",
     "ready": "Starts the fight early once everyone is ready.",
     "lives": "A lost round costs a life, and you try it again with a little extra gold. Without lives the chapter is over.",
     "guest": "Lent to you by the story. It takes no place in your army and can't be sold or benched.",
@@ -30,7 +30,8 @@
       "lines": [
         "First you plan: buy units, drag them from the bench to the board, and drag the ones you don't need onto the shop to sell them.",
         "Then your board fights another player's. If you lose, you lose health.",
-        "Stage 1 has {stage1_rounds} rounds against monsters. Later stages have {rounds_per_stage} rounds, and the last one of each is against monsters. Every monster slain pays {gold_per_kill} gold."
+        "Stage 1 has {stage1_rounds} rounds against monsters. Later stages have {rounds_per_stage} rounds, and the last one of each is against monsters. Every monster slain pays {gold_per_kill} gold.",
+        "A boss waits in rounds {boss_rounds}. You see it while you plan, and everyone fights it on their own board. It leaves a lot behind for everyone, and more for those who slay it."
       ]
     },
     {

@@ -9,6 +9,15 @@ namespace Pantheon.Sim.Data
     {
         public string Round = "";
         public int Components;
+        public int Gold;
+        /// <summary>Random finished items.</summary>
+        public int Combined;
+        /// <summary>Also a choice of one out of this many finished items, made when planning begins. 0 = none.</summary>
+        public int Choose;
+        /// <summary>Random shop units, and what they may cost (0 = by stage).</summary>
+        public int Units, UnitMinCost, UnitMaxCost;
+        /// <summary>On top of it for whoever won the fight, or null.</summary>
+        public LootRound? Slain;
         /// <summary>Also one of <see cref="LootConfig.Extras"/>, the same kind for everyone.</summary>
         public bool Extra;
     }
@@ -58,9 +67,12 @@ namespace Pantheon.Sim.Data
             LootRound Round(object? x, string name)
             {
                 var r = AsObject(x, w);
+                int N(string key) => r.TryGetValue(key, out var v) ? AsInt(v, w) : 0;
                 return new LootRound
                 {
-                    Round = name, Components = AsInt(Get(r, "components", w), w),
+                    Round = name, Components = N("components"), Gold = N("gold"), Combined = N("combined"), Choose = N("choose"),
+                    Units = N("units"), UnitMinCost = N("unit_min_cost"), UnitMaxCost = N("unit_max_cost"),
+                    Slain = r.TryGetValue("slain", out var slain) ? Round(slain, name) : null,
                     Extra = r.TryGetValue("extra", out var e) && e is bool b && b,
                 };
             }
@@ -91,6 +103,19 @@ namespace Pantheon.Sim.Data
         {
             foreach (var e in Loot.Extras)
                 if (Array.IndexOf(LootExtra.Ids, e.Id) < 0 || e.Weight <= 0) errors.Add($"loot: bad extra '{e.Id}'");
+            foreach (var r in Loot.Rounds)
+            {
+                Check(r);
+                if (r.Slain == null) continue;
+                Check(r.Slain);
+                if (r.Slain.Extra || r.Slain.Slain != null) errors.Add($"loot: {r.Round}: 'slain' can't hold an extra");
+            }
+            void Check(LootRound r)
+            {
+                if (r.Components < 0 || r.Gold < 0 || r.Combined < 0 || r.Choose < 0 || r.Units < 0) errors.Add($"loot: {r.Round} has a negative amount");
+                if (r.Choose == 1 || r.Choose > 4) errors.Add($"loot: {r.Round}: a choice is between 2 to 4 items");
+                if (r.UnitMaxCost < r.UnitMinCost || r.UnitMaxCost > 5) errors.Add($"loot: {r.Round}: bad unit costs");
+            }
             var ex = Loot.Exchange;
             if (ex == null) return;
             if (ex.GroupSize < 1) errors.Add("loot: exchange group_size must be at least 1");

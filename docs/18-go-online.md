@@ -87,7 +87,7 @@ You need a GitHub account. Turn on two-factor sign-in for it: whoever has the ac
    ```
    PORT=5200
    RAILWAY_DOCKERFILE_PATH=deploy/Dockerfile
-   RAILWAY_DEPLOYMENT_DRAINING_SECONDS=2700
+   RAILWAY_DEPLOYMENT_DRAINING_SECONDS=3600
    Host__PlatformUrl=http://platform.railway.internal:5101
    Host__AddressHeader=X-Real-IP
    Host__Key=${{platform.Platform__HostKey}}

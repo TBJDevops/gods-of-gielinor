@@ -96,14 +96,17 @@ namespace Pantheon.Client.UI
             int count = stage == 1 ? e.Stage1Rounds : e.RoundsPerStage;
             for (int i = 1; i <= count; i++)
             {
+                bool boss = _ui.Data.Pve != null && _ui.Data.Pve.IsBossRound(stage + "-" + i);
                 bool monsters = stage == 1 || i == count, champion = stage == e.ChampionOfferStage && i == 1;
                 var pip = Pip(i, now);
                 var ex = _ui.Data.Loot.Exchange;
                 bool favor = _ui.Data.Favors.Offers.ContainsKey(stage + "-" + i), trade = ex != null && stage >= ex.FirstStage && i == ex.RoundInStage;
                 var tex = champion ? Glyphs.Icon("crown", Ui.Gold) : trade ? Glyphs.Icon("coin", Ui.Gold) : favor ? Osrs.OsrsFiles.Crisp("ui.skill.prayer") ?? Glyphs.Icon("star", Skin.Cyan)
-                    : Osrs.OsrsFiles.Crisp(monsters ? "ui.skill.slayer" : "ui.skill.attack");
-                Skin.Icon(pip, tex, champion || trade ? 18 : 20);
+                    : boss ? Glyphs.Icon("star", Skin.Red) : Osrs.OsrsFiles.Crisp(monsters ? "ui.skill.slayer" : "ui.skill.attack");
+                Skin.Icon(pip, tex, champion || trade || boss ? 18 : 20);
+                if (boss) Skin.Border(pip, 2, i == now ? new Color(0.95f, 0.72f, 0.2f) : new Color(0.72f, 0.14f, 0.08f));
                 string what = champion ? "Choose a champion, then fight another player." : trade ? "The Grand Exchange opens, then you fight another player." : favor ? "Choose a favor, then fight another player."
+                    : boss ? "A boss. Everyone fights it on their own board, and it leaves far more behind than other monsters. Slay it for the best of it."
                     : monsters ? "A fight against monsters. They leave items behind." : "A fight against another player.";
                 _ui.TipText(pip, $"Round {stage}-{i}", () => what);
             }

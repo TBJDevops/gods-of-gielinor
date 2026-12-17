@@ -46,6 +46,7 @@ namespace Pantheon.Client.UI
             Add("first_points", data.Boards.ForPlacement(1));
             Add("last_points", data.Boards.PlacementPoints.DefaultIfEmpty(0).Last());
             if (data.Pve != null) Add("gold_per_kill", data.Pve.GoldPerKill);
+            if (data.Pve != null) _numbers["boss_rounds"] = string.Join(", ", data.Pve.Rounds.Keys.Where(data.Pve.IsBossRound).OrderBy(k => k, StringComparer.Ordinal));
 
             var file = Resources.Load<TextAsset>("guide");
             if (file == null) return;

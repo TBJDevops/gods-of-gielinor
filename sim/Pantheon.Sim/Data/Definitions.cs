@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Pantheon.Sim.Data
 {
@@ -265,15 +266,28 @@ namespace Pantheon.Sim.Data
         public List<ItemDef> Items = new List<ItemDef>();
     }
 
+    /// <summary>The monsters of one round. With a boss, the round is a boss round: announced beforehand, and with loot of its own.</summary>
+    public sealed class PveGroup
+    {
+        public List<PveUnit> Units = new List<PveUnit>();
+        /// <summary>Which of the units is the boss, or null.</summary>
+        public string? Boss;
+        /// <summary>The boss's health, and its damage and ability power, compared with its normal stats.</summary>
+        public int HpPm = 1000, DamagePm = 1000;
+    }
+
     /// <summary>Monster rounds from data/pve.json.</summary>
     public sealed class PveConfig
     {
         public int GoldPerKill;
         /// <summary>Variants per round name ("2-6"): one of them is met.</summary>
-        public Dictionary<string, List<List<PveUnit>>> Rounds = new Dictionary<string, List<List<PveUnit>>>(StringComparer.Ordinal);
+        public Dictionary<string, List<PveGroup>> Rounds = new Dictionary<string, List<PveGroup>>(StringComparer.Ordinal);
         /// <summary>Variants for x-6 rounds with no explicit entry.</summary>
-        public List<List<PveUnit>> Late = new List<List<PveUnit>>();
+        public List<PveGroup> Late = new List<PveGroup>();
 
-        public List<List<PveUnit>> ForRound(string round) => Rounds.TryGetValue(round, out var variants) ? variants : Late;
+        public List<PveGroup> ForRound(string round) => Rounds.TryGetValue(round, out var variants) ? variants : Late;
+        public IEnumerable<PveGroup> All => Rounds.OrderBy(r => r.Key, StringComparer.Ordinal).SelectMany(r => r.Value).Concat(Late);
+        /// <summary>Is this a boss round? Every version of a round is one, or none.</summary>
+        public bool IsBossRound(string round) => Rounds.TryGetValue(round, out var variants) && variants[0].Boss != null;
     }
 }

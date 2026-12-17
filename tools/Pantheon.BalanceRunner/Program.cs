@@ -117,6 +117,19 @@ Print("Unit on final board", unitStats);
 Print("Item on final board", itemStats);
 Print("Favor", favorStats);
 
+// Monster rounds: how many players beat them. A boss should be a fight that can be lost, not a wall.
+Console.WriteLine("Monster rounds            fights   won %   ended in time %   ticks");
+foreach (var m in results.SelectMany(g => g.History).Where(h => h.Pve).GroupBy(h => h.Round + (h.Boss == null ? "" : " " + h.Boss)).OrderBy(m => m.Key, StringComparer.Ordinal))
+{
+    var fought = m.SelectMany(h => h.Fights).ToList();
+    Console.WriteLine($"  {m.Key,-24} {fought.Count,5} {F(100.0 * fought.Count(f => f.Winner >= 0) / fought.Count),7} {F(100.0 * fought.Count(f => f.Winner != -2) / fought.Count),10} {F(fought.Average(f => f.Ticks)),14}");
+}
+Console.WriteLine("Bosses slain, in %, by god and champion");
+for (int by = 0; by < 2; by++)
+    Console.WriteLine("  " + string.Join("  ", results.SelectMany(g => g.History.Where(h => h.Boss != null).SelectMany(h => h.Fights).Select(f => (p: g.Players[f.PlayerA], won: f.Winner == f.PlayerA)))
+        .GroupBy(x => (by == 0 ? x.p.Patron : x.p.Champion?.Id) ?? "none").OrderBy(x => x.Key, StringComparer.Ordinal).Select(x => $"{x.Key} {100.0 * x.Count(y => y.won) / x.Count():0}")));
+Console.WriteLine();
+
 // The fixed M1 sample fight, as a quick check on raw unit balance.
 int saradomin = 0, zamorak = 0;
 for (ulong s = 1; s <= 1000; s++)

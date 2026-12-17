@@ -286,7 +286,7 @@
     {
       "id": "zaros", "name": "Zaros",
       "text": "The first ally to die rises as a shade with {shade_pm%} of its health and attack damage.",
-      "values": { "shade_pm": [250, 550] }
+      "values": { "shade_pm": [320, 650] }
     },
     {
       "id": "armadyl", "name": "Armadyl",

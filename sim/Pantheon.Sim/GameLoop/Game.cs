@@ -67,6 +67,8 @@ namespace Pantheon.Sim.GameLoop
     {
         public string Round = "";
         public bool Pve;
+        /// <summary>The boss of a boss round.</summary>
+        public string? Boss;
         public List<FightRecord> Fights = new List<FightRecord>();
         public List<int> Eliminated = new List<int>();
         /// <summary>Monster rounds: what each player got.</summary>
@@ -298,9 +300,34 @@ namespace Pantheon.Sim.GameLoop
         // Round flow
         // =====================================================================
 
-        /// <summary>Ends planning: resolves any open choices, runs every combat, applies results and starts the next round.</summary>
+        /// <summary>The monsters of this round, the same for everyone; null if it isn't a monster round (or a story brings its own).</summary>
+        public PveGroup? Monsters { get; private set; }
+
+        /// <summary>The fights of this round are over and <see cref="NextRound"/> hasn't begun the next one yet. Players can still use the shop
+        /// and the bench: it is this round's shop, and this round's gold.</summary>
+        public bool RoundOver { get; private set; }
+
+        /// <summary>Ends planning and goes straight on to the next round, for games nobody watches.</summary>
         public RoundRecord EndPlanning()
         {
+            var record = Fight();
+            NextRound();
+            return record;
+        }
+
+        /// <summary>Begins the next round, after <see cref="Fight"/>: income, experience, a fresh shop, offers. Does nothing once the game is over.</summary>
+        public void NextRound()
+        {
+            if (!RoundOver) return;
+            RoundOver = false;
+            if (Script == null) AdvanceRound();
+            StartPlanning();
+        }
+
+        /// <summary>Ends planning: resolves any open choices, runs every combat and applies the results.</summary>
+        public RoundRecord Fight()
+        {
+            if (RoundOver) throw new InvalidOperationException("This round has been fought");
             if (Phase != GamePhase.Planning) throw new InvalidOperationException("Not in planning");
 
             while (Exchange != null) EndExchangeTurn();
@@ -315,11 +342,10 @@ namespace Pantheon.Sim.GameLoop
                 foreach (var p in AlivePlayers.ToList()) record.Fights.Add(FightScripted(p, Script));
                 if (Script.Loot != null) record.Loot.Add(Script.Loot);
             }
-            else if (IsPveRound)
+            else if (Monsters != null)
             {
-                var variants = Data.Pve!.ForRound(RoundName);
-                var monsters = variants[_rng.NextInt(variants.Count)]; // the same for everyone
-                foreach (var p in AlivePlayers.ToList()) record.Fights.Add(FightPve(p, monsters));
+                record.Boss = Monsters.Boss;
+                foreach (var p in AlivePlayers.ToList()) record.Fights.Add(FightPve(p, Monsters));
             }
             else
                 foreach (var (a, b, ghost) in Matchmake()) record.Fights.Add(FightPvp(a, b, ghost));
@@ -333,7 +359,7 @@ namespace Pantheon.Sim.GameLoop
             if (Script != null)
             {
                 if (Script.Finished) FinishGame();
-                else StartPlanning();
+                else RoundOver = true;
                 return record;
             }
             if (AlivePlayers.Count() <= 1 || Stage >= Econ.MaxStage && RoundInStage >= Econ.RoundsPerStage)
@@ -341,8 +367,7 @@ namespace Pantheon.Sim.GameLoop
                 FinishGame();
                 return record;
             }
-            AdvanceRound();
-            StartPlanning();
+            RoundOver = true;
             return record;
         }
 
@@ -365,6 +390,12 @@ namespace Pantheon.Sim.GameLoop
                 Stage = Script.Stage;
                 RoundInStage = Script.RoundInStage;
                 Script.OnPlanning(this);
+            }
+            Monsters = null;
+            if (Script == null && IsPveRound)
+            {
+                var variants = Data.Pve!.ForRound(RoundName);
+                Monsters = variants[_rng.NextInt(variants.Count)];
             }
             foreach (var p in AlivePlayers)
             {
@@ -691,11 +722,16 @@ namespace Pantheon.Sim.GameLoop
 
         private static int SurvivorStars(CombatResult r, int team) => r.Survivors.Where(u => u.Team == team).Sum(u => u.Star);
 
-        private FightRecord FightPve(Player p, List<PveUnit> monsters)
+        private FightRecord FightPve(Player p, PveGroup monsters)
         {
             var setup = new CombatSetup(NextCombatSeed());
             AddBoard(setup, 0, p);
-            foreach (var m in monsters) setup.Add(1, m.UnitId, m.Star, m.Col, m.Row);
+            foreach (var m in monsters.Units)
+            {
+                var place = new Placement(m.UnitId, m.Star, m.Col, m.Row);
+                if (m.UnitId == monsters.Boss) place.Strengthen(Data.Unit(m.UnitId), monsters.HpPm, monsters.DamagePm);
+                setup.Teams[1].Add(place);
+            }
             var r = new CombatSim(Data, setup).Run();
 
             bool won = r.Winner == 0;

@@ -28,7 +28,7 @@ public sealed class TestPlatform : IAsyncDisposable
         {
             Port = Setup.FreePort(), InternalPort = Setup.FreePort(), StateDir = _dir.Path, GameDataDir = Setup.DataDir, MatchPortMin = matchPort, MatchPortMax = matchPort + 20,
             QueueWaitMs = 600, MatchHealthEveryMs = 300, MatchJoinWaitMs = 5000,
-            Timings = new MatchTimings { PatronPickMs = 3000, Stage1PlanningMs = 3000, PlanningMs = 3000, CombatGraceMs = 5, MsPerTick = 0, ReconnectGraceMs = 5000, WatchDecisionMs = 0 },
+            Timings = new MatchTimings { PatronPickMs = 3000, Stage1PlanningMs = 3000, PlanningMs = 3000, CombatGraceMs = 5, ExchangeTurnMs = 3000, ExchangeBotTurnMs = 100, MsPerTick = 0, ReconnectGraceMs = 5000, WatchDecisionMs = 0 },
         };
         change?.Invoke(Options);
     }

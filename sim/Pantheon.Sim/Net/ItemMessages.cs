@@ -88,7 +88,8 @@ namespace Pantheon.Sim.Net
             w.Arr("loot");
             foreach (var l in r.Loot)
             {
-                w.Obj().Prop("seat", l.PlayerId).Prop("gold", l.Gold).Prop("unit", l.Unit?.Id);
+                w.Obj().Prop("seat", l.PlayerId).Prop("gold", l.Gold).Prop("unit", l.Unit?.Id).Prop("slain", l.Slain).Prop("choice", l.Choice);
+                Ids(w, "units", l.Units.Select(u => u.Id));
                 Ids(w, "items", l.Items.Select(i => i.Id));
                 w.End();
             }

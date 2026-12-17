@@ -37,7 +37,7 @@ public sealed class MatchConfig
     /// <summary>The match starts when everyone has joined, or after this long (late players can still take their seat).</summary>
     public int JoinWaitMs = 30000;
     /// <summary>The process ends itself after this long, even if the platform is gone.</summary>
-    public int MaxMinutes = 90;
+    public int MaxMinutes = 120;
     /// <summary>Networks whose X-Forwarded-For is believed, besides loopback (CIDR).</summary>
     public List<string> TrustedProxies = new();
 }

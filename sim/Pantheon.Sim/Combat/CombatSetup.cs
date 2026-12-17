@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text;
+using Pantheon.Sim.Core;
 using Pantheon.Sim.Data;
 
 namespace Pantheon.Sim.Combat
@@ -38,6 +39,15 @@ namespace Pantheon.Sim.Combat
         {
             if (value != 0) Bonuses.Add(new StatBonus(kind, value));
             return this;
+        }
+
+        /// <summary>Changes the unit's health, and its damage and ability power, to a share of what they are (1000 = unchanged).</summary>
+        public void Strengthen(UnitDef def, int hpPm, int damagePm)
+        {
+            int star = CombatRules.StarMultiplierPm[Star - 1];
+            With(StatKind.MaxHp, Pm.Of(Pm.Of(def.Stats.Hp, star), hpPm - 1000));
+            With(StatKind.AttackDamage, Pm.Of(Pm.Of(def.Stats.AttackDamage, star), damagePm - 1000));
+            With(StatKind.AbilityPowerPm, damagePm - 1000);
         }
     }
 

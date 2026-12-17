@@ -176,6 +176,16 @@ namespace Pantheon.Client.Board
         private Transform _foes;
         private readonly List<GameObject> _closed = new List<GameObject>();
         private CampaignInfo _story;
+        private PveGroup _boss;
+
+        /// <summary>The boss waiting on the far half while the player plans, with its company. Null takes it away.</summary>
+        public void ShowBoss(PveGroup b)
+        {
+            if (b == null && _boss == null) return;
+            _boss = b;
+            if (_foes != null) { Destroy(_foes.gameObject); _foes = null; }
+            if (b != null) Army(b.Units, u => u.UnitId == b.Boss ? (b.HpPm, b.DamagePm) : (1000, 1000));
+        }
 
         /// <summary>The army to come on the far half, the hexes that can't be used, and who sits this round out. Null takes it all away.</summary>
         public void ShowStory(CampaignInfo c)
@@ -189,17 +199,21 @@ namespace Pantheon.Client.Board
             foreach (var cell in c.Closed)
                 _closed.Add(Tile(_mine, HexLayout.LocalToWorld(cell.x, cell.y) + Vector3.up * 0.02f, HexLayout.Tile * 0.97f, 6, new Color32(110, 14, 8, 255), 215));
             foreach (var kv in _views) if (c.SitsOut.Contains(kv.Key)) kv.Value.Shade(new Color(0.25f, 0.25f, 0.28f, 0.65f)); else kv.Value.Shade(Color.clear);
-            if (same) return;
+            if (!same) Army(c.Foes, u => (c.PowerPm, c.PowerPm));
+        }
+
+        private void Army(List<PveUnit> foes, System.Func<PveUnit, (int hp, int damage)> power)
+        {
             _foes = new GameObject("Foes").transform;
             _foes.SetParent(transform, false);
             _foes.localRotation = Quaternion.Euler(0, 180f, 0); // their half is ours turned around
             _foes.gameObject.SetActive(UnitsRoot.gameObject.activeSelf);
-            foreach (var u in c.Foes)
+            foreach (var u in foes)
             {
                 if (!_data.HasUnit(u.UnitId)) continue;
                 var view = UnitModels.Create(_data, u.UnitId, u.Star, _foes);
                 view.Team = 1;
-                view.PowerPm = c.PowerPm;
+                (view.HpPm, view.PowerPm) = power(u);
                 if (u.Items.Count > 0) view.SetItems(u.Items.ConvertAll(i => i.Id));
                 view.MakePickable();
                 view.transform.localPosition = HexLayout.LocalToWorld(u.Col, u.Row);

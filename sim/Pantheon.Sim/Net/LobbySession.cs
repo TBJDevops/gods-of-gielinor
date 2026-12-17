@@ -10,8 +10,8 @@ namespace Pantheon.Sim.Net
     {
         public int Seats = 8;
         public int PatronPickMs = 20000;
-        public int PlanningMs = 30000;
-        public int Stage1PlanningMs = 20000;
+        public int PlanningMs = 60000;
+        public int Stage1PlanningMs = 40000;
         /// <summary>Extra time after the longest combat's playback before the next planning phase.</summary>
         public int CombatGraceMs = 2000;
         /// <summary>Playback speed the server assumes when timing the combat phase (50 = real time at 20 ticks/s).</summary>
@@ -27,9 +27,11 @@ namespace Pantheon.Sim.Net
         public bool CosmeticsLocked = false;
         /// <summary>Extra planning time in a round that offers a favor.</summary>
         public int FavorMs = 10000;
-        /// <summary>Grand Exchange: time for a group with a human in it, and for a group of bots only (long enough to watch).</summary>
-        public int ExchangeTurnMs = 7000;
-        public int ExchangeBotTurnMs = 1200;
+        /// <summary>Grand Exchange: time for a group with a human in it.</summary>
+        public int ExchangeTurnMs = 14000;
+        /// <summary>A bot makes its choice between these two times, so it can be followed; a group of bots is done when the slowest is.</summary>
+        public int ExchangeBotMinMs = 2500;
+        public int ExchangeBotTurnMs = 5500;
     }
 
     /// <summary>
@@ -65,6 +67,8 @@ namespace Pantheon.Sim.Net
             public long DecideBy;
             /// <summary>Fights sent on request in this round.</summary>
             public int FightsSent;
+            /// <summary>Grand Exchange: when a bot in this seat makes its choice.</summary>
+            public long PicksAt;
         }
 
         public string Id { get; }
@@ -274,6 +278,7 @@ namespace Pantheon.Sim.Net
             // Loops so that a bots-only lobby (all humans gone or eliminated) runs to the end at once.
             for (int guard = 0; guard < 1000 && Started && !IsFinished; guard++)
             {
+                if (Phase == SessionPhases.Exchange && BotPicks(nowMs)) continue;
                 if (nowMs < _deadline && !EveryoneIsDone(nowMs)) return;
 
                 switch (Phase)
@@ -293,7 +298,11 @@ namespace Pantheon.Sim.Net
                             Broadcast(ServerMessages.Phase(Phase, Game, 0));
                             Broadcast(ServerMessages.GameOver(Game, NameOf));
                         }
-                        else if (!BeginExchange(nowMs)) BeginPlanning(nowMs);
+                        else
+                        {
+                            Game.NextRound(); // only now: the fresh shop belongs to the planning phase
+                            if (!BeginExchange(nowMs)) BeginPlanning(nowMs);
+                        }
                         break;
                     case SessionPhases.Exchange:
                         EndExchangeTurn(nowMs);
@@ -319,7 +328,7 @@ namespace Pantheon.Sim.Net
         private void EndPlanning(long nowMs)
         {
             foreach (var s in CoveredSeats) s.Bot!.Plan(Game); // as late as possible: the human may have come back
-            var record = Game.EndPlanning();
+            var record = Game.Fight();
             _lastRound = record;
             foreach (var s in _seats)
                 if (s.Stayed == null && Game.Players[s.Id].Placement > 0)
@@ -369,8 +378,8 @@ namespace Pantheon.Sim.Net
         private ActionError Planning(Func<ActionError> action) =>
             Phase == SessionPhases.Planning ? action() : ActionError.WrongPhase;
 
-        /// <summary>The shop and the bench also work while a fight is shown. The game has moved on by then, so this is already
-        /// the next round's shop; Game.BoardLocked keeps the fielded units out of it.</summary>
+        /// <summary>The shop and the bench also work while a fight is shown: it is still this round's shop, the next one comes when
+        /// planning begins. Game.BoardLocked keeps the fielded units out of it.</summary>
         private ActionError Shopping(Func<ActionError> action) =>
             Phase == SessionPhases.Planning || Phase == SessionPhases.Combat ? action() : ActionError.WrongPhase;
 

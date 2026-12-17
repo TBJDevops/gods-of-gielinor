@@ -555,7 +555,8 @@ namespace Pantheon.Client
             bag.Cancel();
             yield return Screen("late_bag_tip", () => _client.Ui.Tip.Show(bag.Root, UI.ItemCard.Build(_client.Ui, data.Items.Get("shark"))));
             _client.Ui.Tip.Hide();
-            yield return Screen("late_loot", () => hud.ShowLoot(3, "goblin", new List<string> { "shark", "bow_string" }));
+            yield return Screen("late_loot", () => hud.ShowLoot(3, new List<string> { "goblin" }, new List<string> { "shark", "bow_string" }));
+            yield return Screen("late_loot_boss", () => hud.ShowLoot(14, new List<string> { "goblin" }, new List<string> { "shark", "bow_string" }, slain: true, choice: true));
             yield return Screen("late_unit", () => hud.ClickUnit(_client.Board.ViewOf(1)));
             hud.ClickUnit(null);
             foreach (var tier in new[] { "coin_pouch small_but_quick front_line", "drill_mage second_wind prayer_group", "god_symbol wrath elite_guard" })

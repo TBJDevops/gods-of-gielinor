@@ -84,7 +84,7 @@ The domain `godsofgielinor.com` is at Cloudflare (bought 2026-12-16).
    |---|---|
    | `PORT` | `5200` |
    | `RAILWAY_DOCKERFILE_PATH` | `deploy/Dockerfile` |
-   | `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` | `2700` (running games end in peace) |
+   | `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` | `3600` (running games end in peace) |
    | `Host__PlatformUrl` | `http://platform.railway.internal:5101` |
    | `Host__Key` | the same text as `Platform__HostKey`: `${{platform.Platform__HostKey}}` |
    | `Host__AddressHeader` | `X-Real-IP` |

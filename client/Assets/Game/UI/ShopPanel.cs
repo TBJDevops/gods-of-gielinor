@@ -40,11 +40,15 @@ namespace Pantheon.Client.UI
             _level = Skin.Text(line, "", Skin.Body, Skin.Orange, "b12");
             _xpText = Skin.Text(line, "", Skin.Body, Skin.White);
             _xp = Skin.Bar(top, 12, new Color(0.15f, 0.7f, 0.15f));
-            ui.Tip.On(top, LevelTip);
+            ui.Tip.On(top, LevelTip, keep: false);
+            _xp.style.transitionProperty = new System.Collections.Generic.List<StylePropertyName> { "width" };
+            _xp.style.transitionDuration = new System.Collections.Generic.List<TimeValue> { new TimeValue(300, TimeUnit.Millisecond) };
             _buyXp = Priced(left, "Buy XP", () => OnBuyXp?.Invoke(), 182, out _xpCost);
-            ui.Tip.On(_buyXp, LevelTip);
+            Key(_buyXp, "F");
+            ui.Tip.On(_buyXp, LevelTip, keep: false);
             var shop = Skin.Row(left);
             _reroll = Priced(shop, "Reroll", () => OnReroll?.Invoke(), 136, out _rerollCost);
+            Key(_reroll, "D");
             ui.TipText(_reroll, "Reroll", () => ui.Guide.Tip("reroll") + (ui.State?.FreeRerolls > 0 ? $" You have {ui.State.FreeRerolls} free." : ""));
             _lock = Skin.Button(shop, "", () => OnLock?.Invoke(), 42, 42);
             _lock.style.marginTop = _lock.style.marginBottom = _lock.style.marginRight = 0;
@@ -66,12 +70,12 @@ namespace Pantheon.Client.UI
             _pay = Skin.Text(gold, "", Skin.Body, Skin.Grey);
             _pay.style.marginLeft = 4;
             _streak = Skin.Text(purse, "", Skin.Body, Skin.Green);
-            ui.Tip.On(purse, GoldTip);
+            ui.Tip.On(purse, GoldTip, keep: false);
             var facts = Skin.Row(right, Justify.SpaceBetween);
             var health = Skin.Row(facts);
             Skin.Icon(health, Osrs.OsrsFiles.Crisp("ui.skill.hitpoints"), 28);
             _hp = Skin.Text(health, "", Skin.Body, Skin.White, "b12");
-            ui.Tip.On(health, () => Told(ui.Campaign != null ? "Lives" : "Health", ui.Guide.Tip(ui.Campaign != null ? "lives" : "health")));
+            ui.Tip.On(health, () => Told(ui.Campaign != null ? "Lives" : "Health", ui.Guide.Tip(ui.Campaign != null ? "lives" : "health")), keep: false);
             var units = Skin.Row(facts);
             Skin.Icon(units, Glyphs.Icon("hex", new Color(0.75f, 0.68f, 0.5f)), 24).style.marginRight = 3;
             _units = Skin.Text(units, "", Skin.Body, Skin.White, "b12");
@@ -86,6 +90,18 @@ namespace Pantheon.Client.UI
             _sell.style.unityTextAlign = TextAnchor.MiddleCenter;
             _sell.style.backgroundColor = new Color(0.2f, 0.05f, 0.03f, 0.92f);
             _sell.style.display = DisplayStyle.None;
+        }
+
+        /// <summary>The key that does the same, on the corner of a button.</summary>
+        private static void Key(VisualElement b, string key)
+        {
+            if (Application.isMobilePlatform) return;
+            var e = Skin.Row(b, Justify.Center);
+            Skin.Abs(e, top: -5, left: -5);
+            e.style.width = e.style.height = 20;
+            e.style.backgroundColor = new Color(0.1f, 0.08f, 0.06f);
+            Skin.Border(e, 1, new Color(0.5f, 0.43f, 0.32f));
+            Skin.Text(e, key, Skin.Small, Skin.White);
         }
 
         private static VisualElement Told(string title, string text)
@@ -188,6 +204,7 @@ namespace Pantheon.Client.UI
         public void Render(ClientState s, ClientState before = null)
         {
             var told = before ?? s;
+            Changes(s, told);
             _level.text = "Level " + s.Level;
             _xpText.text = s.XpToNext > 0 ? $"{s.Xp}/{s.XpToNext}" : "max";
             _xp.style.width = Length.Percent(s.XpToNext > 0 ? Mathf.Clamp(100f * s.Xp / s.XpToNext, 0, 100) : 100);
@@ -226,7 +243,38 @@ namespace Pantheon.Client.UI
                 Skin.Text(shut, "Fight with what you have", Skin.Body, Skin.Grey);
                 return;
             }
+            Deal(s);
             for (int i = 0; i < s.Shop.Count; i++) Card(s, i);
+        }
+
+        private int _hadGold = -1, _hadHp, _hadLevel;
+        private string[] _dealt = new string[0];
+        private float _dealtAt = -9;
+
+        /// <summary>A new game: nothing has changed yet.</summary>
+        public void Forget() { _hadGold = -1; _dealt = new string[0]; }
+
+        /// <summary>Shows what came and went: gold, health, a level.</summary>
+        private void Changes(ClientState s, ClientState told)
+        {
+            if (_hadGold >= 0)
+            {
+                int gold = s.Gold - _hadGold, hp = told.Hp - _hadHp;
+                if (gold != 0) { Motion.Float(_gold, gold > 0 ? "+" + gold : gold.ToString(), gold > 0 ? Skin.Yellow : Skin.Grey); Motion.Punch(_gold, 1.25f); }
+                if (hp < 0) { Motion.Float(_hp, hp.ToString(), Skin.Red); Motion.Deny(_hp, Skin.White); }
+                if (s.Level > _hadLevel) { Motion.Punch(_level, 1.6f, 0.6f); Motion.Flash(_level.parent.parent, new Color(1f, 0.85f, 0.3f, 0.6f), 1f); }
+            }
+            _hadGold = s.Gold;
+            _hadHp = told.Hp;
+            _hadLevel = s.Level;
+        }
+
+        /// <summary>New cards are dealt one after the other; buying one leaves the others in peace.</summary>
+        private void Deal(ClientState s)
+        {
+            for (int i = 0; i < s.Shop.Count; i++)
+                if (s.Shop[i] != null && (i >= _dealt.Length || _dealt[i] != s.Shop[i])) { _dealtAt = Time.unscaledTime; break; }
+            _dealt = s.Shop.ToArray();
         }
 
         private void Card(ClientState s, int slot)
@@ -245,7 +293,7 @@ namespace Pantheon.Client.UI
             }
             var def = _ui.Data.Unit(id);
             bool affordable = s.Gold >= def.Cost;
-            var card = Skin.Button(_cards, "", () => OnBuy?.Invoke(slot), CardW, CardH,
+            var card = Skin.Button(_cards, "", () => { if (!affordable) Motion.Deny(_gold, Skin.Yellow); OnBuy?.Invoke(slot); }, CardW, CardH,
                 art: Skin.Card(Look.UnitColor(_ui.Data, id), Look.CostColor(def.Cost), CardW, CardH, 34));
             card.style.marginTop = card.style.marginBottom = 0;
             card.style.marginLeft = card.style.marginRight = 3;
@@ -253,7 +301,7 @@ namespace Pantheon.Client.UI
             // Not disabled when too dear: its card must still explain it.
             int one = s.Units.Count(u => u.UnitId == id && u.Star == 1), two = s.Units.Count(u => u.UnitId == id && u.Star == 2);
             bool owned = s.Units.Any(u => u.UnitId == id);
-            if (!affordable) card.style.opacity = owned ? 0.75f : 0.55f;
+            Motion.Appear(card, 0, 46, 0.22f, _dealtAt + slot * 0.045f - Time.unscaledTime, affordable ? 1f : owned ? 0.75f : 0.55f);
             if (s.ShopLocked) Skin.Abs(Skin.Icon(card, Glyphs.Icon("lock", Ui.Gold), 22), left: 9, bottom: owned ? 56 : 38);
             _ui.Tip.On(card, () => UnitCard.Build(_ui, def, 1));
             Draggable(card, slot, id, def.Name);

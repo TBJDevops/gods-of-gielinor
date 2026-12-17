@@ -41,20 +41,7 @@ namespace Pantheon.Client.UI
             float inset = size >= 40 ? 3 : 1, inside = size - 2 * inset - (size >= 60 ? 6 : 4);
             Skin.Abs(Icon(ui, e, id, inside), top: inset, left: inset);
             parent?.Add(e);
-            if (card && item != null)
-            {
-                ui.Tip.On(e, () => ItemCard.Build(ui, item));
-                // The right button, or a finger that stays for a moment.
-                IVisualElementScheduledItem held = null;
-                e.RegisterCallback<PointerDownEvent>(d =>
-                {
-                    if (d.button == 1) { ui.Inspect?.Invoke(id); d.StopPropagation(); }
-                    else if (d.pointerType == UnityEngine.UIElements.PointerType.touch) held = e.schedule.Execute(() => ui.Inspect?.Invoke(id)).StartingIn(550);
-                });
-                e.RegisterCallback<PointerMoveEvent>(d => { if (d.deltaPosition.sqrMagnitude > 9) held?.Pause(); });
-                e.RegisterCallback<PointerUpEvent>(_ => held?.Pause());
-                e.RegisterCallback<PointerLeaveEvent>(_ => held?.Pause());
-            }
+            if (card && item != null) ui.Tip.On(e, () => ItemCard.Build(ui, item));
             return e;
         }
 
@@ -104,7 +91,7 @@ namespace Pantheon.Client.UI
                 {
                     var part = ui.Data.Items.Find(item.Recipe[i]);
                     if (i == 1) Skin.Text(made, "+", Skin.Body, Skin.Grey).style.marginRight = 4;
-                    var tile = ItemTile.Build(ui, made, part.Id, 34, card: false);
+                    var tile = ItemTile.Build(ui, made, part.Id, 34);
                     tile.style.marginBottom = 0;
                     if (click != null) tile.RegisterCallback<ClickEvent>(_ => click(part.Id));
                     Skin.OneLine(Skin.Text(made, part.Name, Skin.Body, Skin.White, "p11"));
@@ -119,7 +106,6 @@ namespace Pantheon.Client.UI
             }
             if (item.GoodOn.Count > 0) Skin.Text(card, "Good on: " + string.Join(", ", item.GoodOn), Skin.Body, Skin.Cyan).style.marginTop = 6;
             if (item.Kind == ItemKind.Component && recipes) Recipes(ui, card, item, click);
-            if (click == null && recipes && ui.Inspect != null && ui.State != null) Skin.Text(card, "Right-click to keep this open", Skin.Body, Skin.Grey).style.marginTop = 6;
             return card;
         }
 
@@ -165,11 +151,9 @@ namespace Pantheon.Client.UI
                 Skin.Text(row, "=", Skin.Body, Skin.Grey).style.marginRight = 4;
                 ItemTile.Build(ui, row, made.Id, 34, card: false).style.marginBottom = 0;
                 Skin.OneLine(Skin.Text(row, made.Name, Skin.Body, have ? Skin.Yellow : Skin.White, have ? "b12" : "p11"));
-                if (click == null) continue;
-                row.pickingMode = PickingMode.Position;
-                row.RegisterCallback<ClickEvent>(_ => click(made.Id));
-                row.RegisterCallback<PointerEnterEvent>(_ => row.style.backgroundColor = new Color(1f, 1f, 1f, 0.08f));
-                row.RegisterCallback<PointerLeaveEvent>(_ => row.style.backgroundColor = StyleKeyword.Null);
+                Skin.Lit(row);
+                ui.Tip.On(row, () => Build(ui, made));
+                if (click != null) row.RegisterCallback<ClickEvent>(_ => click(made.Id));
             }
         }
     }

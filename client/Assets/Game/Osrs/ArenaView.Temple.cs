@@ -21,12 +21,16 @@ namespace Pantheon.Client.Osrs
             merged.Grid(-27f, 27f, -14f, 27f, 0.15f, (x, z) => LavaY + 0.12f * (Noise(x * 0.5f, z * 0.5f) - 0.5f), Lava, kind: 1, keep: (x, z) => Edge(x, z) < 0.6f);
             merged.Grid(-10.2f, 10.2f, -10.4f, 15.2f, 0.1f, Top, Stone, kind: 0, keep: (x, z) => Edge(x, z) > -0.45f);
 
+            var k = new Kit(id, root.transform) { Edge = Edge, Deep = LavaY };
+            k.Surround(Round.Lava);
+
             void Put(string piece, float x, float y, float z, float turn = 0, float scale = 1f, float tint = 1f, bool glows = false)
             {
                 var m = OsrsFiles.Model("piece." + piece);
                 if (m == null) return;
                 var rot = Quaternion.Euler(0, turn, 0);
                 var at = new Vector3(x, y, z);
+                k.Alive(piece, m, at, scale);
                 if (m.Clips.TryGetValue("idle", out var c) && c.Count > 1) // it moves: flames
                 {
                     var body = OsrsBody.Create(m, root.transform);
@@ -70,6 +74,7 @@ namespace Pantheon.Client.Osrs
                 Put("rubble", side * 12.9f, LavaY - 0.15f, -6f, side * 60, 0.9f);
             }
             merged.Make(root.transform, Rect.MinMaxRect(-15f, -11f, 15f, 15f), 10f);
+            k.Finish(Rect.MinMaxRect(-15f, -11f, 15f, 15f), 10f);
             return root;
         }
 

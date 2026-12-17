@@ -82,6 +82,10 @@ namespace Pantheon.Client.Net
         public List<NetPlayer> Outgoing { get; private set; } = new List<NetPlayer>();
         public List<NetPlayer> Blocked { get; private set; } = new List<NetPlayer>();
         public SocialParty Party { get; private set; }
+        /// <summary>When the server will be updated, and from when on no game starts before that; null = nothing is planned. Kept while
+        /// the connection is away: the next welcome says whether it is over.</summary>
+        public DateTime? UpdateAt { get; private set; }
+        public DateTime? ClosesAt { get; private set; }
         public List<PartyInvite> Invites { get; } = new List<PartyInvite>();
 
         private readonly Dictionary<string, List<ChatLine>> _lines = new Dictionary<string, List<ChatLine>>();
@@ -194,11 +198,13 @@ namespace Pantheon.Client.Net
                     Connected = true;
                     Online = Fields.Number(m, "online");
                     TakeYou(m);
+                    TakeUpdate(m);
                     _lines.Remove(ChatChannels.Global);
                     foreach (var l in Fields.List(m, "chat")) Add(ReadLine(l), false);
                     Spoke?.Invoke(ChatChannels.Global);
                     return true;
                 case "you": TakeYou(m); return true;
+                case "update": TakeUpdate(m); return true;
                 case "friends":
                     Friends = new List<SocialFriend>();
                     foreach (var f in Fields.List(m, "friends")) Friends.Add(ReadFriend(f));
@@ -250,6 +256,13 @@ namespace Pantheon.Client.Net
                 case "error": Refused?.Invoke(Fields.Text(m, "code") ?? "", Fields.Text(m, "about") ?? ""); return false;
                 default: return false;
             }
+        }
+
+        private void TakeUpdate(Dictionary<string, object> m)
+        {
+            var u = Fields.Obj(m, "update");
+            UpdateAt = u == null ? (DateTime?)null : DateTime.UtcNow.AddMilliseconds(Fields.Number(u, "in_ms"));
+            ClosesAt = u == null ? (DateTime?)null : DateTime.UtcNow.AddMilliseconds(Fields.Number(u, "open_ms"));
         }
 
         private void TakeYou(Dictionary<string, object> m)

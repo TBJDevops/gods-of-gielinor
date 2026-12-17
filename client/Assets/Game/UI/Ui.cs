@@ -32,8 +32,6 @@ namespace Pantheon.Client.UI
         public bool InMatch;
         /// <summary>Shows a short message.</summary>
         public System.Action<string> Say;
-        /// <summary>A right click on an item: keep its card open.</summary>
-        public System.Action<string> Inspect;
         public readonly Settings Settings;
         public readonly GuideText Guide;
         public Tooltip Tip;
@@ -224,6 +222,6 @@ namespace Pantheon.Client.UI
             if (title != null) Skin.Text(box, title, Skin.Body, Skin.Orange, "b12");
             Skin.Paragraph(box, text(), Skin.White);
             return box;
-        });
+        }, keep: false);
     }
 }

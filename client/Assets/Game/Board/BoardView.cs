@@ -338,8 +338,14 @@ namespace Pantheon.Client.Board
                 if ((IsOverUi == null || !IsOverUi(mouse)) && Physics.Raycast(cam.ScreenPointToRay(mouse), out var hit, 100f))
                     view = hit.collider.GetComponentInParent<UnitView>();
                 if (view != _hovered) { _hovered = view; OnHover?.Invoke(view); }
+                if (Input.GetMouseButtonDown(1) && (IsOverUi == null || !IsOverUi(mouse))) { OnClick?.Invoke(view); return; } // its card, also where the left button picks it up
                 if (!Input.GetMouseButtonDown(0) || IsOverUi != null && IsOverUi(mouse)) return;
-                if (!Interactive || view == null || view.OwnedId < 0) { OnClick?.Invoke(view); return; }
+                if (!Interactive || view == null || view.OwnedId < 0)
+                {
+                    OnClick?.Invoke(view);
+                    if (view == null) BoardLife.Poke(cam, mouse); // fires flare, water splashes, the crowd waves
+                    return;
+                }
                 _dragging = view;
                 _dragStart = view.transform.localPosition;
                 _pressed = mouse;

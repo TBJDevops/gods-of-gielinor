@@ -80,9 +80,11 @@ public sealed class SocialHub : BackgroundService
     public event Action? Revoked;
 
     private readonly ReleaseWatch _releases;
+    private readonly UpdatePlan _update;
 
-    public SocialHub(PlatformOptions options, Store store, Matchmaker matchmaker, IMatchAllocator allocator, ReleaseWatch releases, TimeProvider time, ILogger<SocialHub> log)
+    public SocialHub(PlatformOptions options, Store store, Matchmaker matchmaker, IMatchAllocator allocator, ReleaseWatch releases, UpdatePlan update, TimeProvider time, ILogger<SocialHub> log)
     {
+        _update = update;
         _releases = releases;
         _options = options;
         _store = store;
@@ -218,7 +220,7 @@ public sealed class SocialHub : BackgroundService
             Tell(c, new
             {
                 type = "welcome", you = card, registered, admin = s.Admin,
-                online = _sessions.Values.Count(o => o.Connections.Count > 0),
+                online = _sessions.Values.Count(o => o.Connections.Count > 0), update = _update.Message,
                 chat = _said.Where(m => m.Channel == Global && !s.Blocked.Contains(m.From)).TakeLast(RememberedChat).Select(Line),
             });
             Tell(c, FriendsMessage(relations));
@@ -585,6 +587,19 @@ public sealed class SocialHub : BackgroundService
     /// <summary>Admins are account ids and not names: a name is free again when its owner takes another one.</summary>
     private bool IsAdmin(string account, bool registered) => registered && _options.Admins.Contains(account);
 
+    private static string Minutes(int n) => n == 1 ? "1 minute" : n + " minutes";
+
+    /// <summary>The countdown for the games that know it, and a line in the chat for all.</summary>
+    private void TellUpdate(string text)
+    {
+        lock (_lock)
+            foreach (var s in _sessions.Values)
+            {
+                Tell(s, new { type = "update", update = _update.Message });
+                Tell(s, new { type = "notice", text });
+            }
+    }
+
     /// <summary>Commands for the accounts in Platform__Admins, typed into the chat. They work in every channel.</summary>
     private void Command(Connection c, string text)
     {
@@ -622,8 +637,21 @@ public sealed class SocialHub : BackgroundService
             case "/announce" when text.Length > 10: lock (_lock) foreach (var s in _sessions.Values) Tell(s, new { type = "notice", text = Censor(text[10..].Trim()) }); break;
             case "/drain": _allocator.Draining = true; Answer($"No new matches. {_allocator.Running} are running"); break;
             case "/resume": _allocator.Draining = false; Answer("New matches start again"); break;
-            case "/status": Answer($"{OnlineCount} online, {_matchmaker.Queued} searching, {_allocator.Running} matches{(_allocator.Draining ? ", draining" : "")}"); break;
-            case "/help": Answer("/mute MINUTES NAME, /ban HOURS NAME (0 lifts it), /reports, /close NUMBER or all, /announce TEXT, /drain, /resume, /status"); break;
+            case "/update" when parts.Length == 2 && parts[1] == "off":
+                if (_update.Left == null) { Answer("No update is planned"); break; }
+                _update.Cancel();
+                TellUpdate("The server update is called off");
+                break;
+            case "/update" when parts.Length == 2 && int.TryParse(parts[1], out int minutes) && minutes is >= 1 and <= UpdatePlan.MaxMinutes:
+            {
+                _update.Set(TimeSpan.FromMinutes(minutes));
+                TellUpdate($"The server is updated in {Minutes(minutes)}. Games that are running are played to the end");
+                Answer(_update.Closed ? $"No new games from now on: one takes up to {Minutes(_options.GameMinutes)}. {_allocator.Running} are running"
+                    : $"New games start for another {Minutes((int)Math.Ceiling(_update.OpenFor!.Value.TotalMinutes))}");
+                break;
+            }
+            case "/status": Answer($"{OnlineCount} online, {_matchmaker.Queued} searching, {_allocator.Running} matches{(_allocator.Draining ? ", draining" : "")}{(_update.Left is { } left ? $", update in {Minutes((int)Math.Ceiling(left.TotalMinutes))}" : "")}{(_update.Closed ? ", no new games" : "")}"); break;
+            case "/help": Answer("/mute MINUTES NAME, /ban HOURS NAME (0 lifts it), /reports, /close NUMBER or all, /announce TEXT, /update MINUTES or off, /drain, /resume, /status"); break;
             default: throw new ApiError(400, "unknown_command");
         }
         _log.LogInformation("admin {Account} used {Command}", c.Session.Id, parts[0]);

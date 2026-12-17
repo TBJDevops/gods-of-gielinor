@@ -23,6 +23,8 @@ namespace Pantheon.Client.UI
             Hide();
         }
 
+        private (int, int, string) _last;
+
         public void Hide() => Root.style.display = DisplayStyle.None;
 
         public void Show(int seat, int foe)
@@ -36,6 +38,11 @@ namespace Pantheon.Client.UI
             vs.style.marginLeft = vs.style.marginRight = 14;
             Side(s, b, true);
             Root.style.display = DisplayStyle.Flex;
+            if (_last == (seat, foe, s.Round)) return;
+            _last = (seat, foe, s.Round);
+            Motion.Appear(Root.ElementAt(0), -90, 0, 0.35f);
+            Motion.Appear(Root.ElementAt(2), 90, 0, 0.35f);
+            Motion.Punch(vs, 2.2f, 0.45f);
         }
 
         private void Side(ClientState s, PlayerInfo p, bool foe)

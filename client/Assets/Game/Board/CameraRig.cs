@@ -45,13 +45,34 @@ namespace Pantheon.Client.Board
             colour.postExposure.Override(0.25f);
             colour.contrast.Override(14f);
             colour.saturation.Override(14f);
-            var vignette = profile.Add<Vignette>(true);
+            var vignette = _vignette = profile.Add<Vignette>(true);
             vignette.intensity.Override(0.24f);
             vignette.smoothness.Override(0.5f);
             var volume = new GameObject("Finish").AddComponent<Volume>();
             volume.isGlobal = true;
             volume.profile = profile;
             Place();
+        }
+
+        private Vignette _vignette;
+        private Color _tint;
+        private float _tinted;
+
+        /// <summary>The edges of the screen glow in a colour for a moment: a fight won or lost.</summary>
+        public static void Tint(Color c)
+        {
+            if (_it == null) return;
+            _it._tint = c;
+            _it._tinted = 1;
+        }
+
+        private void Edges()
+        {
+            if (_tinted <= 0) return;
+            _tinted = Mathf.Max(0, _tinted - Time.deltaTime / 1.6f);
+            float k = _tinted * _tinted;
+            _vignette.color.Override(Color.Lerp(Color.black, _tint, Mathf.Min(1, k * 1.6f)));
+            _vignette.intensity.Override(0.24f + 0.2f * k);
         }
 
         public static void SetFighting(bool on)
@@ -83,6 +104,7 @@ namespace Pantheon.Client.Board
 
         private void LateUpdate()
         {
+            Edges();
             float wheel = Input.mouseScrollDelta.y;
             if (wheel != 0 && (IsOverUi == null || !IsOverUi(Input.mousePosition))) _wanted = Mathf.Clamp(_wanted - wheel * 0.06f, Near, Far);
             if (Input.touchCount == 2)

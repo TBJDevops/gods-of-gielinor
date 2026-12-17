@@ -101,8 +101,8 @@ namespace Pantheon.Client.Osrs
                 k.Pair("brazier", 10.1f, 0.45f, z, 0, 1.1f);
                 k.Lamp2(9.9f, 2.2f, z, BoardLights.Fire, 1.5f, 4f);
             }
-            k.Put("stall_desert", -12.6f, 0.4f, 0.4f, -80, 1.1f); k.Put("barrel", 12.4f, 0.4f, 1.6f, 0, 1.1f); k.Put("barrel", 13.2f, 0.4f, 0.9f, 40, 1f);
-            k.Put("cactus", 14.2f, 0.5f, 5.5f, 20, 1.2f); k.Put("cactus", -14.4f, 0.5f, -3.5f, 200, 1.1f); k.Put("cactus", 13.4f, 0.4f, -4.4f, 90, 0.8f);
+            k.Put("barrel", 11.6f, 0.2f, -8.4f, 0, 1.1f); k.Put("barrel", -14f, 0.2f, 8.6f, 40, 1f);
+            k.Put("cactus", 15.2f, 0.3f, 7.4f, 20, 1.2f); k.Put("cactus", -14.2f, 0.3f, -7f, 200, 1.1f); k.Put("cactus", 14.4f, 0.3f, -6.8f, 90, 0.9f);
             k.Finish();
         }
 

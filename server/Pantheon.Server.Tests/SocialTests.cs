@@ -405,6 +405,37 @@ public class SocialTests
     }
 
     [Fact]
+    public async Task An_admin_plans_an_update_and_every_game_counts_down()
+    {
+        PlatformOptions options = null!;
+        await using var platform = await Platform(o => options = o);
+        using var ann = await Join(platform, "Ann");
+        using var mod = await Join(platform, "Mod Ash");
+        options.Admins.Add(mod.Id);
+        Assert.Null(ann.Social.UpdateAt);
+
+        ann.Social.Say(ChatChannels.Global, "/update 30"); // not everybody's business
+        await Until(() => ann.Refused.Contains("unknown_command"), "refused", ann, mod);
+        foreach (var wrong in new[] { "/update", "/update 0", "/update -5", "/update 99999", "/update soon" }) mod.Social.Say(ChatChannels.Global, wrong);
+        await Until(() => mod.Refused.Count(r => r == "unknown_command") == 5, "nonsense is refused", ann, mod);
+        Assert.Null(ann.Social.UpdateAt);
+
+        mod.Social.Say(ChatChannels.Global, "/update 60");
+        await Until(() => ann.Social.UpdateAt != null && ann.Social.Lines("global").Any(l => l.Text.Contains("60 minutes")), "Ann sees it", ann, mod);
+        Assert.InRange((ann.Social.UpdateAt!.Value - DateTime.UtcNow).TotalMinutes, 59, 60);
+        Assert.InRange((ann.Social.ClosesAt!.Value - DateTime.UtcNow).TotalMinutes, 14, 15);
+        using var late = await Join(platform, "Late"); // whoever comes later sees it too
+        Assert.NotNull(late.Social.UpdateAt);
+
+        mod.Social.Say(ChatChannels.Global, "/update 30");
+        await Until(() => ann.Social.ClosesAt < DateTime.UtcNow, "too late for a game", ann, mod);
+        Assert.Equal("maintenance", (await ann.Client.FindMatch(_ => { }, After(10))).Error);
+
+        mod.Social.Say(ChatChannels.Global, "/update off");
+        await Until(() => ann.Social.UpdateAt == null && late.Social.UpdateAt == null, "called off", ann, mod, late);
+    }
+
+    [Fact]
     public async Task Shouting_is_slowed_down_and_broken_messages_end_nothing()
     {
         await using var platform = await Platform();
@@ -481,7 +512,7 @@ public class SocialTests
         var clock = new TestClock();
         var store = Setup.NewStore(dir, clock);
         var allocator = new Allocator();
-        var queue = new Matchmaker(new PlatformOptions { QueueWaitMs = 30000 }, store, allocator, new PlatformKeys(new byte[32]), clock, NullLogger<Matchmaker>.Instance);
+        var queue = new Matchmaker(new PlatformOptions { QueueWaitMs = 30000 }, store, allocator, new PlatformKeys(new byte[32]), new UpdatePlan(new PlatformOptions(), clock), clock, NullLogger<Matchmaker>.Instance);
         string New(string name) => store.CreateGuest(name).AccountId;
 
         var strong = Enumerable.Range(0, 7).Select(i => New("Strong" + i)).ToList();

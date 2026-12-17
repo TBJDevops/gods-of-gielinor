@@ -58,12 +58,13 @@ namespace Pantheon.Client.UI
         private Label _hintText;
         private VisualElement _detail;   // the unit or player kept open in the corner
         private Func<VisualElement> _detailContent;
-        private bool _pinned;
         private float _detailAge;
         private Dialog _dialog;          // the window on top, if any
         private Dialog _offer;           // a choice the game is waiting for, under other windows
         private ProfileScreen _profileScreen;
         private GuideScreen _guideScreen;
+        private UpdateTimer _update;
+        public UpdateTimer Updates => _update;
         private Label _toast, _banner;
         private float _toastUntil, _bannerUntil;
         private bool _over;
@@ -109,6 +110,8 @@ namespace Pantheon.Client.UI
             BuildGame();
             _game.style.display = DisplayStyle.None;
 
+            _update = new UpdateTimer(ui, _root);
+
             _toast = Skin.Text(_root, "", Skin.Body, Skin.White, "b12");
             Skin.Abs(_toast, top: 124);
             _toast.style.alignSelf = Align.Center;
@@ -125,7 +128,7 @@ namespace Pantheon.Client.UI
             Skin.Pad(_link, 16);
             _link.style.display = DisplayStyle.None;
             ui.Say = text => Toast(text, 4f);
-            _banner = Skin.Text(_root, "", 112, Skin.Yellow, "q8");
+            _banner = Skin.Text(_root, "", 72, Skin.Yellow, "q8");
             Skin.Abs(_banner, top: 640); // below the fight
             _banner.style.alignSelf = Align.Center;
             _banner.style.display = DisplayStyle.None;
@@ -165,7 +168,7 @@ namespace Pantheon.Client.UI
             _right.style.width = 262;
             _side = side;
             _players = new PlayersPanel(_ui, _right) { OnClick = PinPlayer, OnVisit = () => VisitNext(1) };
-            _versus = new VersusBar(_ui, _game) { OnClick = seat => { PlaceDetail(false); Pin(() => PlayerCard.Build(_ui, seat)); } };
+            _versus = new VersusBar(_ui, _game) { OnClick = seat => Pin(() => PlayerCard.Build(_ui, seat), false) };
             _factions = new FactionStrip(_ui, _right);
             _quest = new CampaignPanel(_ui, _right) { OnChange = c => OnChange?.Invoke(c) };
             _fight = new FightPanel(_ui, _right);
@@ -182,7 +185,6 @@ namespace Pantheon.Client.UI
             Skin.Abs(_chatButton, right: 6, bottom: 50);
             _chatButton.style.marginRight = _chatButton.style.marginBottom = 0;
             _bag = new ItemBag(_ui, _game, _game);
-            _ui.Inspect = InspectItem;
             Skin.Abs(_bag.Root, left: 6, bottom: 4);
             _shop.Root.RegisterCallback<GeometryChangedEvent>(_ => Arrange());
             _game.RegisterCallback<GeometryChangedEvent>(_ => Arrange());
@@ -260,9 +262,12 @@ namespace Pantheon.Client.UI
         public void Show(Dialog d)
         {
             _ui.Tip.Hide();
+            _ui.Tip.Drop();
+            bool first = _dialog == null;
             _dialog?.RemoveFromHierarchy();
             _dialog = d;
             _screens.Add(d);
+            if (first) d.Enter();
             if (_menu != null) _menu.style.display = DisplayStyle.None;
         }
 
@@ -270,6 +275,7 @@ namespace Pantheon.Client.UI
         public void Close()
         {
             _ui.Tip.Hide();
+            _ui.Tip.Drop();
             _dialog?.RemoveFromHierarchy();
             _dialog = null;
             if (_menu != null) ShowMenu();
@@ -277,6 +283,7 @@ namespace Pantheon.Client.UI
 
         public void ShowMenu(string message = null)
         {
+            bool arriving = _menu == null;
             CloseAll();
             _story.Clear();
             SetCampaign(null);
@@ -286,6 +293,7 @@ namespace Pantheon.Client.UI
             OnViewBoard?.Invoke(null);
             _message = message;
             BuildMenu();
+            if (arriving) Arrive();
         }
 
         /// <summary>What the player has to get past before the menu; null = signed in, or playing offline.</summary>
@@ -299,6 +307,14 @@ namespace Pantheon.Client.UI
             _dialog = null;
             _menu.RemoveFromHierarchy();
             BuildMenu();
+            Arrive();
+        }
+
+        /// <summary>The menu's buttons come in one after the other.</summary>
+        private void Arrive()
+        {
+            int i = 0;
+            foreach (var b in _menu.Query<Button>().ToList()) Motion.Appear(b, -60, 0, 0.3f, 0.05f + 0.04f * i++);
         }
 
         private void BuildMenu()
@@ -379,6 +395,7 @@ namespace Pantheon.Client.UI
             _offerKey = null;
             _backToOffer.style.display = _loot.style.display = DisplayStyle.None;
             _bag.Forget();
+            _shop.Forget();
             _fight.Show(null, false);
             Unpin();
         }
@@ -532,6 +549,7 @@ namespace Pantheon.Client.UI
             _offer = d;
             _banner.style.display = DisplayStyle.None;
             _screens.Insert(0, d);
+            d.Enter();
             if (_menu != null) _menu.style.display = DisplayStyle.None;
         }
 
@@ -542,6 +560,7 @@ namespace Pantheon.Client.UI
             _backToOffer.style.display = DisplayStyle.None;
             if (_offer == null) return;
             _ui.Tip.Hide();
+            _ui.Tip.Drop();
             _offer.RemoveFromHierarchy();
             _offer = null;
         }
@@ -603,16 +622,16 @@ namespace Pantheon.Client.UI
             _favors.Render(s);
             _bag.Render(s);
             HideForOut();
-            if (_pinned) Detail(_detailContent, true);
+            _ui.Tip.Refresh();
         }
 
         /// <summary>The card of a unit on the board while the pointer is on it. Null hides it, unless a click has pinned it.</summary>
         public void HoverUnit(UnitView unit)
         {
-            if (_pinned || _bag.Dragging) return;
+            if (_ui.Tip.Kept || _bag.Dragging) return;
             if (unit != null) PlaceDetail(OnRight(unit));
             if (unit == null || !_ui.Data.HasUnit(unit.UnitId)) Unpin();
-            else Detail(() => unit == null ? null : UnitCard.Build(_ui, _ui.Data.Unit(unit.UnitId), unit.Star, live: unit), false);
+            else Detail(() => unit == null ? null : UnitCard.Build(_ui, _ui.Data.Unit(unit.UnitId), unit.Star, live: unit));
         }
 
         /// <summary>A click on a unit keeps its card open, so its traits can be pointed at; a click elsewhere closes it.</summary>
@@ -621,8 +640,7 @@ namespace Pantheon.Client.UI
             if (unit == null || !_ui.Data.HasUnit(unit.UnitId)) { Unpin(); return; }
             var def = _ui.Data.Unit(unit.UnitId);
             int star = unit.Star;
-            PlaceDetail(OnRight(unit));
-            Pin(() => UnitCard.Build(_ui, def, star, live: unit != null ? unit : null));
+            Pin(() => UnitCard.Build(_ui, def, star, live: unit != null ? unit : null), OnRight(unit));
         }
 
         /// <summary>Keeps an item's card open with all it can become; a click on one of those shows that.</summary>
@@ -630,8 +648,7 @@ namespace Pantheon.Client.UI
         {
             var item = Explain.FindItem(_ui.Data, id);
             if (item == null || _game.style.display != DisplayStyle.Flex) return;
-            PlaceDetail(false);
-            Pin(() => ItemCard.Build(_ui, item, click: InspectItem));
+            Pin(() => ItemCard.Build(_ui, item), false);
         }
 
         private static bool OnRight(UnitView unit) => Camera.main != null && Camera.main.WorldToScreenPoint(unit.transform.position).x > Screen.width * 0.5f;
@@ -639,14 +656,13 @@ namespace Pantheon.Client.UI
         /// <summary>Keeps a player's card open beside the scoreboard; while planning, their units take the place of the player's own.</summary>
         public void PinPlayer(int seat)
         {
-            PlaceDetail(false);
             var p = _ui.State?.Player(seat);
             if (p != null && p.Alive && _ui.Campaign == null)
             {
                 if (seat == _ui.State.Seat) { if (_visit >= 0) Visit(-1); }
                 else if (seat != _visit) Visit(seat);
             }
-            if (_phase != "combat") Pin(() => PlayerCard.Build(_ui, seat));
+            if (_phase != "combat") Pin(() => PlayerCard.Build(_ui, seat), false);
         }
 
         /// <summary>The player is knocked out and only watches.</summary>
@@ -721,6 +737,7 @@ namespace Pantheon.Client.UI
             if (choice) Skin.Text(_loot, "and an item to choose", Skin.Body, Skin.Yellow, "b12").style.marginTop = 8;
             foreach (var e in _loot.Query().ToList()) e.pickingMode = PickingMode.Ignore;
             _loot.style.display = DisplayStyle.Flex;
+            Motion.Appear(_loot, 0, 24, 0.2f);
             _lootUntil = Time.time + 5f;
 
             void Thing(VisualElement picture, string name)
@@ -728,6 +745,7 @@ namespace Pantheon.Client.UI
                 var col = Skin.Column(row);
                 col.style.alignItems = Align.Center;
                 col.style.width = 200;
+                Motion.Appear(col, 0, 40, 0.3f, 0.15f + 0.14f * row.childCount);
                 picture.style.marginRight = 0;
                 col.Add(picture);
                 Skin.Text(col, name ?? "", Skin.Body, Skin.White, "b12");
@@ -748,34 +766,30 @@ namespace Pantheon.Client.UI
             if (id != null) _ui.Tip.Show(_shop.Root, UnitCard.Build(_ui, _ui.Data.Unit(id), 1));
         }
 
-        private void Pin(Func<VisualElement> content)
+        /// <summary>Keeps a card open, beside the columns at the edges.</summary>
+        private void Pin(Func<VisualElement> content, bool left)
         {
-            _ui.Tip.Hide();
-            Detail(content, true);
+            Unpin();
+            _ui.Tip.KeepAt(content, left ? 246 : -(_right.style.width.value.value + 18));
         }
 
-        private void Detail(Func<VisualElement> content, bool pinned)
+        private void Detail(Func<VisualElement> content)
         {
             var card = content?.Invoke();
             if (card == null) { Unpin(); return; }
-            _pinned = pinned;
             _detailContent = content;
             _detailAge = 0;
             _detail.Clear();
             _detail.Add(card);
+            Skin.Text(_detail, Tooltip.Hint, Skin.Body, Skin.Grey).style.marginTop = 6;
+            foreach (var e in _detail.Query().ToList()) e.pickingMode = PickingMode.Ignore;
+            if (_detail.style.display != DisplayStyle.Flex) Motion.Appear(_detail, 0, 8, 0.12f);
             _detail.style.display = DisplayStyle.Flex;
-            _detail.pickingMode = pinned ? PickingMode.Position : PickingMode.Ignore;
-            if (!pinned) return;
-            var close = Skin.Button(_detail, "", Unpin, 34, 34);
-            Skin.Abs(close, top: -12, left: -12);
-            close.style.alignItems = Align.Center;
-            close.style.justifyContent = Justify.Center;
-            Skin.Icon(close, Glyphs.Icon("close", Skin.Orange), 18);
         }
 
         private void Unpin()
         {
-            _pinned = false;
+            _ui.Tip.Drop();
             _detailContent = null;
             _detail.Clear();
             _detail.style.display = DisplayStyle.None;
@@ -790,6 +804,7 @@ namespace Pantheon.Client.UI
         public void Toast(string text, float seconds = 2.5f)
         {
             if (_over) return; // the final table says it all
+            if (_toast.style.display == DisplayStyle.None || _toast.text != text) Motion.Appear(_toast, 0, -14, 0.16f);
             _toast.text = text;
             _toast.style.top = _hint.style.display == DisplayStyle.Flex ? 210 : 124;
             _toast.style.display = DisplayStyle.Flex;
@@ -810,6 +825,8 @@ namespace Pantheon.Client.UI
             _banner.text = text;
             _banner.style.color = color;
             _banner.style.display = DisplayStyle.Flex;
+            Motion.Appear(_banner, 0, 0, 0.12f);
+            Motion.Punch(_banner, 1.7f, 0.35f);
             _bannerUntil = Time.time + seconds;
         }
 
@@ -818,6 +835,7 @@ namespace Pantheon.Client.UI
             if (_ui == null) return;
             if (_screenSize.x != Screen.width || _screenSize.y != Screen.height) Rescale();
             _round.Tick();
+            _update.Tick();
             PlaceSocial();
             _fight.Tick();
             if (_offer != null) _offer.style.visibility = _story.Busy ? Visibility.Hidden : Visibility.Visible; // first the story
@@ -826,7 +844,7 @@ namespace Pantheon.Client.UI
             if (_toastUntil > 0 && Time.time > _toastUntil) { _toast.style.display = DisplayStyle.None; _toastUntil = 0; }
             if (_bannerUntil > 0 && Time.time > _bannerUntil) { _banner.style.display = DisplayStyle.None; _bannerUntil = 0; }
             // A card on a fighting unit follows its health.
-            if (_detailContent != null && (_detailAge += Time.deltaTime) > 0.25f && !_pinned) Detail(_detailContent, false);
+            if (_detailContent != null && (_detailAge += Time.deltaTime) > 0.25f) Detail(_detailContent);
             if (_story.Busy && _dialog == null)
             {
                 if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)) _story.Next();
@@ -834,16 +852,16 @@ namespace Pantheon.Client.UI
                 return;
             }
             if (!Input.GetKeyDown(KeyCode.Escape)) return;
-            if (_chatOpen && _dialog == null && _menu == null) { OpenChat(false); (_root.focusController?.focusedElement as VisualElement)?.Blur(); return; }
-            if (_dialog != null) _dialog.Back?.Invoke();
-            else if (_pinned) Unpin();
+            if (!_ui.Tip.Kept && _chatOpen && _dialog == null && _menu == null) { OpenChat(false); (_root.focusController?.focusedElement as VisualElement)?.Blur(); return; }
+            if (_ui.Tip.Kept) _ui.Tip.Drop();
+            else if (_dialog != null) _dialog.Back?.Invoke();
             else if (_menu == null) ShowPause();
         }
 
         /// <summary>The quick keys, with what they do, for the settings.</summary>
         public static readonly (string key, string what)[] KeyList =
         {
-            ("D", "Reroll the shop"), ("F", "Buy XP"), ("L", "Lock the shop"), ("Space", "Ready"), ("Enter", "Chat"),
+            ("D", "Reroll the shop"), ("F", "Buy XP"), ("L", "Lock the shop"), ("Space", "Ready"), ("Enter", "Chat"), ("Right click", "Keep a card open and look closer"),
             ("E", "Sell the unit under the pointer"), ("W", "Field or bench the unit under the pointer"), ("Esc", "Close what is open, or show the menu"),
         };
 

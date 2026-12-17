@@ -19,7 +19,7 @@ The same game as on Windows, built by Unity for the web. Accounts, friends and g
 | Size of the interface at first | 100% | 130% on phones and tablets |
 | Chat | Enter | Enter; on phones a Send button, because Enter there only puts the keyboard away |
 | Settings | | no window size; no list of keys on phones |
-| Mouse wheel, right click | | Two fingers zoom; holding a finger on an item for half a second is a right click |
+| Mouse wheel, right click | | Two fingers zoom; holding a finger on a unit, trait or item for half a second is a right click |
 | Saves | a folder of the user | the browser's storage for that page. Clearing it removes chapters left halfway; stars and rewards are with the account on the server |
 
 Rules, protocol and single-player are the same code. A browser can't open a plain TCP port, and doesn't need to: everything is https and WebSockets already.

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Pantheon.Client.State;
 using Pantheon.Client.Units;
@@ -27,9 +28,14 @@ namespace Pantheon.Client.UI
         public static PlayerLook LookOf(Ui ui, ClientState s, PlayerInfo p) =>
             p.Look ?? (p.Seat == s.Seat ? ui.Profile.Look : PlayerLook.For(ui.Data.Cosmetics, p.Seat, p.Name));
 
+        private readonly Dictionary<int, (int hp, int from, float at)> _hp = new Dictionary<int, (int, int, float)>();
+
         public void Render(ClientState s)
         {
             Root.Clear();
+            foreach (var p in s.Players)
+                if (!_hp.TryGetValue(p.Seat, out var h) || p.Hp > h.hp) _hp[p.Seat] = (p.Hp, p.Hp, -9);
+                else if (p.Hp < h.hp) _hp[p.Seat] = (p.Hp, h.hp, Time.unscaledTime);
             foreach (var p in s.Players.OrderByDescending(p => p.Alive).ThenByDescending(p => p.Hp).ThenBy(p => p.Placement))
             {
                 bool you = p.Seat == s.Seat;
@@ -50,7 +56,10 @@ namespace Pantheon.Client.UI
                 if (p.Alive)
                 {
                     var fill = Skin.Bar(mid, 8, p.Hp > 50 ? new Color(0.12f, 0.72f, 0.16f) : p.Hp > 25 ? new Color(0.9f, 0.65f, 0.1f) : new Color(0.85f, 0.15f, 0.1f));
-                    fill.style.width = Length.Percent(Mathf.Clamp(p.Hp, 0, 100));
+                    // Health lost drains away; the panel may be built again meanwhile.
+                    var (now, from, at) = _hp[p.Seat];
+                    Motion.Run(fill, 0.9f, t => fill.style.width = Length.Percent(Mathf.Clamp(Mathf.Lerp(from, now, t * t * (3 - 2 * t)), 0, 100)), at - Time.unscaledTime);
+                    if (Time.unscaledTime - at < 0.8f) Motion.Flash(row, new Color(1f, 0.15f, 0.08f, 0.5f), 0.9f, at - Time.unscaledTime);
                     fill.style.borderTopWidth = 0;
                 }
                 var hp = Skin.Text(row, p.Alive ? p.Hp.ToString() : "#" + p.Placement, Skin.Body, p.Alive ? Skin.White : Skin.Grey, "b12");

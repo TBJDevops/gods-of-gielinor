@@ -195,7 +195,12 @@ namespace Pantheon.Client
             _playback.Init(Data);
             _playback.OnFinished = (winner, yours) =>
             {
-                if (_visit < 0 && winner >= 0) Sound.Play(winner == yours ? "round_won" : "round_lost", 0.5f);
+                if (_visit < 0 && winner >= 0)
+                {
+                    Sound.Play(winner == yours ? "round_won" : "round_lost", 0.5f);
+                    Osrs.BoardLife.Cheer(winner == yours);
+                    CameraRig.Tint(winner == yours ? new Color(1f, 0.72f, 0.15f) : new Color(0.85f, 0.06f, 0.03f));
+                }
                 if (winner < 0) _hud.Banner("Draw", Skin.White);
                 else if (_visit >= 0) _hud.Banner(winner == yours ? NameOf(_visit) + " wins" : _foe < 0 ? "The monsters win" : NameOf(_foe) + " wins", Skin.White);
                 else if (winner == yours) _hud.Banner("Victory", Skin.Yellow);

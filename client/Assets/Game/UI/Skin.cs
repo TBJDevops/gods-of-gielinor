@@ -175,6 +175,9 @@ namespace Pantheon.Client.UI
                     b.style.unityBackgroundImageTintColor = new Color(1.0f, 0.86f, 0.6f);
                     b.style.scale = new Scale(new Vector2(1.03f, 1.03f));
                 });
+                // It gives way under the finger.
+                b.RegisterCallback<PointerDownEvent>(e => { if (e.button == 0 && b.enabledSelf) b.style.scale = new Scale(new Vector2(0.95f, 0.95f)); }, TrickleDown.TrickleDown);
+                b.RegisterCallback<PointerUpEvent>(_ => b.style.scale = new Scale(Vector2.one), TrickleDown.TrickleDown);
                 b.RegisterCallback<PointerLeaveEvent>(_ =>
                 {
                     b.style.unityBackgroundImageTintColor = Color.white;
@@ -437,9 +440,84 @@ namespace Pantheon.Client.UI
                 input.style.paddingLeft = 10;
                 Round(input, 0);
                 Border(input, 2, Color.black);
+                Writable(f, input);
             }
             parent.Add(f);
             return f;
+        }
+
+        private static readonly Color Rim = new Color32(0xD8, 0xA0, 0x38, 255);
+
+        /// <summary>Shows where the typing goes: the box lights up with a gold edge and a blinking line the moment it is clicked; Tab goes to the next box.</summary>
+        private static void Writable(TextField f, VisualElement input)
+        {
+            bool on = false;
+            float since = 0;
+            f.textSelection.cursorColor = Yellow;
+            f.textSelection.selectionColor = new Color(0.85f, 0.6f, 0.15f, 0.55f);
+            input.style.cursor = new StyleCursor(new UnityEngine.UIElements.Cursor { texture = Beam(), hotspot = new Vector2(8, 12) });
+            void Look(bool hover)
+            {
+                Border(input, 2, on ? Rim : hover ? new Color(0.5f, 0.43f, 0.32f) : Color.black);
+                input.style.backgroundColor = on ? (Color)new Color32(0x45, 0x3a, 0x2a, 255) : hover ? (Color)new Color32(0x34, 0x2c, 0x22, 255) : Dark;
+            }
+            Look(false);
+            input.RegisterCallback<PointerEnterEvent>(_ => Look(true));
+            input.RegisterCallback<PointerLeaveEvent>(_ => Look(false));
+            f.RegisterCallback<FocusInEvent>(_ => { on = true; since = Time.unscaledTime; Look(false); });
+            f.RegisterCallback<FocusOutEvent>(_ => { on = false; Look(false); });
+            // Our own line while the box is empty: the engine draws none until something is typed.
+            var line = new VisualElement { pickingMode = PickingMode.Ignore };
+            Abs(line, top: 8, left: 10, bottom: 8);
+            line.style.width = 2;
+            line.style.backgroundColor = Yellow;
+            line.style.display = DisplayStyle.None;
+            input.Add(line);
+            f.schedule.Execute(() =>
+            {
+                bool lit = on && (Time.unscaledTime - since) % 1f < 0.6f;
+                f.textSelection.cursorColor = lit && f.value.Length > 0 ? Yellow : Color.clear;
+                line.style.display = lit && f.value.Length == 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            }).Every(60);
+            f.RegisterCallback<KeyDownEvent>(e =>
+            {
+                since = Time.unscaledTime; // it stays lit while typing
+                if (e.keyCode != KeyCode.Tab && e.character != '\t') return;
+                e.StopImmediatePropagation();
+                f.focusController?.IgnoreEvent(e);
+                if (e.keyCode != KeyCode.Tab) return;
+                var all = f.panel.visualTree.Query<TextField>().Where(x => x.resolvedStyle.display != DisplayStyle.None && x.worldBound.width > 1).ToList();
+                int at = all.IndexOf(f);
+                if (all.Count > 1 && at >= 0) all[(at + (e.shiftKey ? all.Count - 1 : 1)) % all.Count].Focus();
+            }, TrickleDown.TrickleDown);
+        }
+
+        private static Texture2D _beam;
+
+        /// <summary>The pointer over text.</summary>
+        private static Texture2D Beam()
+        {
+            if (_beam != null) return _beam;
+            _beam = new Texture2D(32, 32, TextureFormat.RGBA32, false) { name = "text pointer" };
+            var px = new Color32[32 * 32];
+            bool Ink(int x, int y) => y >= 10 && y <= 28 && (x == 8 || (y == 10 || y == 28) && x >= 5 && x <= 11);
+            for (int y = 0; y < 32; y++)
+                for (int x = 0; x < 32; x++)
+                {
+                    bool near = false;
+                    for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) near |= Ink(x + i, y + j);
+                    px[y * 32 + x] = Ink(x, y) ? new Color32(255, 255, 255, 255) : near ? new Color32(0, 0, 0, 255) : new Color32(0, 0, 0, 0);
+                }
+            _beam.SetPixels32(px);
+            _beam.Apply();
+            return _beam;
+        }
+
+        /// <summary>A row that lights up under the pointer, because it opens something.</summary>
+        public static void Lit(VisualElement row)
+        {
+            row.RegisterCallback<PointerEnterEvent>(_ => row.style.backgroundColor = new Color(1f, 0.85f, 0.5f, 0.12f));
+            row.RegisterCallback<PointerLeaveEvent>(_ => row.style.backgroundColor = StyleKeyword.Null);
         }
 
         public static void Abs(VisualElement e, float? top = null, float? left = null, float? right = null, float? bottom = null)

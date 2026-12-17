@@ -66,6 +66,13 @@ namespace Pantheon.Client.UI
             Footer.style.flexShrink = 0;
         }
 
+        /// <summary>Comes up instead of just being there. Not for a window that takes the place of another.</summary>
+        public void Enter()
+        {
+            Motion.Run(this, 0.15f, t => style.opacity = t);
+            Motion.Appear(Window, 0, 36, 0.24f);
+        }
+
         /// <summary>A button in the bottom row.</summary>
         public Button Action(string text, Action click, float width = 240)
         {

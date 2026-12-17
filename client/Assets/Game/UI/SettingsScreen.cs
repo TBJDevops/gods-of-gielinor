@@ -65,7 +65,7 @@ namespace Pantheon.Client.UI
                     line.style.width = what.Length > 20 ? 816 : 400;
                     line.style.height = 40;
                     var cap = Skin.Well(line, 0);
-                    cap.style.width = 84;
+                    cap.style.width = key.Length > 5 ? 124 : 84;
                     cap.style.height = 34;
                     cap.style.marginRight = 12;
                     cap.style.alignItems = Align.Center;

@@ -312,7 +312,7 @@ namespace Pantheon.Client
                     body.transform.localPosition = new Vector3(-4.5f + 3f * (i % 4), 0, -3f + 3f * (i / 4));
                     body.transform.localRotation = Quaternion.Euler(0, i < 4 ? 0 : 180, 0);
                 }
-                yield return new WaitForSeconds(0.4f);
+                yield return new WaitForSeconds(3f); // smoke and embers need a moment
                 float from = Time.realtimeSinceStartup;
                 for (int f = 0; f < 120; f++) yield return null;
                 Log($"{b.Id}: {(Time.realtimeSinceStartup - from) / 120 * 1000:0.00} ms a frame");
@@ -505,6 +505,9 @@ namespace Pantheon.Client
                 p.Finished(new GameRecord { Placement = places[i], Points = 60 - places[i] * 5, Patron = i % 2 == 0 ? "saradomin" : "zamorak", Champion = data.Champions[i % data.Champions.Count].Id, EndedAt = $"2026-12-{10 + i}T20:00:00Z" });
             hud.ShowMenu();
             yield return Screen("menu_player", null);
+            hud.Updates.Pretend = DateTime.UtcNow.AddMinutes(30);
+            yield return Screen("update_menu", null);
+            hud.Updates.Pretend = null;
             foreach (var tab in new[] { "icon", "frame", "backdrop", "title", "record" }) yield return Screen("profile_" + tab, () => hud.ShowProfile(tab));
             yield return Screen("profile_locked", () => hud.ShowProfile("icon", data.Cosmetics.Slot("icon").Last().Id));
             yield return Screen("settings", hud.ShowSettings);
@@ -515,6 +518,11 @@ namespace Pantheon.Client
             yield return Screen("account_code", () => hud.Show(UI.AccountScreens.Code("ABCD-EFGH-JKLM-NPQR-STUV", hud.Close)));
             yield return Screen("account_update", () => hud.SetGate(() => UI.LoginScreen.Build(UI.LoginScreen.Stage.Outdated, "You need it to play. The game closes, updates itself and starts again.", null,
                 new UI.LoginScreen.Actions { Update = hud.Close, Settings = hud.ShowSettings, Quit = hud.Close })));
+            yield return Screen("login", () => hud.SetGate(() => UI.LoginScreen.Build(UI.LoginScreen.Stage.Form, null, null, new UI.LoginScreen.Actions { Settings = hud.ShowSettings, Quit = hud.Close })));
+            (FindFirstObjectByType<UnityEngine.UIElements.UIDocument>().rootVisualElement.focusController.focusedElement as UnityEngine.UIElements.VisualElement)?.Blur();
+            yield return Screen("login_filled", () => hud.SetGate(() => UI.LoginScreen.Build(UI.LoginScreen.Stage.Form, null, "Zezima", new UI.LoginScreen.Actions { Settings = hud.ShowSettings, Quit = hud.Close })));
+            yield return new WaitForSeconds(0.45f);
+            yield return Shot("ui_login_caret");
             hud.SetGate(null);
             var queue = new UI.OnlineScreens.Searching(ui, hud.Close);
             yield return Screen("online_search", () => { hud.Show(queue); queue.Set(3, TimeSpan.FromSeconds(12), TimeSpan.FromSeconds(18)); });
@@ -654,7 +662,37 @@ namespace Pantheon.Client
         {
             var hud = _client.Hud;
             var unit = FindObjectsByType<Units.UnitView>(FindObjectsSortMode.None).Where(u => u.OwnedId >= 0).OrderByDescending(u => u.Star).FirstOrDefault();
+            if (_shots.Add("update_game"))
+            {
+                hud.Updates.Pretend = DateTime.UtcNow.AddSeconds(302);
+                yield return new WaitForSeconds(2.2f);
+                yield return Screen("update_game", null);
+                hud.Updates.Pretend = DateTime.UtcNow;
+                yield return Screen("update_now", null);
+                hud.Updates.Pretend = null;
+            }
             if (unit != null && _shots.Add("cards_unit")) yield return Screen($"r{s.Round}_unit_card", () => hud.ClickUnit(unit));
+            if (unit != null && _shots.Add("cards_deeper"))
+            {
+                var trait = _client.Data.Unit(unit.UnitId).AllTraits().First(_client.Data.HasTrait);
+                yield return Screen($"r{s.Round}_unit_deeper", () => _client.Ui.Tip.Deeper(() => UI.TraitCard.Build(_client.Ui, _client.Data.Trait(trait))));
+            }
+            if (_shots.Add("cards_mouse"))
+            {
+                void Check(string what, bool ok) => Log($"{(ok ? "PASS" : "FAIL")}: {what}");
+                // The real events of a right click on a shop card, then on a trait in it, then a click elsewhere.
+                var tip = _client.Ui.Tip;
+                tip.Drop();
+                Right(hud.Shop.FirstCard);
+                Check("a right click keeps a shop card open", tip.Depth == 1);
+                yield return new WaitForSeconds(0.2f);
+                Right(tip.Inner);
+                Check("a right click in it goes deeper", tip.Depth == 2);
+                yield return Screen($"r{s.Round}_shop_kept", null);
+                Right(hud.Shop.FirstCard, 0);
+                Check("a click elsewhere closes it", tip.Depth == 0);
+                yield return null;
+            }
             if (_shots.Add("cards_trait")) { hud.ClickUnit(null); yield return Screen($"r{s.Round}_trait_tip", hud.TipFirstTrait); }
             if (_planningRounds >= 5 && _shots.Add("cards_player"))
             {
@@ -664,6 +702,17 @@ namespace Pantheon.Client
                 yield return Screen($"r{s.Round}_pause", hud.ShowPause);
                 hud.Close();
             }
+        }
+
+        private static void Right(UnityEngine.UIElements.VisualElement e, int button = 1)
+        {
+            if (e == null) return;
+            using var down = UnityEngine.UIElements.PointerDownEvent.GetPooled(new Event { type = EventType.MouseDown, button = button, mousePosition = e.worldBound.center });
+            down.target = e;
+            e.SendEvent(down);
+            using var up = UnityEngine.UIElements.PointerUpEvent.GetPooled(new Event { type = EventType.MouseUp, button = button, mousePosition = Vector2.zero });
+            up.target = e;
+            e.SendEvent(up);
         }
 
         private void Update()

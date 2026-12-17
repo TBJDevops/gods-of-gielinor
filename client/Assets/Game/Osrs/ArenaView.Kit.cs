@@ -114,15 +114,20 @@ namespace Pantheon.Client.Osrs
             public float Deep = -1.4f, Bank = 0.3f;
             public Shore Coast;
             private readonly Merge _m = new Merge();
+            private readonly string _id;
 
             public Kit(string id, Transform parent)
             {
                 Root = new GameObject(id);
                 Root.transform.SetParent(parent, false);
+                _id = id;
+                Life = Root.AddComponent<BoardLife>();
             }
 
             public void Finish(Rect? room = null, float fade = 8f)
             {
+                Dress(_id, this);
+                Stir();
                 _m.Make(Root.transform, room, fade);
                 _leaves.Make(Root.transform, room, fade, "Leaves", sways: true);
                 var grass = _blades.Make(Root.transform, room, fade, "Grass", sways: true, shadows: false);
@@ -194,6 +199,8 @@ namespace Pantheon.Client.Osrs
             public void Around(Round kind, Color colour, float step = 0.5f)
             {
                 float far = step < 0.5f ? 34f : 54f;
+                _round = kind;
+                _wet = colour;
                 if (kind == Round.Clouds)
                 {
                     // the shader builds the clouds below this sheet; its own colours only show in plain light
@@ -231,6 +238,7 @@ namespace Pantheon.Client.Osrs
                 if (m == null) return;
                 var rot = Quaternion.Euler(0, turn + 180f, 0);
                 var at = new Vector3(x, y, z);
+                Alive(piece, m, at, scale);
                 if (m.Clips.TryGetValue("idle", out var clip) && clip.Count > 1) { Stand(m, at, rot, scale); return; }
                 var s = m.Still();
                 var d = dye ?? Color.white;
@@ -260,12 +268,13 @@ namespace Pantheon.Client.Osrs
                 if (m != null) Stand(m, new Vector3(x, y, z), Quaternion.Euler(0, turn + 180f, 0), scale);
             }
 
-            private void Stand(OsrsModel m, Vector3 at, Quaternion rot, float scale)
+            private OsrsBody Stand(OsrsModel m, Vector3 at, Quaternion rot, float scale)
             {
                 var body = OsrsBody.Create(m, Root.transform);
                 body.transform.localPosition = at;
                 body.transform.localRotation = rot;
                 body.transform.localScale = Vector3.one * scale;
+                return body;
             }
 
             public void Lamp(float x, float y, float z, Color colour, float strength, float radius, int kind = 1) => Lamps.Add(BoardLights.At(x, y, z, colour, strength, radius, kind));
@@ -408,6 +417,7 @@ namespace Pantheon.Client.Osrs
                     return sign ? Shine(signs) : Dark(stone, 0.86f + 0.2f * Noise(a * 4f + x, b * 3f));
                 }, 0, 0.08f, 0.35f);
                 Block(x, y + 0.25f + h, z, w * 0.65f, w * 0.6f, w * 0.65f, (a, b, f) => Shine(signs), 0, 9f, 0.97f);
+                Life.Add(BoardLife.Kind.Magic, new Vector3(x, y + h + 0.4f, z), signs, 0.8f);
             }
 
             public void Lantern(float x, float z, float h)
@@ -417,6 +427,8 @@ namespace Pantheon.Client.Osrs
                 Block(x, 0.2f, z, 0.14f, h, 0.14f, (a, b, f) => iron, 0, 9f);
                 Block(x, h + 0.2f, z, 0.34f, 0.46f, 0.34f, (a, b, f) => Shine(Rgb(0xffb84a)), 0, 9f, -0.3f);
                 Block(x, h + 0.66f, z, 0.6f, 0.26f, 0.6f, (a, b, f) => iron, 0, 9f, 0.9f);
+                Life.Add(BoardLife.Kind.Glow, new Vector3(x, h + 0.42f, z), BoardLights.Gold, 1.1f);
+                Life.Fly(2, new Vector3(x, h + 0.5f, z), 0.45f, 0.45f, 0.07f, Rgb(0x8a7a60), Rgb(0xe8dcc0), 1.8f, 24f, true);
             }
         }
 

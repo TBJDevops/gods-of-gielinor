@@ -195,7 +195,7 @@ namespace Pantheon.Client.UI
             b.style.justifyContent = Justify.Center;
             b.style.marginLeft = 0;
             _ui.TraitIcon(b, trait, 30).pickingMode = PickingMode.Ignore;
-            _ui.Tip.On(b, () => { var card = new VisualElement(); Skin.Text(card, _ui.Data.Trait(trait).Name, Skin.Body, Skin.Yellow, "b12"); return card; });
+            _ui.Tip.On(b, () => { var card = new VisualElement(); Skin.Text(card, _ui.Data.Trait(trait).Name, Skin.Body, Skin.Yellow, "b12"); return card; }, keep: false);
         }
 
         private static void Filter(VisualElement parent, string text, Texture2D icon, bool on, Action click, float width = 0)

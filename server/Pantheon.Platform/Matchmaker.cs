@@ -46,6 +46,7 @@ public sealed class Matchmaker : BackgroundService
     private readonly Store _store;
     private readonly IMatchAllocator _allocator;
     private readonly PlatformKeys _keys;
+    private readonly UpdatePlan _update;
     private readonly TimeProvider _time;
     private readonly ILogger _log;
     private readonly Dictionary<string, Ticket> _tickets = new();
@@ -53,12 +54,13 @@ public sealed class Matchmaker : BackgroundService
     private readonly Dictionary<string, HashSet<string>> _addresses = new();
     private readonly object _lock = new();
 
-    public Matchmaker(PlatformOptions options, Store store, IMatchAllocator allocator, PlatformKeys keys, TimeProvider time, ILogger<Matchmaker> log)
+    public Matchmaker(PlatformOptions options, Store store, IMatchAllocator allocator, PlatformKeys keys, UpdatePlan update, TimeProvider time, ILogger<Matchmaker> log)
     {
         _options = options;
         _store = store;
         _allocator = allocator;
         _keys = keys;
+        _update = update;
         _time = time;
         _log = log;
     }
@@ -77,7 +79,7 @@ public sealed class Matchmaker : BackgroundService
     /// <summary>Queues a party, all or nobody. Returns the first one's ticket.</summary>
     public string Join(IReadOnlyList<QueuePlayer> players, bool isPrivate)
     {
-        if (_allocator.Draining) throw new ApiError(503, "maintenance");
+        if (_allocator.Draining || _update.Closed) throw new ApiError(503, "maintenance");
         if (players.Count is < 1 or > SeatsPerMatch) throw new ApiError(400, "bad_request");
         bool busy = players.Any(p => _store.MatchesOf(p.Account).Count >= MaxMatchesPerAccount);
         var ratings = players.Select(p => _store.RatingOf(p.Account)).ToList();
@@ -174,6 +176,14 @@ public sealed class Matchmaker : BackgroundService
                 {
                     _tickets.Remove(t.Id);
                     if (t.Status == Ticket.Searching) dropped.Add(t.AccountId);
+                }
+
+            // Too late for a game before the update: they ask again, and are told why.
+            if (_update.Closed)
+                foreach (var t in Waiting())
+                {
+                    _tickets.Remove(t.Id);
+                    dropped.Add(t.AccountId);
                 }
 
             var groups = Waiting().GroupBy(t => t.Group).Select(g => g.ToList()).ToList(); // oldest first

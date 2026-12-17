@@ -194,7 +194,7 @@ namespace Pantheon.Client.UI
                 face.style.marginRight = 4;
                 face.style.opacity = m.IsOnline ? 1 : 0.4f;
                 face.RegisterCallback<ClickEvent>(_ => _ui.Online.ShowPlayer(member.Player));
-                _ui.Tip.On(face, () => Skin.Text(null, member.Player.Name + (member.Player.Id == p.Leader ? ", leads the party" : ""), Skin.Body, Skin.White));
+                _ui.Tip.On(face, () => Skin.Text(null, member.Player.Name + (member.Player.Id == p.Leader ? ", leads the party" : ""), Skin.Body, Skin.White), keep: false);
             }
             var row = Skin.Row(box);
             if (_social.IsLeader)
@@ -331,7 +331,7 @@ namespace Pantheon.Client.UI
             b.style.justifyContent = Justify.Center;
             Skin.Icon(b, Glyphs.Icon(glyph, colour), 24);
             b.RegisterCallback<ClickEvent>(e => e.StopPropagation());
-            _ui.Tip.On(b, () => Skin.Text(null, meaning, Skin.Body, Skin.White));
+            _ui.Tip.On(b, () => Skin.Text(null, meaning, Skin.Body, Skin.White), keep: false);
         }
 
         /// <summary>The avatar of a player the platform told about; a made-up one for those it only named.</summary>

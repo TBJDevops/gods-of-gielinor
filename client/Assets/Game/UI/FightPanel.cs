@@ -217,7 +217,7 @@ namespace Pantheon.Client.UI
             l.Number = Skin.Text(l.Box, "", Skin.Body, Skin.White, "b12");
             l.Number.style.width = 66;
             l.Number.style.unityTextAlign = TextAnchor.MiddleRight;
-            _ui.Tip.On(l.Box, () => Tip(l.Id));
+            _ui.Tip.On(l.Box, () => Tip(l.Id), keep: false);
             return l;
         }
 

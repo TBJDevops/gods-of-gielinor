@@ -139,6 +139,7 @@ namespace Pantheon.Client.UI
             TraitCard.Steps(row, t, count);
             // The breakpoint that counts now, or the first one to reach.
             Skin.Paragraph(box, Explain.Tier(t, Mathf.Max(1, tier), tier > 0), tier > 0 ? Skin.White : Skin.Grey).style.marginLeft = 35;
+            Skin.Lit(box);
             ui.Tip.On(box, () => TraitCard.Build(ui, t));
         }
 

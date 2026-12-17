@@ -63,6 +63,7 @@ namespace Pantheon.Client.UI
             pip.style.backgroundColor = i == now ? new Color(0.55f, 0.36f, 0.06f) : new Color(0.12f, 0.1f, 0.08f);
             Skin.Border(pip, 2, i == now ? new Color(0.95f, 0.72f, 0.2f) : new Color(0.3f, 0.26f, 0.21f));
             if (i != now) pip.style.opacity = i < now ? 0.35f : 0.8f;
+            else pip.schedule.Execute(() => Skin.Border(pip, 2, Color.Lerp(new Color(0.7f, 0.46f, 0.1f), new Color(1f, 0.92f, 0.5f), 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 3.5f)))).Every(50);
             return pip;
         }
 
@@ -104,7 +105,7 @@ namespace Pantheon.Client.UI
                 var tex = champion ? Glyphs.Icon("crown", Ui.Gold) : trade ? Glyphs.Icon("coin", Ui.Gold) : favor ? Osrs.OsrsFiles.Crisp("ui.skill.prayer") ?? Glyphs.Icon("star", Skin.Cyan)
                     : boss ? Glyphs.Icon("star", Skin.Red) : Osrs.OsrsFiles.Crisp(monsters ? "ui.skill.slayer" : "ui.skill.attack");
                 Skin.Icon(pip, tex, champion || trade || boss ? 18 : 20);
-                if (boss) Skin.Border(pip, 2, i == now ? new Color(0.95f, 0.72f, 0.2f) : new Color(0.72f, 0.14f, 0.08f));
+                if (boss && i != now) Skin.Border(pip, 2, new Color(0.72f, 0.14f, 0.08f));
                 string what = champion ? "Choose a champion, then fight another player." : trade ? "The Grand Exchange opens, then you fight another player." : favor ? "Choose a favor, then fight another player."
                     : boss ? "A boss. Everyone fights it on their own board, and it leaves far more behind than other monsters. Slay it for the best of it."
                     : monsters ? "A fight against monsters. They leave items behind." : "A fight against another player.";
@@ -126,7 +127,7 @@ namespace Pantheon.Client.UI
             }
             _time.parent.style.visibility = _untimed ? Visibility.Hidden : Visibility.Visible;
             int seconds = Mathf.CeilToInt(left);
-            if (_phase == "planning" && !_untimed && seconds != _ticked && seconds > 0 && seconds <= 5) Audio.Sound.Play("tick", 0.3f);
+            if (_phase == "planning" && !_untimed && seconds != _ticked && seconds > 0 && seconds <= 5) { Audio.Sound.Play("tick", 0.3f); Motion.Punch(_timer, 1.6f, 0.4f); }
             _ticked = seconds;
             _timer.text = _phaseText.text.Length > 0 && !_untimed ? seconds.ToString() : "";
             _timer.style.color = (_phase == "planning" || _limit != null) && seconds <= 5 ? Skin.Red : Skin.White;

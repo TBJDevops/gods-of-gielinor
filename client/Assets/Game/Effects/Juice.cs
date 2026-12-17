@@ -51,6 +51,7 @@ namespace Pantheon.Client.Effects
         public static void Burst(Vector3 at, Color c, int count, float speed = 3f, float size = 0.16f, float life = 0.45f)
         {
             if (Quiet) return;
+            if (count >= 12) BoardLights.Flash(at, c, 1.4f, 1.5f + speed * 0.6f, life);
             for (int i = 0; i < count; i++)
             {
                 var v = Random.onUnitSphere * speed * Random.Range(0.4f, 1f);
@@ -90,6 +91,7 @@ namespace Pantheon.Client.Effects
             at.y = 0.06f;
             go.transform.position = at;
             go.transform.localScale = Vector3.zero;
+            BoardLights.Flash(at + Vector3.up * 0.9f, c, 1.7f * Mathf.Clamp(c.a, 0.3f, 1f), 1.5f + radius * 1.3f, life);
             It._rings.Add(new Ring { T = go.transform, R = go.GetComponent<MeshRenderer>(), C = c, Life = life, Radius = radius });
         }
 
@@ -320,6 +322,8 @@ namespace Pantheon.Client.Effects
         private static Material BaseMaterial => _base != null ? _base : _base = GlowMaterial(Disc(64, 0.80f, 0.98f, 0.22f), 1f, false);
         private static Material TrailMaterial => _trail != null ? _trail : _trail = GlowMaterial(Texture2D.whiteTexture, 1.8f, true);
 
+        internal static Material Glow(Texture2D tex, float boost, bool additive) => GlowMaterial(tex, boost, additive);
+
         private static Material GlowMaterial(Texture2D tex, float boost, bool additive)
         {
             var m = new Material(Resources.Load<Shader>("Osrs/Glow"));
@@ -329,7 +333,7 @@ namespace Pantheon.Client.Effects
             return m;
         }
 
-        private static Texture2D Paint(int n, FilterMode filter, System.Func<float, float, float> alpha)
+        internal static Texture2D Paint(int n, FilterMode filter, System.Func<float, float, float> alpha)
         {
             var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { filterMode = filter, wrapMode = TextureWrapMode.Clamp };
             var px = new Color32[n * n];
@@ -342,7 +346,7 @@ namespace Pantheon.Client.Effects
         }
 
         /// <summary>A small hard-edged diamond.</summary>
-        private static Texture2D Spark() => Paint(8, FilterMode.Point, (x, y) => { float d = Mathf.Abs(x) + Mathf.Abs(y); return d < 0.6f ? 1 : d < 1f ? 0.45f : 0; });
+        internal static Texture2D Spark() => Paint(8, FilterMode.Point, (x, y) => { float d = Mathf.Abs(x) + Mathf.Abs(y); return d < 0.6f ? 1 : d < 1f ? 0.45f : 0; });
 
         /// <summary>A lumpy cloud in three flat shades.</summary>
         private static Texture2D Cloud() => Paint(16, FilterMode.Point, (x, y) =>
@@ -351,7 +355,7 @@ namespace Pantheon.Client.Effects
             return d < 0.5f ? 0.6f : d < 0.8f ? 0.4f : d < 1f ? 0.2f : 0;
         });
 
-        private static Texture2D Disc(int n, float inner, float outer, float fill) => Paint(n, FilterMode.Bilinear, (x, y) =>
+        internal static Texture2D Disc(int n, float inner, float outer, float fill) => Paint(n, FilterMode.Bilinear, (x, y) =>
         {
             float d = Mathf.Sqrt(x * x + y * y);
             if (d > outer) return 0;

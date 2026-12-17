@@ -94,7 +94,7 @@ public static class PlatformApp
             services.AddSingleton<ProcessMatchAllocator>().AddSingleton<IMatchAllocator>(sp => sp.GetRequiredService<ProcessMatchAllocator>());
             services.AddHostedService(sp => sp.GetRequiredService<ProcessMatchAllocator>()); // first: it finds running matches again
         }
-        services.AddSingleton<Matchmaker>().AddSingleton<SocialHub>().AddSingleton<PasswordGate>().AddSingleton<ReleaseWatch>();
+        services.AddSingleton<UpdatePlan>().AddSingleton<Matchmaker>().AddSingleton<SocialHub>().AddSingleton<PasswordGate>().AddSingleton<ReleaseWatch>();
         services.AddHostedService(sp => sp.GetRequiredService<ReleaseWatch>());
         services.AddHostedService(sp => sp.GetRequiredService<Matchmaker>());
         services.AddHostedService(sp => sp.GetRequiredService<SocialHub>());
@@ -283,7 +283,7 @@ public static class PlatformApp
         var releases = app.Services.GetRequiredService<ReleaseWatch>();
         app.MapGet("/healthz", () => Results.Json(new { status = "ok" }));
         // The game asks this before it goes online.
-        app.MapGet("/v1/info", () => Results.Json(new { protocol = Protocol.Version, release = releases.Required, options.DownloadUrl, online = hub.OnlineCount, maintenance = app.Services.GetRequiredService<IMatchAllocator>().Draining }, Wire.Json));
+        app.MapGet("/v1/info", () => Results.Json(new { protocol = Protocol.Version, release = releases.Required, options.DownloadUrl, online = hub.OnlineCount, maintenance = app.Services.GetRequiredService<IMatchAllocator>().Draining || app.Services.GetRequiredService<UpdatePlan>().Closed }, Wire.Json));
 
         app.MapPost("/v1/auth/guest", async (HttpContext context) =>
         {

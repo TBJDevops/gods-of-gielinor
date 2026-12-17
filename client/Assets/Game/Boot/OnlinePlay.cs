@@ -138,7 +138,7 @@ namespace Pantheon.Client
             Social = s;
             _ui.Social.Use(s);
             if (s == null) return;
-            s.Refused += (code, about) => _ui.Say(OnlineScreens.Explain(code));
+            s.Refused += (code, about) => _ui.Say(Why(code));
             s.Done += (what, name) => _ui.Say(what == "asked" ? name + " has been asked" : what == "friends" ? name + " is your friend now" : what == "reported" ? "Thank you, it will be looked at" : name ?? "Done");
             s.Ticket += Follow;
             s.Spoke += talk => _hud.Heard(s, talk);
@@ -361,11 +361,15 @@ namespace Pantheon.Client
             _join(ticket, _account.Name);
         }
 
+        /// <summary>Before a planned update no game starts any more; then it helps to know when.</summary>
+        private string Why(string error) => error == PlatformErrors.Maintenance && Social?.UpdateAt is DateTime at && at > DateTime.UtcNow
+            ? $"The server is updated in {(at - DateTime.UtcNow).TotalMinutes:0} min, too soon for a whole game. You can play online again after that." : OnlineScreens.Explain(error);
+
         private void Fail(string error, Action again)
         {
             if (error == PlatformErrors.SignedOut || error == PlatformErrors.NoAccount) Gate(LoginScreen.Stage.Form, OnlineScreens.Explain(error), _account?.Name);
             else if (error == PlatformErrors.UpdateRequired) AskUpdate();
-            else _hud.Show(OnlineScreens.Problem(OnlineScreens.Explain(error), again, Leave));
+            else _hud.Show(OnlineScreens.Problem(Why(error), again, Leave));
         }
 
         // ---------------- updating ----------------

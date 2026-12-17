@@ -31,11 +31,14 @@ public sealed class MatchmakerTests : IDisposable
     private readonly PlatformKeys _keys = new(new byte[32]);
     private readonly Store _store;
     private readonly Matchmaker _queue;
+    private readonly UpdatePlan _update;
 
     public MatchmakerTests()
     {
         _allocator.Store = _store = Setup.NewStore(_dir, _clock);
-        _queue = new Matchmaker(new PlatformOptions { QueueWaitMs = 30000, QueueTimeoutMs = 20000 }, _store, _allocator, _keys, _clock, NullLogger<Matchmaker>.Instance);
+        var options = new PlatformOptions { QueueWaitMs = 30000, QueueTimeoutMs = 20000, GameMinutes = 45 };
+        _update = new UpdatePlan(options, _clock);
+        _queue = new Matchmaker(options, _store, _allocator, _keys, _update, _clock, NullLogger<Matchmaker>.Instance);
     }
 
     public void Dispose() => _dir.Dispose();
@@ -167,5 +170,29 @@ public sealed class MatchmakerTests : IDisposable
 
         _allocator.Draining = true;
         Assert.Equal("maintenance", Assert.Throws<ApiError>(() => Join(address: "4.4.4.4")).Code);
+    }
+
+    [Fact]
+    public void No_match_starts_that_would_still_run_when_the_server_is_updated()
+    {
+        _update.Set(TimeSpan.FromMinutes(46));
+        var (a, ticket) = Join();
+        _clock.Advance(TimeSpan.FromSeconds(10));
+        Assert.Empty(_queue.Tick());
+        Assert.Equal("searching", _queue.Get(a, ticket).Status); // still time for a game
+        _clock.Advance(TimeSpan.FromSeconds(51));
+        _queue.Get(a, ticket);
+        Assert.True(_update.Closed);
+        Assert.Empty(_queue.Tick());
+        Assert.Empty(_allocator.Started);
+        Assert.Equal("unknown_ticket", Assert.Throws<ApiError>(() => _queue.Get(a, ticket)).Code); // the game then asks again…
+        Assert.Equal("maintenance", Assert.Throws<ApiError>(() => _queue.Join(a, "1.1.1.1")).Code); // …and is told
+
+        _clock.Advance(TimeSpan.FromHours(2));
+        Assert.Equal(TimeSpan.Zero, _update.Left); // late: nothing starts until it has happened
+        Assert.True(_update.Closed);
+        _update.Cancel();
+        Assert.Null(_update.Left);
+        _queue.Join(a, "1.1.1.1");
     }
 }

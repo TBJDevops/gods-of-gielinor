@@ -105,6 +105,17 @@ namespace Pantheon.Client.Osrs
         private Mood _mood = Plain;
         private List<Lamp> _lamps = new List<Lamp>();
 
+        private struct Spell { public Vector3 At; public Color Colour; public float Radius, Age, Life; }
+        private readonly List<Spell> _flashes = new List<Spell>();
+
+        /// <summary>Light that a spell or a spark throws on everything round it, for a moment.</summary>
+        public static void Flash(Vector3 at, Color c, float strength, float radius, float life)
+        {
+            if (_it == null || _it._flashes.Count > 11) return;
+            float most = Mathf.Max(0.01f, Mathf.Max(c.r, Mathf.Max(c.g, c.b)));
+            _it._flashes.Add(new Spell { At = at, Colour = c * (strength / most), Radius = radius, Life = life });
+        }
+
         public static void Create(Light sun)
         {
             _it = new GameObject("Board lights").AddComponent<BoardLights>();
@@ -117,6 +128,7 @@ namespace Pantheon.Client.Osrs
         {
             _limit = few ? 8 : Most;
             ArenaView.Lush(!few);
+            BoardLife.Few = few;
             if (_it != null) _it.Apply();
         }
 
@@ -153,11 +165,23 @@ namespace Pantheon.Client.Osrs
 
         private void Update()
         {
-            int n = Mathf.Min(_limit, _lamps.Count);
             float t = Time.time;
-            for (int i = 0; i < n; i++)
+            int first = 0;
+            for (int i = _flashes.Count - 1; i >= 0; i--)
             {
-                var l = _lamps[i];
+                var f = _flashes[i];
+                f.Age += Time.deltaTime;
+                if (f.Age >= f.Life) { _flashes.RemoveAt(i); continue; }
+                _flashes[i] = f;
+                if (first >= 6) continue;
+                float left = 1f - f.Age / f.Life;
+                _at[first] = new Vector4(f.At.x, f.At.y, f.At.z, f.Radius);
+                _colour[first++] = f.Colour * (left * left);
+            }
+            int n = Mathf.Min(_limit, _lamps.Count + first);
+            for (int i = first; i < n; i++)
+            {
+                var l = _lamps[i - first];
                 float by = 1f;
                 if (l.Kind == 1) by = 1f - l.Range * Mathf.PerlinNoise(t * 4.5f, i * 7.3f);
                 else if (l.Kind == 2) by = 1f - l.Range * (0.5f + 0.5f * Mathf.Sin(t * 2f * Mathf.PI / Mathf.Max(0.2f, l.Period) + i));

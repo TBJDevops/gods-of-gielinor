@@ -55,7 +55,7 @@ namespace Pantheon.Client.UI
             float size = units.Count > 16 && click == null ? 46 : 54;
             foreach (var u in units)
             {
-                var tile = ui.UnitTile(wrap, u.Id, size, click: click == null ? (Action)null : () => click(u.Id), card: click != null);
+                var tile = ui.UnitTile(wrap, u.Id, size, click: click == null ? (Action)null : () => click(u.Id));
                 if (!playing) continue;
                 if (board.Contains(u.Id)) Mark(tile, Skin.Green);
                 else if (onBoard == null && owned.Contains(u.Id)) Mark(tile, Skin.Yellow);

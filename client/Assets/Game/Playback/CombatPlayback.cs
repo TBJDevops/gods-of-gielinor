@@ -554,6 +554,7 @@ namespace Pantheon.Client.Playback
         /// <summary>OSRS hitsplat: a splash with the number on it.</summary>
         private void Hitsplat(UnitView u, string kind, int amount, float scale)
         {
+            scale *= 0.74f; // in a crowd the fighters must stay visible behind them
             var go = Shadowed(amount.ToString(), Color.white, 0.046f * scale);
             var splat = SplatSprite(kind);
             if (splat != null)
@@ -567,7 +568,7 @@ namespace Pantheon.Client.Playback
             // As in OSRS: the first splat in the middle, the next ones above and to the sides, so numbers stay readable.
             var spot = SplatSpots[u.Splats++ % SplatSpots.Length];
             go.transform.position = u.transform.position + Vector3.up * (u.Height * 0.5f) + go.transform.rotation * new Vector3(spot.x, spot.y, -Mathf.Max(0.5f, u.Wide * 0.6f));
-            _texts.Add(new FloatingText { Go = go, Life = 0.75f, Rise = 0.15f });
+            _texts.Add(new FloatingText { Go = go, Life = 0.6f, Rise = 0.25f });
         }
 
         /// <summary>A coin hops out of the one who earned it.</summary>
@@ -587,7 +588,7 @@ namespace Pantheon.Client.Playback
             Juice.Burst(Chest(u), UI.Ui.Gold, 8, 2.6f);
         }
 
-        private static readonly Vector2[] SplatSpots = { new Vector2(0, 0), new Vector2(0, 0.5f), new Vector2(-0.46f, 0.25f), new Vector2(0.46f, 0.25f) };
+        private static readonly Vector2[] SplatSpots = { new Vector2(0, 0), new Vector2(0, 0.4f), new Vector2(-0.36f, 0.2f), new Vector2(0.36f, 0.2f) };
 
         private static readonly Dictionary<string, Sprite> Splats = new Dictionary<string, Sprite>();
 

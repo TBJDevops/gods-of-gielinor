@@ -32,6 +32,8 @@ public sealed class PlatformOptions
     public int QueueWaitMs { get; set; } = 30000;
     /// <summary>A queued player who hasn't asked for this long is gone.</summary>
     public int QueueTimeoutMs { get; set; } = 20000;
+    /// <summary>How long a whole game takes at most. Before a planned update (/update) no match starts that would still run then.</summary>
+    public int GameMinutes { get; set; } = 45;
     public int MaxQueuedPerAddress { get; set; } = 16;
     /// <summary>Running matches with players from one address, so that one person can't take up the whole server.</summary>
     public int MaxMatchesPerAddress { get; set; } = 4;

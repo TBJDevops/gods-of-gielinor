@@ -40,6 +40,8 @@ Since 2026-12-16 every board is **our own layout**, not a piece of the OSRS map:
 | `Block`, `Column`, `Roof`, `House`, `Dome`, `Obelisk`, `Lantern` | Our own building blocks |
 | `Lamp`, `Lamp2` | Light; 32 at most, the first ones count on low graphics |
 
+**Life** (`ArenaView.Life.cs`, `BoardLife.cs`). Pieces in the table `Living` (braziers, lanterns, fountains, crystals…) get their effect by themselves when they are put down; add a new piece there, with the height its flame sits at. `Dress` holds the surroundings of each board: crowd, flags, animals, ruins, floating stones. Nothing of it stands on the playing field or hides a unit. Won fights make the fires flare and the crowd cheer (`BoardLife.Cheer`), and a click on a fire, pool or spectator answers (`BoardLife.Poke`). On Low quality there are fewer particles. All effects share seven particle systems, so one more torch costs next to nothing.
+
 **Surfaces** (`ArenaView.Stuff.cs`). A painter says what a place is made of: `As(Stuff.Grass, colour)`. The shader then lays a photographed pattern and its relief over the painted colour, so the colours of a board stay ours. There are grass, dirt, rock, castle blocks, sandstone, cobbles, sand, cliff, clay and slate roofs, planks, bark, plaster, snow and polished marble. `Plain(stuff, …)` is for walls whose stones come from the photo: don't paint stones there as well. `Slabs` and `Wheel` paint their own stones, with gaps that catch the light. OSRS pieces get a surface by name in `OfPiece`; units never do. `Blades` grows 3D grass where the ground is grass (short and thin where units stand; off in low graphics), `Tree` makes a tree of single leaves; both move in the wind. `Steps` is for round steps: in the ground's own squares they come out ragged.
 
 The photos are 14 surfaces from [Poly Haven](https://polyhaven.com) (CC0), downloaded with the user's OK on 2026-12-16 and packed into `Resources/Stuff/colour.png` and `relief.png` by `tools/board-stuff/pack.py`. They are free to keep in the repository.
@@ -57,7 +59,8 @@ An object comes from `"piece.<name>": Object(<object id>)` in `skin.ron`. The su
 | `OsrsFx` | Spell graphics and projectiles |
 | `Juice` | Our own effects: sparks, smoke, rings, trails, shields, and the air of each board (embers, snow, ash) |
 | `CameraRig` | The view: wheel zoom, shake on heavy hits, closer during fights, glow and contrast |
-| `ArenaView` | Shows a board. `.Boards` and `.Temple` have the layouts, `.Kit` the tools |
+| `ArenaView` | Shows a board. `.Boards` and `.Temple` have the layouts, `.Kit` the tools, `.Life` the surroundings |
+| `BoardLife` | Everything that moves on a board: fire, candles, smoke, lava, water, mist, magic, birds, the crowd |
 | `CloudMap` | The heaps of cloud that the shader draws below the Temple of Saradomin |
 | `Portraits` | Photographs units for the shop and menus |
 | `Resources/Osrs/Osrs.shader` | Vertex colours, texture layers, one sun with shadows |

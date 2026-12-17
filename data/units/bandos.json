@@ -20,7 +20,7 @@
       "ability": {
         "id": "gods_mercy", "name": "Big High War God's Mercy",
         "text": "The most wounded ally recovers {heal_per_second} health a second for {duration s}.",
-        "values": { "heal_per_second": [50, 75, 115], "duration": 80 }
+        "values": { "heal_per_second": [70, 105, 160], "duration": 80 }
       }
     },
     {

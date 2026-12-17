@@ -5,7 +5,7 @@
       "id": "general_khazard", "name": "General Khazard", "category": "hero", "cost": 5,
       "domains": ["chaos", "warfare"], "classes": ["commander", "berserker"], "kin": "mahjarrat",
       "attack_style": "crush",
-      "stats": { "hp": 1000, "ad": 96, "as": 650, "windup": 6, "armor": 45, "mr": 40, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "stats": { "hp": 1020, "ad": 99, "as": 650, "windup": 6, "armor": 45, "mr": 40, "range": 1, "mana_start": 20, "mana_max": 80 },
       "ability": {
         "id": "warlords_fury", "name": "Warlord's Fury",
         "text": "Dark magic hits his target and enemies next to it for {damage} magic damage. They deal {weaken_pm%} less damage for {weaken_ticks s}.",
@@ -60,7 +60,7 @@
       "id": "bouncer", "name": "Bouncer", "category": "follower", "cost": 4,
       "domains": ["chaos", "warfare"], "classes": ["beast"], "kin": "demon",
       "attack_style": "bite",
-      "stats": { "hp": 930, "ad": 72, "as": 820, "windup": 4, "armor": 45, "mr": 45, "range": 1, "mana_start": 30, "mana_max": 100 },
+      "stats": { "hp": 1030, "ad": 79, "as": 820, "windup": 4, "armor": 45, "mr": 45, "range": 1, "mana_start": 30, "mana_max": 100 },
       "ability": {
         "id": "savage_pounce", "name": "Savage Pounce",
         "text": "Pounces on the enemy with the least health for {damage} physical damage. It bleeds for {bleed_per_second} a second over {bleed_ticks s}.",

@@ -182,40 +182,40 @@ It takes about 10 minutes on 16 threads and writes only `data/campaigns/*.json` 
 
 Targets for the bot on Adventurer: 85, 80, 76, 72, 68, 64% through a campaign; the tutorial chapter is nearly always won (its foes are never made stronger). On Legend, with one life, 7%, and never below 3%: people choose, place and react, the bot doesn't. Where chance decides much, Legend may use the same armies as Adventurer (`legend_pm` near 1000), and if even that is too hard the chapter gets easier on both. Every third star must have been reached by the bot at least once.
 
-Last run (300 games each, tuned after the balance pass):
+Last run (300 games each, tuned after the balance pass of 2026-12-17):
 
 | Chapter | Adventurer won | Lives lost | Tries | Challenge (of wins) | Legend won |
 |---|---|---|---|---|---|
-| `the_champions_guild` | 100% | 0.8 | 7.8 | 92% | 8% |
-| `melzars_maze` | 76% | 1.4 | 8.1 | 95% | 8% |
-| `thalzars_vault` | 77% | 1.3 | 8.0 | 100% | 10% |
-| `the_lady_lumbridge` | 70% | 1.8 | 8.2 | 55% | 5% |
-| `ashes_of_crandor` | 75% | 1.6 | 8.1 | 21% | 5% |
-| `elvarg` | 62% | 1.6 | 8.0 | 8% | 7% |
-| `the_kharidian_front` | 83% | 0.9 | 7.7 | 19% | 8% |
-| `valdezs_burden` | 76% | 1.2 | 6.8 | 7% | 9% |
-| `conspirators` | 69% | 1.4 | 7.0 | 1% | 5% |
-| `the_road_to_senntisten` | 77% | 1.1 | 6.8 | 33% | 7% |
-| `the_throne_room` | 67% | 1.7 | 6.9 | 47% | 7% |
-| `betrayal` | 58% | 1.8 | 6.8 | 26% | 5% |
-| `bait` | 81% | 1.1 | 6.8 | 47% | 10% |
-| `the_godsword_convoy` | 81% | 1.4 | 8.2 | 30% | 11% |
-| `battle_for_the_temple` | 75% | 1.5 | 7.1 | 0% | 7% |
-| `four_banners` | 70% | 1.9 | 7.2 | 34% | 10% |
-| `the_false_ritual` | 75% | 1.1 | 6.7 | 100% | 4% |
-| `the_alliance` | 56% | 1.7 | 7.1 | 20% | 9% |
-| `the_bandit_camp` | 91% | 0.7 | 7.6 | 3% | 7% |
-| `blood` | 78% | 1.5 | 8.1 | 10% | 12% |
-| `ice` | 84% | 1.2 | 8.0 | 1% | 8% |
-| `smoke` | 68% | 1.4 | 8.0 | 46% | 8% |
-| `shadow` | 62% | 1.7 | 8.1 | 42% | 12% |
-| `jaldraocht` | 68% | 1.7 | 8.0 | 100% | 6% |
-| `the_temple_of_ikov` | 81% | 1.0 | 7.8 | 88% | 10% |
-| `the_guardians` | 76% | 1.7 | 7.4 | 14% | 11% |
-| `movarios_base` | 86% | 1.8 | 7.6 | 9% | 9% |
-| `dark_squall` | 78% | 1.4 | 8.1 | 100% | 13% |
-| `the_chaos_temple` | 63% | 1.8 | 7.1 | 2% | 9% |
-| `the_stone_of_jas` | 63% | 1.4 | 7.0 | 63% | 5% |
+| `the_champions_guild` | 100% | 0.7 | 7.7 | 92% | 10% |
+| `melzars_maze` | 72% | 1.5 | 8.2 | 96% | 11% |
+| `thalzars_vault` | 84% | 1.0 | 7.8 | 100% | 10% |
+| `the_lady_lumbridge` | 73% | 1.7 | 8.1 | 54% | 8% |
+| `ashes_of_crandor` | 65% | 1.9 | 8.2 | 13% | 7% |
+| `elvarg` | 61% | 1.5 | 8.0 | 28% | 8% |
+| `the_kharidian_front` | 73% | 1.2 | 7.9 | 22% | 8% |
+| `valdezs_burden` | 77% | 1.3 | 7.1 | 8% | 4% |
+| `conspirators` | 66% | 1.6 | 7.2 | 3% | 8% |
+| `the_road_to_senntisten` | 79% | 1.2 | 7.0 | 34% | 10% |
+| `the_throne_room` | 67% | 1.4 | 6.9 | 48% | 7% |
+| `betrayal` | 58% | 1.6 | 6.8 | 36% | 6% |
+| `bait` | 85% | 1.2 | 7.0 | 42% | 10% |
+| `the_godsword_convoy` | 84% | 1.3 | 8.1 | 34% | 8% |
+| `battle_for_the_temple` | 65% | 1.7 | 7.2 | 0% | 7% |
+| `four_banners` | 76% | 1.1 | 6.8 | 30% | 10% |
+| `the_false_ritual` | 70% | 1.4 | 7.0 | 100% | 5% |
+| `the_alliance` | 60% | 1.7 | 7.2 | 17% | 9% |
+| `the_bandit_camp` | 81% | 1.5 | 8.3 | 0% | 10% |
+| `blood` | 74% | 1.7 | 8.3 | 7% | 10% |
+| `ice` | 77% | 1.4 | 8.1 | 5% | 4% |
+| `smoke` | 68% | 1.4 | 8.0 | 41% | 8% |
+| `shadow` | 66% | 1.5 | 8.1 | 47% | 8% |
+| `jaldraocht` | 62% | 1.8 | 8.1 | 99% | 7% |
+| `the_temple_of_ikov` | 86% | 1.2 | 8.1 | 82% | 7% |
+| `the_guardians` | 88% | 1.3 | 7.2 | 19% | 7% |
+| `movarios_base` | 88% | 1.8 | 7.6 | 8% | 5% |
+| `dark_squall` | 85% | 1.3 | 8.1 | 100% | 9% |
+| `the_chaos_temple` | 68% | 1.2 | 6.8 | 12% | 13% |
+| `the_stone_of_jas` | 62% | 1.6 | 7.1 | 67% | 8% |
 
 The bot hardly ever pays for a new shop and never saves gold. So it always meets `few_rerolls`, which says nothing about a person, and never `treasure`; the runner tries that one with a bot that stops spending in the last two rounds.
 

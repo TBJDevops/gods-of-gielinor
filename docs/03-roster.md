@@ -111,8 +111,8 @@ The Corporeal Beast is a spirit beast, not a Giant or a Demon, so it has no kin.
 
 - Offered at **2-1**: two champions that have your patron among their links. Every god has exactly 2 champions, so for now everyone sees both of theirs, and a third champion for a god would bring back the random draw.
 - **Unique hero:** placed on your board for free, takes a board slot, cannot be sold or benched. It counts for both of its Domains, its Classes and its Kin.
-- Earns **Renown**: +1 per combat, +1 more per win, +2 for 3-starring any unit.
-- **Ascension:** Novice (start) → **Veteran** at 8 Renown → **Master** at 20 Renown. The hero's star level equals its tier (1★ → 2★ → 3★), which upgrades its stats and ability values. *(M2 raised these from 6 / 14: at the old values nearly every bot reached Master.)*
+- Earns **Renown**: +2 per combat, +1 more per win, +3 for 3-starring any unit.
+- **Ascension:** Novice (start) → **Veteran** at 13 Renown → **Master** at 33 Renown. The hero's star level equals its tier (1★ → 2★ → 3★), which upgrades its stats and ability values. *(Until 2026-12-17 it was 8 / 20 with +1 per combat. Winners then climbed twice as fast as losers, and a champion one tier ahead wins about nine fights in ten.)*
 - Each tier unlocks its followers into your **private follower pool** (only you can roll them; 9 copies of each follower, same 3-star rules as other units).
 - Followers have **both** Domains plus Classes. Novice-tier followers cost 1–2, Veteran-tier cost 3, Master-tier cost 4–5.
 - Each champion has a **kit**: one thing only they do, which a player can repeat after hearing it once. Its name, text and numbers (per tier) are under `kit` in `data/champions.json`. What happens between fights is a `ChampionKit` (`GameLoop/ChampionKits.cs`), what happens in a fight a `CombatEffect` with the same ID (`Traits/ChampionEffects.cs`).

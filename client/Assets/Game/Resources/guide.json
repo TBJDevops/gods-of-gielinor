@@ -44,7 +44,7 @@
     {
       "title": "Units and stars",
       "lines": [
-        "Three copies of a unit combine into one with two stars; three of those make three stars. Every star gives much more health and damage, and a stronger ability.",
+        "Three copies of a unit combine into one with two stars; three of those make three stars, and then the unit leaves your shop. Every star gives much more health and damage, and a stronger ability.",
         "A unit gains mana when it attacks and when it is hit. With enough mana it uses its ability.",
         "Put sturdy units in front and those with a long range at the back."
       ]

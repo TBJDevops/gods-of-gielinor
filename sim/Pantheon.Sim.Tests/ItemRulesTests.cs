@@ -463,9 +463,9 @@ public class ItemRulesTests
     {
         var def = Data.God(god)!;
         Assert.NotEqual(Describe.Power(def), Describe.Power(def, 2));
-        CombatResult Run(int tier, int times)
+        CombatResult Run(ulong seed, int tier, int times)
         {
-            var setup = new CombatSetup(5).Team(0, "saradomin_knight", "barbarian", "cyclops", "thief").Team(1, "gargoyle", "zaros_warrior", "hobgoblin", "bloodveld");
+            var setup = new CombatSetup(seed).Team(0, "saradomin_knight", "barbarian", "cyclops", "thief").Team(1, "gargoyle", "zaros_warrior", "hobgoblin", "bloodveld");
             for (int i = 0; i < times; i++) setup.AddEffect(0, new EffectRef(god, def.Values, tier));
             return new CombatSim(Data, setup).Run();
         }
@@ -477,8 +477,10 @@ public class ItemRulesTests
             "zaros" => r.Events.Where(e => e.Type == "spawn" && e.Kind == "shade").Sum(e => e.Amount!.Value),
             _ => r.Events.Count(e => e.Type == "damage" && e.Amount == 0),
         };
-        Assert.True(Seen(Run(2, 1)) > Seen(Run(1, 1)), "whisper");
-        Assert.True(Seen(Run(1, 2)) > Seen(Run(1, 1)), "wrath");
+        // Over several fights: in a single one, hitting faster can also make it last longer.
+        int Total(int tier, int times) => Enumerable.Range(1, 20).Sum(seed => Seen(Run((ulong)seed, tier, times)));
+        Assert.True(Total(2, 1) > Total(1, 1), "whisper");
+        Assert.True(Total(1, 2) > Total(1, 1), "wrath");
     }
 
     [Fact]

@@ -64,7 +64,7 @@
     {
       "id": "callisto", "name": "Callisto", "cost": 4, "category": "neutral",
       "domains": [], "classes": ["beast", "brute"], "kin": null, "faction": "wilderness", "attack_style": "claws",
-      "stats": { "hp": 1140, "ad": 135, "as": 440, "windup": 10, "armor": 45, "mr": 45, "range": 1, "mana_start": 30, "mana_max": 100 },
+      "stats": { "hp": 1240, "ad": 145, "as": 440, "windup": 10, "armor": 45, "mr": 45, "range": 1, "mana_start": 30, "mana_max": 100 },
       "ability": {
         "id": "callistos_roar", "name": "Callisto's Roar",
         "text": "Enemies within {radius} hexes take {damage} physical damage, are thrown {push} hexes back and attack {slow_pm%} slower for {slow_ticks s}.",

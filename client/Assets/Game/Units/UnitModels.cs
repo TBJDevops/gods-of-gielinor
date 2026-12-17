@@ -462,7 +462,7 @@ namespace Pantheon.Client.Units
             {
                 case "stun": case "root": case "silence": case "taunt": case "slow": case "weaken": case "sunder": case "vulnerable":
                 case "mr_shred": case "holy_light_shred": case "heal_cut": case "bleed": case "poison": case "burn": case "spectre_stench":
-                case "airborne": case "holy_shield": case "dragonfire": case "heat": case "dragonkin_fire": case "trial_of_combat": case "trial_of_combat_magic":
+                case "airborne": case "holy_shield": case "dragonfire": case "grave_chill": case "heat": case "dragonkin_fire": case "trial_of_combat": case "trial_of_combat_magic":
                 case "hop_and_shoot": case "scarabs": case "roots": case "fixture": case "fire_shield_down":
                     return false;
                 default: return true;

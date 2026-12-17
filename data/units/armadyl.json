@@ -60,11 +60,11 @@
       "id": "flight_kilisa", "name": "Flight Kilisa", "category": "god", "cost": 3,
       "domains": ["tempest"], "classes": ["rogue", "berserker"], "kin": "winged",
       "attack_style": "slash",
-      "stats": { "hp": 910, "ad": 64, "as": 950, "windup": 4, "armor": 35, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "stats": { "hp": 980, "ad": 64, "as": 950, "windup": 4, "armor": 35, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
       "ability": {
         "id": "death_from_above", "name": "Death from Above",
         "text": "Dives on the enemy with the least health for {damage} physical damage. If it dies, Kilisa dives again (up to {dives} times).",
-        "values": { "damage": [250, 375, 570], "dives": 3 }
+        "values": { "damage": [300, 450, 680], "dives": 3 }
       }
     },
     {

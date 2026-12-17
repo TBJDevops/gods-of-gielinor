@@ -49,7 +49,7 @@
       "items": ["component"],
       "favor": {"round": 3, "tier": "rune"},
       "power_pm": 980,
-      "legend_pm": 1090,
+      "legend_pm": 1055,
       "units": [["saradomin_knight", 2, 2, 0], ["saradomin_knight", 1, 4, 0], ["saradomin_ranger", 2, 3, 3]],
       "twists": [
         {
@@ -69,14 +69,14 @@
       "rounds": [
         {
           "name": "Contact",
-          "power_pm": 1067,
+          "power_pm": 1062,
           "items": ["component"],
           "units": [["zaros_warrior", 2, 1, 0], ["zaros_warrior", 2, 2, 0], ["zaros_warrior", 2, 3, 0], ["zaros_warrior", 2, 4, 0], ["blood_reaver", 2, 5, 0]],
           "before": [["commander", "Hit them, then walk backwards. That's the plan. The whole plan. Try to look as if you're losing."], ["commander", "It shouldn't be hard."]]
         },
         {
           "name": "They follow",
-          "power_pm": 1481,
+          "power_pm": 1485,
           "units": [
             ["zaros_warrior", 1, 1, 0], ["zaros_warrior", 1, 2, 0], ["zaros_warrior", 1, 3, 0], ["zaros_warrior", 1, 4, 0], ["zaros_warrior", 1, 5, 0],
             ["camp_ancient_mage", 1, 1, 3], ["camp_ancient_mage", 1, 3, 3], ["camp_ancient_mage", 1, 5, 3]
@@ -98,7 +98,7 @@
         },
         {
           "name": "The dead end",
-          "power_pm": 1510,
+          "power_pm": 1455,
           "items": ["component"],
           "units": [
             ["zaros_warrior", 2, 1, 0], ["zaros_warrior", 2, 2, 0], ["zaros_warrior", 2, 4, 0], ["blood_reaver", 2, 5, 0],
@@ -109,7 +109,7 @@
         {
           "name": "Her four lieutenants",
           "boss": true,
-          "power_pm": 1865,
+          "power_pm": 1805,
           "units": [["camp_glacies", 1, 1, 0], ["camp_glacies", 1, 3, 0], ["camp_umbra", 1, 5, 0], ["camp_cruor", 1, 1, 3], ["camp_cruor", 1, 3, 3], ["camp_fumus", 1, 5, 3]],
           "before": [["glacies", "The ice up there is loose, Cruor. I can hear it."], ["cruor", "You always hear ice."], ["commander", "Priests! NOW!"]]
         }
@@ -133,7 +133,7 @@
       "items": ["component"],
       "favor": {"round": 3, "tier": "rune"},
       "power_pm": 990,
-      "legend_pm": 1050,
+      "legend_pm": 1035,
       "units": [["guardian_of_armadyl", 2, 2, 0], ["armadyl_ranger", 1, 3, 3], ["armadyl_warrior", 1, 4, 0]],
       "twists": [
         {
@@ -154,39 +154,39 @@
         },
         {
           "name": "Imps in the rocks",
-          "power_pm": 1048,
+          "power_pm": 1039,
           "items": ["component"],
           "units": [["imp", 1, 0, 0], ["imp", 1, 1, 0], ["imp", 1, 2, 0], ["imp", 1, 4, 0], ["imp", 1, 5, 0], ["imp", 1, 6, 0]],
           "before": [["geerin", "Imps! Count the pieces! Count them again!"]]
         },
         {
           "name": "First ambush",
-          "power_pm": 1462,
+          "power_pm": 1375,
           "units": [["bloodveld", 2, 1, 0], ["bloodveld", 2, 3, 0], ["tstanon_karlak", 1, 5, 0], ["zamorak_ranger", 1, 3, 3]]
         },
         {
           "name": "The narrow bend",
-          "power_pm": 1250,
+          "power_pm": 1245,
           "items": ["component"],
           "units": [["bloodveld", 2, 2, 0], ["bloodveld", 2, 4, 0], ["zamorak_ranger", 2, 1, 3], ["zamorak_ranger", 2, 3, 3], ["zamorak_monk", 1, 5, 3]],
           "before": [["geerin", "They want the sword in one piece. They don't want us in any particular number."]]
         },
         {
           "name": "Fire on the slope",
-          "power_pm": 1590,
+          "power_pm": 1350,
           "items": ["component"],
           "units": [["tstanon_karlak", 1, 1, 0], ["tstanon_karlak", 1, 3, 0], ["bloodveld", 2, 5, 0], ["zakln_gritch", 1, 2, 3], ["zamorak_monk", 1, 4, 3]]
         },
         {
           "name": "The second ambush",
-          "power_pm": 1315,
+          "power_pm": 1320,
           "units": [["tstanon_karlak", 1, 1, 0], ["tstanon_karlak", 1, 2, 0], ["imp", 2, 4, 0], ["imp", 2, 5, 0], ["zakln_gritch", 1, 2, 3], ["zakln_gritch", 1, 4, 3]],
           "before": [["balfrug", "I can smell it from here, birds. A weapon that has killed a god. It smells delicious."]]
         },
         {
           "name": "Balfrug Kreeyath",
           "boss": true,
-          "power_pm": 1320,
+          "power_pm": 1180,
           "units": [["tstanon_karlak", 1, 1, 0], ["tstanon_karlak", 1, 3, 0], ["bloodveld", 2, 5, 0], ["balfrug_kreeyath", 2, 3, 2], ["zakln_gritch", 1, 3, 3]],
           "before": [["balfrug", "Last chance. Leave the cart, keep your feathers."]]
         }
@@ -214,7 +214,7 @@
       "items": ["component", "component"],
       "favor": {"round": 4, "tier": "rune"},
       "power_pm": 1000,
-      "legend_pm": 1065,
+      "legend_pm": 1035,
       "units": [["saradomin_knight", 2, 2, 0], ["armadyl_ranger", 2, 3, 3], ["bloodveld", 2, 4, 0]],
       "twists": [
         {
@@ -228,20 +228,20 @@
       "rounds": [
         {
           "name": "For Saradomin",
-          "power_pm": 1398,
+          "power_pm": 1343,
           "items": ["component"],
           "units": [["bloodveld", 2, 1, 0], ["bloodveld", 2, 3, 0], ["tstanon_karlak", 1, 5, 0], ["zamorak_ranger", 2, 3, 3]],
           "before": [["zilyana", "You there, mercenary. You fight for the light today. Stand up straight."]]
         },
         {
           "name": "For Zamorak",
-          "power_pm": 1338,
+          "power_pm": 1366,
           "units": [["saradomin_knight", 2, 1, 0], ["saradomin_knight", 2, 3, 0], ["justiciar_zachariah", 1, 5, 0], ["saradomin_priest", 1, 3, 3]],
           "before": [["kril", "I will pay you double what she paid. She paid in blessings, yes? Ha!"]]
         },
         {
           "name": "For Armadyl",
-          "power_pm": 929,
+          "power_pm": 910,
           "items": ["component"],
           "units": [
             ["hobgoblin", 2, 1, 0], ["hobgoblin", 2, 2, 0], ["hobgoblin", 2, 3, 0], ["hobgoblin", 2, 4, 0], ["ork_warrior", 1, 5, 0],
@@ -251,7 +251,7 @@
         },
         {
           "name": "For Saradomin, again",
-          "power_pm": 1190,
+          "power_pm": 1200,
           "items": ["component"],
           "units": [
             ["ork_warrior", 1, 1, 0], ["ork_warrior", 1, 2, 0], ["ork_warrior", 1, 3, 0], ["ork_warrior", 1, 4, 0], ["cyclops", 2, 5, 0],
@@ -261,14 +261,14 @@
         },
         {
           "name": "For Zamorak, again",
-          "power_pm": 1560,
+          "power_pm": 1400,
           "units": [["armadyl_warrior", 2, 1, 0], ["armadyl_warrior", 2, 3, 0], ["flight_kilisa", 1, 5, 0], ["wingman_skree", 1, 2, 3], ["armadyl_ranger", 2, 4, 3]],
           "before": [["kril", "Birds in the rafters. Bring them down, and watch your hat."]]
         },
         {
           "name": "General Graardor",
           "boss": true,
-          "power_pm": 1495,
+          "power_pm": 1545,
           "units": [["general_graardor", 2, 2, 0, ["berserker_ring"]], ["sergeant_strongstack", 1, 4, 0], ["sergeant_steelwill", 1, 2, 3], ["sergeant_grimspike", 1, 4, 3]],
           "before": [["graardor", "SMALL ONES FIGHT FOR EVERYONE. GRAARDOR FIGHTS FOR ONE."], ["graardor", "CHOOSE WHICH LEG YOU KEEP."]]
         }
@@ -292,8 +292,8 @@
       "stage": 4,
       "items": ["component", "component"],
       "favor": {"round": 5, "tier": "dragon"},
-      "power_pm": 1035,
-      "legend_pm": 1025,
+      "power_pm": 985,
+      "legend_pm": 1110,
       "units": [["guardian_of_armadyl", 2, 2, 0], ["armadyl_ranger", 2, 3, 3], ["flight_kilisa", 1, 4, 0]],
       "twists": [
         {
@@ -334,36 +334,36 @@
       "rounds": [
         {
           "name": "The common hall",
-          "power_pm": 1067,
+          "power_pm": 1113,
           "units": [["hobgoblin", 2, 1, 0], ["bloodveld", 2, 3, 0], ["saradomin_knight", 2, 5, 0], ["zamorak_ranger", 2, 2, 3], ["saradomin_ranger", 2, 4, 3]],
           "before": [["kree", "Four banners hang here. I would like there to be one. I do not mind a great deal which door you begin with."]]
         },
         {
           "name": "The first door",
-          "power_pm": 851,
+          "power_pm": 901,
           "units": [["starlight", 2, 1, 0], ["justiciar_zachariah", 1, 3, 0], ["saradomin_knight", 2, 5, 0], ["growler", 1, 3, 3]]
         },
         {
           "name": "The second door",
-          "power_pm": 975,
+          "power_pm": 1016,
           "units": [["sergeant_strongstack", 2, 2, 0], ["ork_warrior", 2, 4, 0], ["sergeant_steelwill", 1, 2, 3], ["sergeant_grimspike", 1, 4, 3]],
           "before": [["kree", "They'll have heard you through the wall. Knocking would be a waste of time."]]
         },
         {
           "name": "The third door",
-          "power_pm": 1165,
+          "power_pm": 1230,
           "units": [["tstanon_karlak", 1, 1, 0], ["tstanon_karlak", 1, 3, 0], ["bloodveld", 3, 5, 0], ["zakln_gritch", 1, 2, 3], ["balfrug_kreeyath", 1, 4, 3]]
         },
         {
           "name": "The stair down",
-          "power_pm": 1355,
+          "power_pm": 1350,
           "units": [["tstanon_karlak", 2, 1, 0], ["tstanon_karlak", 2, 2, 0], ["imp", 2, 4, 0], ["imp", 2, 5, 0], ["zamorak_monk", 2, 2, 3], ["zakln_gritch", 1, 4, 3]],
           "before": [["kril", "So. The sell-sword. You took my gold, and now you have come for the rest of it."]]
         },
         {
           "name": "K'ril Tsutsaroth",
           "boss": true,
-          "power_pm": 1655,
+          "power_pm": 1570,
           "units": [["kril_tsutsaroth", 2, 2, 0, ["amulet_of_blood_fury"]], ["tstanon_karlak", 1, 4, 0], ["zakln_gritch", 1, 2, 3], ["balfrug_kreeyath", 1, 4, 3]],
           "before": [["kril", "Attack them! ATTACK THEM, you dogs! Must I do everything?"]]
         }
@@ -388,8 +388,8 @@
       "stage": 4,
       "items": ["component", "component", "component"],
       "favor": {"round": 3, "tier": "rune"},
-      "power_pm": 960,
-      "legend_pm": 1135,
+      "power_pm": 980,
+      "legend_pm": 1115,
       "units": [["saradomin_knight", 2, 2, 0], ["saradomin_ranger", 2, 3, 3], ["justiciar_zachariah", 1, 4, 0], ["saradomin_priest", 1, 5, 3]],
       "twists": [
         {
@@ -404,7 +404,7 @@
       "rounds": [
         {
           "name": "The chanting priests",
-          "power_pm": 1242,
+          "power_pm": 1269,
           "items": ["component"],
           "units": [
             ["zaros_warrior", 2, 1, 0], ["zaros_warrior", 2, 2, 0], ["zaros_warrior", 2, 3, 0], ["zaros_warrior", 2, 4, 0], ["blood_reaver", 2, 5, 0],
@@ -426,14 +426,14 @@
         },
         {
           "name": "Soldiers in the ice",
-          "power_pm": 1384,
+          "power_pm": 1403,
           "items": ["component"],
           "units": [["camp_ice_warrior", 2, 1, 0], ["camp_ice_warrior", 2, 3, 0], ["camp_ice_warrior", 2, 5, 0], ["zaros_warrior", 3, 3, 1], ["camp_ancient_mage", 3, 3, 3]],
           "before": [["commander", "Those men have been in there since the Third Age. Why are they getting UP?"]]
         },
         {
           "name": "The Zarosian vanguard",
-          "power_pm": 1495,
+          "power_pm": 1520,
           "items": ["grimy_herb_sack", "component"],
           "units": [
             ["zaros_warrior", 2, 1, 0], ["zaros_warrior", 2, 2, 0], ["zaros_warrior", 2, 4, 0], ["blood_reaver", 3, 5, 0],
@@ -442,7 +442,7 @@
         },
         {
           "name": "Blood on the ice",
-          "power_pm": 1495,
+          "power_pm": 1440,
           "units": [
             ["blood_reaver", 3, 1, 0], ["blood_reaver", 3, 2, 0], ["blood_reaver", 3, 4, 0], ["camp_ice_warrior", 2, 5, 0],
             ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
@@ -480,8 +480,8 @@
       "stage": 5,
       "items": ["component", "component", "component", "component"],
       "favor": {"round": 2, "tier": "dragon"},
-      "power_pm": 980,
-      "legend_pm": 1110,
+      "power_pm": 1020,
+      "legend_pm": 1080,
       "units": [["saradomin_knight", 2, 2, 0], ["bloodveld", 2, 4, 0], ["armadyl_ranger", 2, 3, 3], ["ork_warrior", 2, 3, 0]],
       "twists": [
         {
@@ -511,21 +511,21 @@
       "rounds": [
         {
           "name": "The outer hall",
-          "power_pm": 1504,
+          "power_pm": 1541,
           "items": ["component"],
           "units": [["zaros_warrior", 2, 1, 0], ["zaros_warrior", 2, 2, 0], ["zaros_warrior", 2, 4, 0], ["blood_reaver", 2, 5, 0], ["camp_ancient_mage", 2, 3, 3]],
           "before": [["zilyana", "For the record, I'm against this."], ["kril", "As am I."], ["graardor", "GRAARDOR DOESN'T MIND."], ["kree", "Then we're agreed."]]
         },
         {
           "name": "The reavers' gallery",
-          "power_pm": 1177,
+          "power_pm": 1214,
           "items": ["component"],
           "units": [["blood_reaver", 3, 1, 0], ["blood_reaver", 3, 3, 0], ["blood_reaver", 3, 5, 0], ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]],
           "before": [["kree", "The sky is missing in here. I dislike it."]]
         },
         {
           "name": "The frozen legion",
-          "power_pm": 1573,
+          "power_pm": 1550,
           "units": [
             ["camp_ice_warrior", 2, 1, 0], ["camp_ice_warrior", 2, 2, 0], ["zaros_warrior", 2, 4, 0], ["zaros_warrior", 2, 5, 0],
             ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
@@ -543,7 +543,7 @@
         },
         {
           "name": "The last guard",
-          "power_pm": 1905,
+          "power_pm": 1715,
           "units": [
             ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 4, 0], ["zaros_warrior", 3, 5, 0],
             ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
@@ -553,7 +553,7 @@
         {
           "name": "Nex",
           "boss": true,
-          "power_pm": 1780,
+          "power_pm": 1725,
           "units": [["camp_nex", 1, 3, 0]],
           "before": [["nex", "AT LAST! Two thousand years, and you've brought me company!"], ["nex", "Fumus! Umbra! Cruor! Glacies! Don't fail me!"]]
         }

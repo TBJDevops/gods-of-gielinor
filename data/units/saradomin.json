@@ -5,7 +5,7 @@
       "id": "saradomin_knight", "name": "Knight of Saradomin", "category": "god", "cost": 1,
       "domains": ["holy_light"], "classes": ["knight"], "kin": "human",
       "attack_style": "slash",
-      "stats": { "hp": 770, "ad": 35, "as": 700, "windup": 5, "armor": 45, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "stats": { "hp": 730, "ad": 35, "as": 700, "windup": 5, "armor": 45, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
       "ability": {
         "id": "holy_shield", "name": "Holy Shield",
         "text": "Gains a {shield} shield for {duration s}. When it breaks, enemies next to him take {burst_damage} magic damage.",
@@ -38,7 +38,7 @@
       "id": "starlight", "name": "Starlight", "category": "god", "cost": 2,
       "domains": ["holy_light"], "classes": ["beast", "rogue"],
       "attack_style": "stab",
-      "stats": { "hp": 1370, "ad": 107, "as": 900, "windup": 4, "armor": 30, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 70 },
+      "stats": { "hp": 1060, "ad": 88, "as": 900, "windup": 4, "armor": 30, "mr": 30, "range": 1, "mana_start": 0, "mana_max": 70 },
       "ability": {
         "id": "unicorn_charge", "name": "Unicorn Charge",
         "text": "Charges the enemy with the least health and deals {damage} magic damage to every enemy around.",

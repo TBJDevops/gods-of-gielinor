@@ -477,6 +477,7 @@ namespace Pantheon.Sim.GameLoop
             var w = p.Champion == null ? Econ.SourceWeightsEarly : Econ.SourceWeightsLate;
             string? linked = p.Champion?.OtherLink(p.Patron!);
             var result = new List<(int, List<(UnitDef, int)>)>();
+            var maxed = p.Units.Where(IsMaxed).Select(u => u.Def).ToList();
 
             void AddSource(int weight, Func<UnitDef, bool> include, bool privatePool, Func<UnitDef, int>? times = null)
             {
@@ -484,7 +485,7 @@ namespace Pantheon.Sim.GameLoop
                 var units = new List<(UnitDef, int)>();
                 foreach (var u in Data.Units)
                 {
-                    if (u.Cost != cost || !include(u)) continue;
+                    if (u.Cost != cost || maxed.Contains(u) || !include(u)) continue;
                     int n = privatePool ? p.PrivatePool[u.Index] : _pool[u.Index];
                     if (n > 0) units.Add((u, times == null ? n : n * times(u)));
                 }
@@ -498,6 +499,21 @@ namespace Pantheon.Sim.GameLoop
             // Word gets around: the more units of a faction a player has, the more it sends. (Those that aren't in this game have no copies.)
             AddSource(w.Factions, u => u.Faction != null, false, u => 1 + Econ.FactionLoyalty * p.FactionUnits(u.Faction!));
             return result;
+        }
+
+        /// <summary>A three-star unit can't get better, so its owner's shop stops selling it. Once sold it can turn up again.</summary>
+        private static bool IsMaxed(OwnedUnit u) => !u.IsFixed && u.Star >= 3;
+
+        /// <summary>Puts copies of units that have just reached three stars back, also from a locked shop. Their slots stay empty, as if bought.</summary>
+        private void ClearMaxedFromShop(Player p)
+        {
+            for (int i = 0; i < p.Shop.Length; i++)
+            {
+                var def = p.Shop[i];
+                if (def == null || !p.Units.Any(u => IsMaxed(u) && u.Def == def)) continue;
+                ReturnToPool(p, def, 1);
+                p.Shop[i] = null;
+            }
         }
 
         private static bool FollowerUnlocked(Player p, string unitId)
@@ -541,7 +557,7 @@ namespace Pantheon.Sim.GameLoop
                     .GroupBy(u => (u.Def.Index, u.Star))
                     .OrderBy(g => g.Key.Index).ThenBy(g => g.Key.Star)
                     .FirstOrDefault(g => g.Count() >= 3);
-                if (group == null) return;
+                if (group == null) break;
 
                 // Keep a board copy if there is one (it stays in place), otherwise the oldest bench copy.
                 var ordered = group.OrderByDescending(u => u.OnBoard).ThenBy(u => u.InstanceId).Take(3).ToList();
@@ -555,6 +571,7 @@ namespace Pantheon.Sim.GameLoop
                 if (!keeper.OnBoard && keeper.BenchSlot < 0) keeper.BenchSlot = FreeBenchSlot(p);
                 if (keeper.Star == 3 && p.Champion != null) AddRenown(p, Econ.RenownPerThreeStar);
             }
+            ClearMaxedFromShop(p);
         }
 
         // =====================================================================

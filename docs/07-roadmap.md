@@ -84,6 +84,7 @@ Goal: answer "is this fun?" with the real look.
 - [x] All PvE rounds
 - [x] 4 boards (there are 7)
 - [ ] Balance passes with the balance runner + playtests
+  - 2026-12-17, from 10,000 bot games: champions reach their tiers closer together (uneven champion fights 16% → 11%), early beasts and the top trait steps weaker, ignored units, traits and favors stronger, Holy Light (6) now clearly better than (4) (its lightning no longer gets weaker at six), Dharok, his followers, Starlight and the Knight of Saradomin trimmed to pay for it, the 4-unit steps of Chaos, Tempest, Knight and Undead made worth their units. Still off: Saradomin with Dharok (3.94) against Saradomin with Vannaka (4.92), a champion one tier ahead still wins about 90% of fights, early beasts still strong for their cost, Callisto and Bouncer weak, `winged` (2) does almost nothing.
 - [ ] Tutorial / first-game guidance
 
 ## M7 — Release: on hold

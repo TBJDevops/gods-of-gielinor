@@ -69,6 +69,8 @@ Shared pools (god, neutral and faction units) are per lobby. Only the four facti
 
 When a player is eliminated, their units return to the shared pools.
 
+**A unit you own with three stars no longer appears in your shop**, because more copies are of no use to you. Copies still in your shop when it gets its third star go back to the pool and leave their slots empty, also in a locked shop. Other players still find it. If you sell it, it can turn up again. Loot and the Grand Exchange are not affected.
+
 ## Star levels
 
 3 copies → 2-star, 3 two-stars → 3-star. Stat multiplier (HP and damage): 1★ ×1.0 · 2★ ×1.8 · 3★ ×3.24. Ability values have their own per-star numbers.

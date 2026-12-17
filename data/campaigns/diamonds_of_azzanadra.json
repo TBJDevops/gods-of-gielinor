@@ -47,8 +47,8 @@
       "income": 5,
       "stage": 2,
       "favor": {"round": 2, "tier": "steel"},
-      "power_pm": 870,
-      "legend_pm": 1155,
+      "power_pm": 980,
+      "legend_pm": 1000,
       "units": [["zaros_warrior", 1, 2, 0], ["blood_reaver", 1, 4, 0]],
       "twists": [
         {
@@ -60,11 +60,11 @@
           "units": [["camp_stranger", 1, 3, 3]]
         }
       ],
-      "challenge": {"id": "few_losses", "text": "Lose no more than 10 units in the rounds you win.", "values": {"units": 10}},
+      "challenge": {"id": "few_losses", "text": "Lose no more than 12 units in the rounds you win.", "values": {"units": 12}},
       "rounds": [
         {
           "name": "Desert manners",
-          "power_pm": 1200,
+          "power_pm": 1237,
           "units": [["camp_bandit", 1, 1, 0], ["camp_bandit", 1, 2, 0], ["camp_bandit", 1, 3, 0], ["camp_bandit", 1, 4, 0], ["camp_jackal", 1, 5, 0]],
           "before": [
             ["smith", "Just ask them nicely about the tablet. Oh, and don't wear anything with a star on it."],
@@ -73,14 +73,14 @@
         },
         {
           "name": "The camp's champions",
-          "power_pm": 1449,
+          "power_pm": 1453,
           "items": ["component"],
           "units": [["camp_bandit", 1, 1, 0], ["camp_bandit", 1, 2, 0], ["camp_bandit", 1, 3, 0], ["camp_bandit", 1, 4, 0], ["camp_bandit", 1, 5, 0]],
           "after": [["bartender", "All right, all right. You fight like one of ours. Drinks are still six hundred coins."]]
         },
         {
           "name": "Scarab hill",
-          "power_pm": 1541,
+          "power_pm": 1550,
           "units": [["camp_scarab", 2, 1, 0], ["camp_scarab", 2, 2, 0], ["camp_scarab", 2, 4, 0], ["camp_jackal", 2, 5, 0], ["camp_scarab_mage", 2, 3, 3]],
           "before": [
             ["eblis", "You asked about the pyramid. Nobody asks about the pyramid. Sit down."],
@@ -96,14 +96,14 @@
         },
         {
           "name": "Dunes by night",
-          "power_pm": 1440,
+          "power_pm": 1435,
           "items": ["component"],
           "units": [["camp_mummy", 1, 1, 0], ["camp_mummy", 1, 3, 0], ["camp_mummy", 1, 5, 0], ["camp_scarab_mage", 1, 3, 3]],
           "before": [["stranger", "You have something that isn't yours."]]
         },
         {
           "name": "The bandit king's guard",
-          "power_pm": 1230,
+          "power_pm": 1200,
           "units": [
             ["camp_bandit", 2, 1, 0], ["camp_bandit", 2, 2, 0], ["camp_bandit", 2, 3, 0], ["camp_bandit", 2, 4, 0], ["camp_bandit", 2, 5, 0],
             ["thief", 2, 2, 3], ["thief", 2, 4, 3]
@@ -113,7 +113,7 @@
         {
           "name": "The Stranger",
           "boss": true,
-          "power_pm": 2125,
+          "power_pm": 1935,
           "units": [["camp_bandit", 2, 1, 0], ["camp_bandit", 2, 3, 0], ["camp_bandit", 2, 5, 0], ["camp_stranger", 1, 3, 1, ["dragon_dagger"]]],
           "before": [["stranger", "Nothing personal. Whoever carries a diamond dies. I have done this for a very long time."]]
         }
@@ -139,8 +139,8 @@
       "stage": 3,
       "items": ["component"],
       "favor": {"round": 4, "tier": "rune"},
-      "power_pm": 980,
-      "legend_pm": 1040,
+      "power_pm": 1010,
+      "legend_pm": 1030,
       "units": [["zaros_warrior", 2, 2, 0], ["blood_reaver", 1, 4, 0], ["fumus", 1, 3, 3]],
       "twists": [
         {
@@ -154,7 +154,7 @@
       "rounds": [
         {
           "name": "The Canifis road",
-          "power_pm": 1577,
+          "power_pm": 1541,
           "items": ["component"],
           "units": [["camp_ghoul", 2, 1, 0], ["camp_ghoul", 2, 3, 0], ["camp_bat", 2, 5, 0]],
           "before": [
@@ -164,7 +164,7 @@
         },
         {
           "name": "Wolves at the fence",
-          "power_pm": 1522,
+          "power_pm": 1444,
           "units": [["camp_werewolf", 2, 2, 0], ["camp_werewolf", 2, 4, 0]]
         },
         {
@@ -175,13 +175,13 @@
         },
         {
           "name": "The swamp",
-          "power_pm": 1735,
+          "power_pm": 1700,
           "units": [["camp_ghoul", 2, 1, 0], ["camp_ghoul", 2, 3, 0], ["camp_ghoul", 2, 5, 0], ["camp_ghost", 2, 3, 3]],
           "before": [["malak", "Is he worse than I am? Oh, no. But he's older. It makes him sit in the good chair."]]
         },
         {
           "name": "Fresh graves",
-          "power_pm": 1675,
+          "power_pm": 1485,
           "items": ["component"],
           "units": [
             ["camp_ghoul", 2, 1, 0], ["camp_ghoul", 2, 2, 0], ["camp_zombie", 2, 3, 0], ["camp_zombie", 2, 4, 0], ["camp_zombie", 2, 5, 0],
@@ -190,7 +190,7 @@
         },
         {
           "name": "The pack",
-          "power_pm": 1645,
+          "power_pm": 1575,
           "units": [
             ["camp_werewolf", 1, 1, 0], ["camp_werewolf", 1, 2, 0], ["camp_werewolf", 1, 3, 0], ["camp_werewolf", 1, 4, 0], ["camp_werewolf", 1, 5, 0],
             ["camp_bat", 2, 1, 3], ["camp_bat", 2, 3, 3], ["camp_bat", 2, 5, 3]
@@ -200,7 +200,7 @@
         {
           "name": "Dessous",
           "boss": true,
-          "power_pm": 1750,
+          "power_pm": 1655,
           "units": [["camp_dessous", 1, 1, 0, ["amulet_of_blood_fury"]], ["camp_ghoul", 2, 3, 0], ["camp_ghoul", 2, 5, 0], ["camp_bat", 2, 2, 3], ["camp_bat", 2, 4, 3]],
           "before": [["dessous", "Hssss! Who wakes me with KITCHEN garlic?"]]
         }
@@ -223,8 +223,8 @@
       "stage": 3,
       "items": ["component"],
       "favor": {"round": 3, "tier": "rune"},
-      "power_pm": 980,
-      "legend_pm": 1075,
+      "power_pm": 970,
+      "legend_pm": 1095,
       "units": [["zaros_warrior", 2, 2, 0], ["fumus", 2, 3, 3], ["glacies", 1, 4, 0]],
       "twists": [
         {
@@ -263,13 +263,13 @@
         },
         {
           "name": "Frozen sentries",
-          "power_pm": 1220,
+          "power_pm": 1230,
           "items": ["component"],
           "units": [["camp_ice_warrior", 2, 1, 0], ["camp_ice_warrior", 2, 2, 0], ["camp_ice_warrior", 2, 3, 0], ["camp_ice_warrior", 2, 4, 0], ["camp_ice_warrior", 2, 5, 0]]
         },
         {
           "name": "The blizzard",
-          "power_pm": 1490,
+          "power_pm": 1315,
           "items": ["component"],
           "units": [
             ["camp_ice_wolf", 2, 0, 0], ["camp_ice_wolf", 2, 1, 0], ["camp_ice_wolf", 2, 2, 0], ["camp_ice_wolf", 2, 4, 0], ["camp_ice_wolf", 2, 5, 0], ["camp_ice_troll", 1, 6, 0],
@@ -287,7 +287,7 @@
         {
           "name": "Kamil",
           "boss": true,
-          "power_pm": 1800,
+          "power_pm": 1820,
           "units": [["camp_ice_warrior", 2, 1, 0], ["camp_kamil", 1, 2, 0], ["camp_ice_warrior", 2, 4, 0], ["camp_ice_warrior", 2, 5, 0]],
           "before": [["kamil", "They all come up here warm. It never lasts."]]
         }
@@ -311,7 +311,7 @@
       "items": ["component", "component"],
       "favor": {"round": 4, "tier": "rune"},
       "power_pm": 980,
-      "legend_pm": 1090,
+      "legend_pm": 1080,
       "units": [["zaros_warrior", 2, 2, 0], ["fumus", 2, 3, 3], ["umbra", 1, 4, 1]],
       "twists": [
         {
@@ -344,13 +344,13 @@
         },
         {
           "name": "Cinders",
-          "power_pm": 1467,
+          "power_pm": 1453,
           "items": ["component"],
           "units": [["camp_pyrefiend", 2, 1, 0], ["camp_pyrefiend", 2, 2, 0], ["camp_pyrefiend", 2, 4, 0], ["camp_pyrefiend", 2, 5, 0]]
         },
         {
           "name": "The moths",
-          "power_pm": 1570,
+          "power_pm": 1575,
           "units": [
             ["camp_bat", 2, 0, 0], ["camp_bat", 2, 1, 0], ["camp_bat", 2, 2, 0], ["camp_bat", 2, 4, 0], ["camp_bat", 2, 5, 0], ["camp_bat", 2, 6, 0],
             ["camp_dust_devil", 1, 2, 1], ["camp_dust_devil", 1, 4, 1]
@@ -359,7 +359,7 @@
         },
         {
           "name": "The hot corridor",
-          "power_pm": 1830,
+          "power_pm": 1665,
           "items": ["component"],
           "units": [
             ["camp_dust_devil", 1, 0, 0], ["camp_dust_devil", 1, 1, 0], ["camp_dust_devil", 1, 2, 0], ["camp_dust_devil", 1, 4, 0], ["camp_pyrefiend", 2, 5, 0], ["camp_pyrefiend", 2, 6, 0],
@@ -377,7 +377,7 @@
         {
           "name": "Fareed",
           "boss": true,
-          "power_pm": 1885,
+          "power_pm": 1870,
           "units": [["camp_pyrefiend", 2, 1, 0], ["camp_fareed", 1, 2, 0, ["tome_of_fire"]], ["camp_pyrefiend", 2, 4, 0], ["camp_pyrefiend", 2, 5, 0]],
           "before": [["fareed", "You carried four torches through the smoke to visit a man made of fire. I'm touched."]]
         }
@@ -401,34 +401,34 @@
       "items": ["component", "component"],
       "favor": {"round": 3, "tier": "dragon"},
       "power_pm": 1000,
-      "legend_pm": 1030,
+      "legend_pm": 1070,
       "units": [["zaros_warrior", 2, 2, 0], ["umbra", 2, 3, 1], ["cruor", 1, 3, 3], ["blood_reaver", 2, 4, 0]],
       "twists": [{"id": "hidden_foes", "name": "Unseen", "text": "You can only see the left half of the enemy before the fight.", "values": {"from_col": 3}}],
       "challenge": {"id": "survivors", "text": "Have at least 4 units left when Damis falls for good.", "values": {"units": 4}},
       "rounds": [
         {
           "name": "The ladder nobody sees",
-          "power_pm": 1237,
+          "power_pm": 1228,
           "items": ["component"],
           "units": [["camp_shadow_hound", 2, 1, 0], ["camp_shadow_hound", 2, 2, 0], ["camp_shadow_hound", 2, 3, 0], ["camp_shadow_hound", 2, 4, 0], ["camp_shadow_hound", 2, 5, 0]],
           "before": [["rasolo", "Wear it and you'll see what's there. Take it off and you'll wish you hadn't worn it."], ["rasolo", "No refunds."]]
         },
         {
           "name": "Webs",
-          "power_pm": 1527,
+          "power_pm": 1513,
           "units": [
             ["camp_shadow_spider", 2, 0, 0], ["camp_shadow_spider", 2, 1, 0], ["camp_shadow_spider", 2, 2, 0], ["camp_shadow_spider", 2, 4, 0], ["camp_shadow_spider", 2, 5, 0], ["camp_shadow_spider", 2, 6, 0]
           ]
         },
         {
           "name": "Old giants",
-          "power_pm": 1642,
+          "power_pm": 1605,
           "items": ["component"],
           "units": [["camp_giant_skeleton", 2, 2, 0], ["camp_giant_skeleton", 2, 4, 0], ["camp_shadow_spider", 3, 3, 3]]
         },
         {
           "name": "Both sides of the dark",
-          "power_pm": 1820,
+          "power_pm": 1760,
           "units": [
             ["camp_shadow_hound", 1, 0, 0], ["camp_shadow_hound", 1, 1, 0], ["camp_shadow_hound", 1, 2, 0], ["camp_shadow_hound", 1, 4, 0], ["camp_shadow_hound", 1, 5, 0], ["camp_shadow_hound", 1, 6, 0],
             ["camp_ghost", 2, 1, 3], ["camp_ghost", 2, 3, 3], ["camp_ghost", 2, 5, 3]
@@ -437,7 +437,7 @@
         },
         {
           "name": "The long dark",
-          "power_pm": 1465,
+          "power_pm": 1285,
           "items": ["component"],
           "units": [
             ["camp_giant_skeleton", 2, 1, 0], ["camp_giant_skeleton", 2, 2, 0], ["camp_shadow_spider", 2, 3, 0], ["camp_shadow_spider", 2, 4, 0], ["camp_shadow_spider", 2, 5, 0],
@@ -446,7 +446,7 @@
         },
         {
           "name": "What the ring doesn't show",
-          "power_pm": 1470,
+          "power_pm": 1440,
           "units": [
             ["camp_giant_skeleton", 2, 0, 0], ["camp_giant_skeleton", 2, 1, 0], ["camp_giant_skeleton", 2, 2, 0], ["camp_giant_skeleton", 2, 4, 0], ["camp_shadow_hound", 2, 5, 0], ["camp_shadow_hound", 2, 6, 0]
           ],
@@ -455,7 +455,7 @@
         {
           "name": "Damis",
           "boss": true,
-          "power_pm": 1855,
+          "power_pm": 1770,
           "units": [["camp_shadow_hound", 3, 2, 0], ["camp_shadow_hound", 3, 4, 0], ["camp_damis", 1, 3, 1]],
           "before": [["damis", "You can see the dark, little Zarosian. Well done. Now see what stands behind it."]]
         }
@@ -480,15 +480,15 @@
       "stage": 4,
       "items": ["component", "component", "component"],
       "favor": {"round": 2, "tier": "dragon"},
-      "power_pm": 990,
-      "legend_pm": 1095,
+      "power_pm": 1020,
+      "legend_pm": 1050,
       "units": [["zaros_warrior", 2, 2, 0], ["blood_reaver", 2, 4, 0], ["fumus", 2, 3, 3], ["cruor", 1, 4, 3], ["glacies", 1, 3, 0]],
       "twists": [{"id": "no_shop", "name": "Sealed in", "text": "The doors close behind you: no shop in the last round. Prepare in the one before.", "rounds": [7]}],
       "challenge": {"id": "trait", "text": "Have the Shadow trait at its second level in the last fight.", "subject": "shadow", "values": {"tier": 2}},
       "rounds": [
         {
           "name": "The outer stair",
-          "power_pm": 1472,
+          "power_pm": 1485,
           "units": [
             ["camp_mummy", 2, 1, 0], ["camp_mummy", 2, 2, 0], ["camp_mummy", 2, 3, 0], ["camp_mummy", 2, 4, 0], ["camp_mummy", 2, 5, 0],
             ["camp_scarab_mage", 1, 1, 3], ["camp_scarab_mage", 1, 3, 3], ["camp_scarab_mage", 1, 5, 3]
@@ -497,34 +497,34 @@
         },
         {
           "name": "The pillar of blood",
-          "power_pm": 1228,
+          "power_pm": 1237,
           "items": ["component"],
           "units": [["camp_ghoul", 3, 1, 0], ["camp_dessous", 1, 2, 0], ["camp_ghoul", 3, 4, 0], ["camp_ghoul", 3, 5, 0]],
           "before": [["dessous", "Garlic AGAIN?"]]
         },
         {
           "name": "The pillar of ice",
-          "power_pm": 1099,
+          "power_pm": 1094,
           "items": ["component"],
           "units": [["camp_ice_warrior", 3, 1, 0], ["camp_kamil", 1, 2, 0], ["camp_ice_warrior", 3, 4, 0], ["camp_ice_warrior", 3, 5, 0]],
           "before": [["kamil", "Cold, isn't it. No? Give it a moment."]]
         },
         {
           "name": "The pillar of smoke",
-          "power_pm": 1405,
+          "power_pm": 1420,
           "items": ["component"],
           "units": [["camp_pyrefiend", 3, 1, 0], ["camp_fareed", 1, 2, 0], ["camp_pyrefiend", 3, 4, 0], ["camp_pyrefiend", 3, 5, 0]]
         },
         {
           "name": "The pillar of shadow",
-          "power_pm": 1955,
+          "power_pm": 1780,
           "items": ["grimy_herb_sack", "component"],
           "units": [["camp_shadow_hound", 3, 2, 0], ["camp_shadow_hound", 3, 4, 0], ["camp_damis", 1, 3, 1]],
           "before": [["damis", "Did you think twice would be enough?"]]
         },
         {
           "name": "The inner chambers",
-          "power_pm": 1455,
+          "power_pm": 1460,
           "units": [
             ["camp_mummy", 2, 0, 0], ["camp_mummy", 2, 1, 0], ["camp_mummy", 2, 2, 0], ["camp_mummy", 2, 4, 0], ["camp_mummy", 2, 5, 0], ["camp_scarab", 2, 6, 0],
             ["camp_scarab_mage", 2, 1, 3], ["camp_scarab_mage", 2, 2, 3], ["camp_scarab_mage", 2, 3, 3], ["camp_scarab_mage", 2, 4, 3], ["camp_scarab_mage", 2, 5, 3]
@@ -535,7 +535,7 @@
         {
           "name": "The four guardians",
           "boss": true,
-          "power_pm": 1400,
+          "power_pm": 1370,
           "units": [["camp_kamil", 1, 1, 0], ["camp_dessous", 1, 3, 0], ["camp_fareed", 1, 5, 0], ["camp_damis", 1, 3, 1]],
           "before": [
             ["fareed", "All together, this time."],

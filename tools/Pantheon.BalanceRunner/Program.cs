@@ -8,14 +8,18 @@ using Pantheon.Sim.Samples;
 using Pantheon.Sim.Traits;
 
 // Runs many bot-only games and reports how patrons, units, traits and champions perform.
-// Usage: dotnet run -c Release --project tools/Pantheon.BalanceRunner -- [--games N] [--seed S] [--out DIR] [--players N]
+// Usage: dotnet run -c Release --project tools/Pantheon.BalanceRunner -- [--games N] [--seed S] [--out DIR] [--players N] [--threads N] [--fights]
 // Writes players.csv, patrons.csv, units.csv, traits.csv, items.csv and favors.csv to DIR (default: balance-out) and prints a summary.
+// --fights also writes fights.csv (both boards and the outcome of every fight between players) and damage.csv (what each unit did);
+// tools/Pantheon.BalanceRunner/analyse.py turns them into the strength of each unit and trait on boards of equal worth.
 // Bot games are a rough signal: bots play simply, so treat results as "what's obviously off", not final balance.
 
 int games = 200;
 ulong firstSeed = 1;
 string outDir = "balance-out";
 int? players = null;
+int threads = Environment.ProcessorCount;
+bool withFights = false;
 for (int i = 0; i < args.Length; i++)
 {
     switch (args[i])
@@ -24,6 +28,8 @@ for (int i = 0; i < args.Length; i++)
         case "--seed": firstSeed = ulong.Parse(args[++i]); break;
         case "--out": outDir = args[++i]; break;
         case "--players": players = int.Parse(args[++i]); break;
+        case "--threads": threads = int.Parse(args[++i]); break;
+        case "--fights": withFights = true; break;
     }
 }
 
@@ -37,7 +43,15 @@ if (errors.Count > 0)
 
 var watch = System.Diagnostics.Stopwatch.StartNew();
 var results = new Game[games];
-Parallel.For(0, games, i => results[i] = GameRunner.RunBotGame(data, firstSeed + (ulong)i, players));
+Directory.CreateDirectory(outDir);
+var fightLog = withFights ? new FightLog(Path.Combine(outDir, "fights.csv")) : null;
+Parallel.For(0, games, new ParallelOptions { MaxDegreeOfParallelism = threads }, i =>
+{
+    ulong seed = firstSeed + (ulong)i;
+    results[i] = fightLog == null ? GameRunner.RunBotGame(data, seed, players) : fightLog.Run(data, seed, players);
+    foreach (var f in results[i].History[^1].Fights) f.Result = null; // the last round's combat logs are large
+});
+fightLog?.Finish(Path.Combine(outDir, "damage.csv"));
 watch.Stop();
 
 // ---------- Collect rows ----------
@@ -46,7 +60,6 @@ for (int g = 0; g < games; g++)
     foreach (var p in results[g].Players)
         rows.Add(new Row(g, firstSeed + (ulong)g, p, ActiveTraits(data, p.FinalBoard)));
 
-Directory.CreateDirectory(outDir);
 var inv = CultureInfo.InvariantCulture;
 string F(double v) => v.ToString("0.00", inv);
 

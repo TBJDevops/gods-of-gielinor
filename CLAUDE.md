@@ -111,6 +111,7 @@ dotnet run --project tools/Pantheon.Demo                     # readable log of t
 dotnet run --project tools/Pantheon.Demo -- --seed 7 --json  # raw event log
 dotnet run --project tools/Pantheon.Demo -- --sweep 1000     # win counts over seeds 1..1000 (add --swap to swap sides)
 dotnet run -c Release --project tools/Pantheon.BalanceRunner -- --games 500   # bot games; CSVs in balance-out/
+dotnet run -c Release --project tools/Pantheon.BalanceRunner -- --games 2000 --threads 10 --fights --out <dir>   # also every fight; then: python tools/Pantheon.BalanceRunner/analyse.py out.json <dir>
 dotnet run -c Release --project tools/Pantheon.CampaignRunner -- --runs 200   # finish rate of every campaign chapter; --tune sets its strength
 ```
 

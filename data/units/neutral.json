@@ -60,11 +60,11 @@
       "id": "duradel", "name": "Duradel", "category": "neutral", "cost": 3,
       "domains": [], "classes": ["slayer", "commander"], "kin": "human",
       "attack_style": "slash",
-      "stats": { "hp": 880, "ad": 68, "as": 750, "windup": 5, "armor": 35, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
+      "stats": { "hp": 1000, "ad": 68, "as": 750, "windup": 5, "armor": 35, "mr": 35, "range": 1, "mana_start": 20, "mana_max": 80 },
       "ability": {
         "id": "slayers_dart", "name": "Slayer's Dart",
         "text": "Hits the healthiest enemy for {damage} plus {hp_pm%} of its max health as magic damage.",
-        "values": { "damage": [180, 270, 400], "hp_pm": [80, 100, 120] }
+        "values": { "damage": [215, 325, 475], "hp_pm": [80, 100, 120] }
       }
     },
     {

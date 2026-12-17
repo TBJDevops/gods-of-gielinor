@@ -78,7 +78,9 @@ namespace Pantheon.Sim.Traits
 
         public override void OnAttackLanded(CombatSim sim, ActiveEffect t, CombatUnit attacker, CombatUnit target)
         {
-            if (t.Covers(attacker)) sim.AddStatus(target, "slow", StatusKind.AttackSpeed, -t.V("slow_pm"), t.V("slow_ticks"), attacker);
+            if (!t.Covers(attacker)) return;
+            sim.AddStatus(target, "slow", StatusKind.AttackSpeed, -t.V("slow_pm"), t.V("slow_ticks"), attacker);
+            if (t.V("weaken_pm") > 0) sim.AddStatus(target, "grave_chill", StatusKind.DamageAmp, -t.V("weaken_pm"), t.V("slow_ticks"), attacker);
         }
     }
 

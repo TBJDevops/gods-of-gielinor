@@ -16,7 +16,7 @@
       "id": "basilisk", "name": "Basilisk", "category": "follower", "cost": 1,
       "domains": ["holy_light", "chaos"], "classes": ["beast"],
       "attack_style": "bite",
-      "stats": { "hp": 1100, "ad": 91, "as": 600, "windup": 5, "armor": 30, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "stats": { "hp": 1000, "ad": 91, "as": 600, "windup": 5, "armor": 30, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
       "ability": {
         "id": "petrifying_gaze", "name": "Petrifying Gaze",
         "text": "Hits its target for {damage} magic damage and stuns it for {stun_ticks s}.",

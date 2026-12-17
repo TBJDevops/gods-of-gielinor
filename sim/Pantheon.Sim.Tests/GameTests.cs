@@ -123,6 +123,50 @@ public class GameTests
     }
 
     [Fact]
+    public void A_three_star_unit_leaves_its_owners_shop_until_it_is_sold()
+    {
+        var g = NewGame(players: 2);
+        var p = g.Players[0];
+        var def = p.Shop[0]!;
+        int copies = g.PoolCount(def.Id) + g.Players.Sum(q => q.Shop.Count(s => s == def));
+        int Accounted() => g.PoolCount(def.Id) + g.Players.Sum(q => q.Shop.Count(s => s == def) + q.Units.Where(u => u.Def == def).Sum(u => u.Copies));
+
+        // Eight copies first; then a shop with two more, of which only one is needed.
+        while (p.Units.Where(u => u.Def == def).Sum(u => u.Copies) < 8)
+        {
+            p.Gold = 10;
+            int slot = Array.IndexOf(p.Shop, def);
+            if (slot < 0) g.Reroll(0);
+            else Assert.Equal(ActionError.None, g.Buy(0, slot));
+        }
+        while (p.Shop.Count(s => s == def) < 2) { p.Gold = 10; g.Reroll(0); }
+        p.Gold = 10;
+        g.Buy(0, Array.IndexOf(p.Shop, def));
+        var unit = p.Units.Single(u => u.Def == def);
+        Assert.Equal(3, unit.Star);
+        Assert.DoesNotContain(def, p.Shop); // the other copy went back
+        Assert.Equal(copies, Accounted());
+
+        bool other = false;
+        for (int i = 0; i < 100; i++)
+        {
+            p.Gold = g.Players[1].Gold = 10;
+            g.Reroll(0);
+            g.Reroll(1);
+            Assert.DoesNotContain(def, p.Shop);
+            Assert.All(p.Shop, s => Assert.NotNull(s));
+            other |= g.Players[1].Shop.Contains(def);
+        }
+        Assert.True(other); // everyone else can still find it
+        Assert.Equal(copies, Accounted());
+
+        g.Sell(0, unit.InstanceId);
+        bool back = false;
+        for (int i = 0; i < 100 && !back; i++) { p.Gold = 10; g.Reroll(0); back = p.Shop.Contains(def); }
+        Assert.True(back);
+    }
+
+    [Fact]
     public void Board_slots_equal_level()
     {
         var g = NewGame();

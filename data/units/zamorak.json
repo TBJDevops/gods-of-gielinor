@@ -5,7 +5,7 @@
       "id": "bloodveld", "name": "Bloodveld", "category": "god", "cost": 1,
       "domains": ["chaos"], "classes": ["brute"], "kin": "demon",
       "attack_style": "lash",
-      "stats": { "hp": 700, "ad": 43, "as": 850, "windup": 4, "armor": 25, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "stats": { "hp": 760, "ad": 46, "as": 850, "windup": 4, "armor": 25, "mr": 25, "range": 1, "mana_start": 0, "mana_max": 60 },
       "ability": {
         "id": "blood_frenzy", "name": "Blood Frenzy",
         "text": "Attacks {attack_speed_pm%} faster for {duration s}; twice that while below half health.",

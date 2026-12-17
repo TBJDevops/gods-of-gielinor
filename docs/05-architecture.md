@@ -151,6 +151,7 @@ MVP bot: picks a patron, chooses a target composition from the champion it gets,
 ## Balance runner
 
 `tools/Pantheon.BalanceRunner` runs thousands of bot-vs-bot games or fixed board-vs-board fights headlessly and outputs CSV: win rate by trait, by unit, by champion, by relic. Run it after every balance change.
+With `--fights` it also writes both boards of every fight, and `tools/Pantheon.BalanceRunner/analyse.py` (needs numpy) works out what each unit, trait step, item and favor adds to the chance to win. Judge units and traits by that, not by final boards: dear units are only there because their owner survived.
 
 ## Unity client structure
 

@@ -69,7 +69,7 @@ Full detail: [03-roster.md](03-roster.md#champions).
 
 - Offered at **2-1**: two champions linked to your patron, drawn at random from those available.
 - The champion is a **unique hero**: it cannot be bought, sold or duplicated, and it takes a board slot.
-- It earns **Renown** each combat and **ascends**: Novice → Veteran (8 Renown) → Master (20 Renown).
+- It earns **Renown** each combat and **ascends**: Novice → Veteran (13 Renown) → Master (33 Renown).
 - Each tier unlocks new **followers** into your **private** follower pool and upgrades the hero's kit.
 - Followers carry **both** of the champion's Domain traits. They are the glue that blends two gods.
 

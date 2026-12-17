@@ -99,16 +99,16 @@ Offered at **2-2, 3-2 and 4-2** (2-1 belongs to the champion). One reroll per ga
 | Steel | Bank interest | `bank_interest` | Gain 8 gold now. You can earn 2 more interest each round. |
 | Steel | Stocked shop | `stocked_shop` | Your next 8 rerolls are free. |
 | Steel | Rune pack | `rune_pack` | Get a component and 4 gold now, and another component at the start of the next stage. |
-| Steel | Iron rations | `iron_rations` | Restore 4 health after every round you win. Not offered in the campaign. |
+| Steel | Iron rations | `iron_rations` | Restore 5 health after every round you win. Not offered in the campaign. |
 | Steel | Front line | `front_line` | Units in your front row have 20 more armor and 20 more magic resist. |
 | Steel | Back line | `back_line` | Units in your back row attack 15% faster. |
 | Steel | Student of war | `student_of_war` | Gain 12 XP now. |
-| Steel | Loyal band | `loyal_band` | Your champion and followers have 340 more health. |
-| Steel | Small but quick | `small_but_quick` | Your units that cost 2 or less attack 20% faster. |
+| Steel | Loyal band | `loyal_band` | Your champion and followers have 450 more health. |
+| Steel | Small but quick | `small_but_quick` | Your units that cost 2 or less attack 26% faster. |
 | Rune | Knight drill, Brute drill, ... (one per class) | `drill_<class>` | Your Knights count as 1 more. Gain 5 gold now (Rogue drill: 8). |
 | Rune | God's whisper | `gods_whisper` | The power of your patron god is stronger. Gain 9 gold. |
 | Rune | Master smith | `master_smith` | Choose 1 of 4 finished items. |
-| Rune | Double Slayer points | `double_slayer_points` | Your champion gains 7 Renown now. |
+| Rune | Double Slayer points | `double_slayer_points` | Your champion gains 10 Renown now. |
 | Rune | Blood money | `blood_money` | Gain 1 gold for every 2 enemies your units kill. |
 | Rune | Redemption | `second_wind` | The first time one of your units dies in a fight, the others heal 25% of their max health. |
 | Rune | Prayer group | `prayer_group` | Whenever one of your units casts, your weakest unit heals 4.5% of its max health. |

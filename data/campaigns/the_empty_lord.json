@@ -49,7 +49,7 @@
       "income": 5,
       "stage": 2,
       "favor": {"round": 4, "tier": "steel"},
-      "power_pm": 895,
+      "power_pm": 915,
       "legend_pm": 1140,
       "units": [["zaros_warrior", 1, 2, 0], ["zaros_warrior", 1, 4, 0]],
       "challenge": {"id": "few_losses", "text": "Lose no more than 10 units in the rounds you win.", "values": {"units": 10}},
@@ -72,7 +72,7 @@
         },
         {
           "name": "The caravan road",
-          "power_pm": 1099,
+          "power_pm": 1071,
           "units": [
             ["camp_menaphite", 1, 1, 0], ["camp_menaphite", 1, 2, 0], ["camp_menaphite", 1, 3, 0], ["camp_menaphite", 1, 4, 0], ["camp_menaphite", 1, 5, 0],
             ["camp_scarab_mage", 1, 2, 3], ["camp_scarab_mage", 1, 4, 3]
@@ -84,7 +84,7 @@
         },
         {
           "name": "The jackals' hour",
-          "power_pm": 1525,
+          "power_pm": 1495,
           "items": ["component"],
           "units": [
             ["camp_jackal", 1, 0, 0], ["camp_jackal", 1, 1, 0], ["camp_jackal", 1, 2, 0], ["camp_jackal", 1, 4, 0], ["camp_jackal", 1, 5, 0], ["camp_jackal", 1, 6, 0],
@@ -93,21 +93,21 @@
         },
         {
           "name": "Tombs along the river",
-          "power_pm": 1855,
+          "power_pm": 1780,
           "items": ["component"],
           "units": [["camp_mummy", 1, 1, 0], ["camp_mummy", 1, 3, 0], ["camp_mummy", 1, 5, 0], ["camp_scarab_mage", 1, 2, 3], ["camp_scarab_mage", 1, 4, 3]],
           "before": [["enakhra", "They are raising their dead to stop us. I do admire the craftsmanship."]]
         },
         {
           "name": "The last line",
-          "power_pm": 1840,
+          "power_pm": 1800,
           "units": [["camp_menaphite", 2, 1, 0], ["camp_menaphite", 2, 3, 0], ["camp_mummy", 1, 5, 0], ["camp_scarab_mage", 1, 2, 3], ["camp_scarab_mage", 1, 4, 3]],
           "after": [["zamorak", "Write it down: the line broke at noon. And write down who broke it. Nobody else will."]]
         },
         {
           "name": "The desert's champion",
           "boss": true,
-          "power_pm": 1610,
+          "power_pm": 1580,
           "units": [
             ["camp_menaphite", 1, 1, 0], ["camp_desert_champion", 1, 2, 0], ["camp_menaphite", 1, 4, 0], ["camp_menaphite", 1, 5, 0],
             ["camp_scarab_mage", 1, 2, 3], ["camp_scarab_mage", 1, 4, 3]
@@ -137,8 +137,8 @@
       "stage": 3,
       "items": ["component"],
       "favor": {"round": 3, "tier": "rune"},
-      "power_pm": 960,
-      "legend_pm": 1110,
+      "power_pm": 970,
+      "legend_pm": 1105,
       "units": [["blood_reaver", 1, 2, 0], ["zaros_warrior", 2, 4, 0]],
       "twists": [
         {
@@ -152,7 +152,7 @@
       "rounds": [
         {
           "name": "The trail",
-          "power_pm": 1421,
+          "power_pm": 1453,
           "items": ["component"],
           "units": [["thief", 1, 1, 0], ["thief", 1, 2, 0], ["thief", 1, 3, 0], ["thief", 1, 4, 0], ["saradomin_knight", 1, 5, 0]],
           "before": [
@@ -163,25 +163,25 @@
         },
         {
           "name": "Pilgrims with swords",
-          "power_pm": 1674,
+          "power_pm": 1702,
           "units": [["saradomin_knight", 1, 2, 0], ["saradomin_knight", 1, 4, 0], ["saradomin_ranger", 1, 2, 3], ["saradomin_ranger", 1, 4, 3]]
         },
         {
           "name": "Watchfires",
-          "power_pm": 1366,
+          "power_pm": 1384,
           "items": ["component"],
           "units": [["saradomin_knight", 1, 1, 0], ["saradomin_knight", 1, 3, 0], ["saradomin_knight", 1, 5, 0], ["saradomin_ranger", 1, 2, 3], ["saradomin_priest", 1, 4, 3]],
           "before": [["kharrim", "If one bell rings, the staff is on a ship by morning. No bells, please."]]
         },
         {
           "name": "The chapel",
-          "power_pm": 1420,
+          "power_pm": 1440,
           "items": ["prayer_potion"],
           "units": [["saradomin_knight", 2, 2, 0], ["saradomin_knight", 2, 4, 0], ["saradomin_priest", 1, 2, 3], ["saradomin_priest", 1, 4, 3]]
         },
         {
           "name": "The bridge",
-          "power_pm": 1695,
+          "power_pm": 1655,
           "units": [
             ["saradomin_knight", 1, 1, 0], ["saradomin_knight", 1, 2, 0], ["starlight", 1, 4, 0], ["starlight", 1, 5, 0],
             ["saradomin_ranger", 1, 2, 3], ["saradomin_ranger", 1, 4, 3]
@@ -191,7 +191,7 @@
         {
           "name": "Keepers of the relic",
           "boss": true,
-          "power_pm": 1485,
+          "power_pm": 1525,
           "units": [["camp_relic_keeper", 1, 1, 0, ["justiciar_armour"]], ["saradomin_knight", 2, 3, 0], ["saradomin_knight", 2, 5, 0], ["saradomin_priest", 1, 2, 3], ["saradomin_ranger", 1, 4, 3]],
           "before": [["keeper", "You don't know what this is. It was made to be held by a god."], ["zamorak", "Then we shall see what it makes of me."]]
         }
@@ -217,8 +217,8 @@
       "stage": 3,
       "items": ["component"],
       "favor": {"round": 2, "tier": "rune"},
-      "power_pm": 970,
-      "legend_pm": 1115,
+      "power_pm": 1000,
+      "legend_pm": 1055,
       "units": [["bloodveld", 2, 2, 0], ["zamorak_ranger", 1, 3, 3]],
       "twists": [
         {
@@ -253,13 +253,13 @@
         },
         {
           "name": "The second meeting",
-          "power_pm": 1375,
+          "power_pm": 1412,
           "units": [["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 3, 0], ["camp_legionary", 2, 5, 0], ["camp_ancient_mage", 1, 2, 3], ["camp_ancient_mage", 1, 4, 3]],
           "before": [["zemouregal", "Do we get to hurt anyone, or is it all talking?"]]
         },
         {
           "name": "The third meeting",
-          "power_pm": 1449,
+          "power_pm": 1513,
           "items": ["component"],
           "units": [
             ["camp_legionary", 1, 1, 0], ["camp_legionary", 1, 2, 0], ["camp_legionary", 1, 3, 0], ["camp_legionary", 1, 4, 0], ["camp_legionary", 1, 5, 0],
@@ -269,21 +269,21 @@
         },
         {
           "name": "The fourth meeting",
-          "power_pm": 1800,
+          "power_pm": 1815,
           "items": ["component"],
           "units": [["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 3, 0], ["camp_legionary", 2, 5, 0], ["camp_ancient_mage", 1, 2, 3], ["camp_ancient_mage", 1, 4, 3]],
           "before": [["viggora", "I am only human, as you all keep saying. And I have studied every guard post in the palace. As you all have not."]]
         },
         {
           "name": "The fifth meeting",
-          "power_pm": 1870,
+          "power_pm": 1765,
           "units": [["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 3, 0], ["camp_bodyguard", 1, 5, 0], ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]],
           "before": [["drakan", "I want land. Somewhere dark, by a river. Put that in your speech, general."]]
         },
         {
           "name": "A suspicious commander",
           "boss": true,
-          "power_pm": 1680,
+          "power_pm": 1675,
           "units": [["camp_inquisitor", 1, 1, 0], ["camp_legionary", 2, 3, 0], ["camp_legionary", 2, 5, 0], ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]],
           "before": [
             ["inquisitor", "General. A late hour for prayer, and such interesting company."],
@@ -311,8 +311,8 @@
       "stage": 4,
       "items": ["component", "component"],
       "favor": {"round": 3, "tier": "rune"},
-      "power_pm": 980,
-      "legend_pm": 1140,
+      "power_pm": 965,
+      "legend_pm": 1110,
       "units": [["bloodveld", 2, 1, 0], ["bloodveld", 2, 5, 0], ["zamorak_ranger", 2, 2, 1], ["tstanon_karlak", 1, 3, 0], ["zamorak_monk", 1, 4, 1], ["imp", 1, 0, 0]],
       "twists": [
         {
@@ -327,7 +327,7 @@
       "rounds": [
         {
           "name": "The milestone",
-          "power_pm": 1191,
+          "power_pm": 1200,
           "items": ["component"],
           "units": [
             ["camp_legionary", 2, 0, 0], ["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 2, 0], ["camp_legionary", 2, 4, 0], ["camp_legionary", 2, 5, 0], ["camp_legionary", 2, 6, 0],
@@ -337,7 +337,7 @@
         },
         {
           "name": "The toll fort",
-          "power_pm": 1412,
+          "power_pm": 1444,
           "units": [
             ["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 2, 0], ["camp_legionary", 2, 4, 0], ["camp_bodyguard", 1, 5, 0],
             ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
@@ -345,7 +345,7 @@
         },
         {
           "name": "Archers on the wall",
-          "power_pm": 1462,
+          "power_pm": 1504,
           "items": ["component"],
           "units": [
             ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 4, 0],
@@ -355,7 +355,7 @@
         },
         {
           "name": "The gate",
-          "power_pm": 1545,
+          "power_pm": 1580,
           "items": ["grimy_herb_sack", "component"],
           "units": [
             ["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 2, 0], ["camp_legionary", 2, 3, 0], ["camp_legionary", 2, 4, 0], ["camp_bodyguard", 1, 5, 0],
@@ -365,7 +365,7 @@
         },
         {
           "name": "The street of temples",
-          "power_pm": 1675,
+          "power_pm": 1645,
           "units": [
             ["camp_legionary", 2, 1, 0], ["camp_legionary", 2, 2, 0], ["camp_bodyguard", 1, 4, 0], ["camp_bodyguard", 1, 5, 0],
             ["camp_ancient_mage", 2, 1, 3], ["camp_ancient_mage", 2, 3, 3], ["camp_ancient_mage", 2, 5, 3]
@@ -378,7 +378,7 @@
         {
           "name": "The city guard",
           "boss": true,
-          "power_pm": 1615,
+          "power_pm": 1655,
           "units": [
             ["camp_praetor", 1, 1, 0, ["dinhs_bulwark"]], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 3, 0], ["camp_legionary", 2, 4, 0], ["camp_legionary", 2, 5, 0],
             ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
@@ -405,8 +405,8 @@
       "stage": 4,
       "items": ["component", "component", "component"],
       "favor": {"round": 3, "tier": "dragon"},
-      "power_pm": 990,
-      "legend_pm": 1075,
+      "power_pm": 940,
+      "legend_pm": 1135,
       "units": [["bloodveld", 2, 2, 0], ["zamorak_ranger", 2, 3, 3], ["tstanon_karlak", 1, 3, 0], ["zakln_gritch", 1, 2, 3], ["imp", 1, 5, 0]],
       "twists": [
         {
@@ -428,7 +428,7 @@
       "rounds": [
         {
           "name": "The antechamber",
-          "power_pm": 1150,
+          "power_pm": 1159,
           "items": ["component"],
           "units": [
             ["camp_bodyguard", 1, 0, 0], ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 4, 0], ["camp_legionary", 2, 5, 0], ["camp_legionary", 2, 6, 0],
@@ -441,7 +441,7 @@
         },
         {
           "name": "Both doors",
-          "power_pm": 1288,
+          "power_pm": 1278,
           "units": [
             ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 3, 0], ["camp_bodyguard", 1, 4, 0], ["camp_legionary", 2, 5, 0],
             ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
@@ -450,7 +450,7 @@
         },
         {
           "name": "The long carpet",
-          "power_pm": 1177,
+          "power_pm": 1168,
           "items": ["component"],
           "units": [
             ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 3, 0], ["camp_bodyguard", 1, 4, 0], ["camp_bodyguard", 1, 5, 0],
@@ -460,7 +460,7 @@
         },
         {
           "name": "Both doors again",
-          "power_pm": 1440,
+          "power_pm": 1465,
           "units": [
             ["camp_bodyguard", 1, 0, 0], ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 4, 0], ["camp_legionary", 2, 5, 0], ["camp_legionary", 2, 6, 0],
             ["camp_ancient_mage", 2, 2, 3], ["camp_ancient_mage", 2, 4, 3]
@@ -468,7 +468,7 @@
         },
         {
           "name": "The steps",
-          "power_pm": 1545,
+          "power_pm": 1540,
           "items": ["component"],
           "units": [
             ["camp_bodyguard", 1, 0, 0], ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 4, 0], ["camp_bodyguard", 1, 5, 0], ["camp_bodyguard", 1, 6, 0],
@@ -479,7 +479,7 @@
         {
           "name": "The last bodyguards",
           "boss": true,
-          "power_pm": 1905,
+          "power_pm": 1945,
           "units": [
             ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 3, 0], ["camp_bodyguard", 1, 5, 0],
             ["camp_bodyguard", 2, 3, 1],
@@ -507,8 +507,8 @@
       "stage": 5,
       "items": ["component", "component", "component", "component"],
       "favor": {"round": 2, "tier": "dragon"},
-      "power_pm": 980,
-      "legend_pm": 1105,
+      "power_pm": 960,
+      "legend_pm": 1140,
       "units": [["bloodveld", 2, 2, 0], ["bloodveld", 2, 4, 0], ["zamorak_ranger", 2, 3, 3], ["tstanon_karlak", 2, 3, 0], ["zakln_gritch", 1, 2, 3], ["balfrug_kreeyath", 1, 5, 3]],
       "twists": [
         {
@@ -531,7 +531,7 @@
       "rounds": [
         {
           "name": "What the shadow keeps",
-          "power_pm": 1384,
+          "power_pm": 1403,
           "items": ["component"],
           "units": [["camp_shade", 3, 1, 0], ["camp_shade", 3, 2, 0], ["camp_shade", 3, 4, 0], ["camp_shade", 3, 5, 0], ["camp_ancient_mage", 3, 3, 3]],
           "before": [
@@ -541,7 +541,7 @@
         },
         {
           "name": "He looks at you",
-          "power_pm": 1789,
+          "power_pm": 1784,
           "units": [
             ["camp_shade", 2, 0, 0], ["camp_shade", 2, 1, 0], ["camp_shade", 2, 2, 0], ["camp_shade", 2, 4, 0], ["camp_shade", 2, 5, 0], ["camp_bodyguard", 1, 6, 0],
             ["camp_ancient_mage", 2, 1, 3], ["camp_ancient_mage", 2, 3, 3], ["camp_ancient_mage", 2, 5, 3]
@@ -550,7 +550,7 @@
         },
         {
           "name": "The fallen rise",
-          "power_pm": 1817,
+          "power_pm": 1798,
           "items": ["component"],
           "units": [
             ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_legionary", 3, 4, 0], ["camp_legionary", 3, 5, 0],
@@ -560,7 +560,7 @@
         },
         {
           "name": "Kin against kin",
-          "power_pm": 1570,
+          "power_pm": 1545,
           "items": ["grimy_herb_sack", "component"],
           "units": [
             ["camp_bodyguard", 1, 0, 0], ["camp_bodyguard", 1, 1, 0], ["camp_bodyguard", 1, 2, 0], ["camp_bodyguard", 1, 4, 0], ["camp_shade", 2, 5, 0], ["camp_shade", 2, 6, 0],
@@ -570,7 +570,7 @@
         },
         {
           "name": "The lamps go out",
-          "power_pm": 1760,
+          "power_pm": 1725,
           "units": [
             ["camp_shade", 2, 0, 0], ["camp_shade", 2, 1, 0], ["camp_shade", 2, 2, 0], ["camp_shade", 2, 4, 0], ["camp_shade", 2, 5, 0], ["camp_shade", 2, 6, 0],
             ["camp_bodyguard", 2, 2, 1], ["camp_bodyguard", 2, 4, 1],
@@ -581,7 +581,7 @@
         {
           "name": "Zaros",
           "boss": true,
-          "power_pm": 2375,
+          "power_pm": 2355,
           "units": [
             ["camp_shade", 2, 0, 0], ["camp_shade", 2, 1, 0], ["camp_shade", 2, 2, 0], ["camp_shade", 2, 4, 0], ["camp_shade", 2, 5, 0], ["camp_shade", 2, 6, 0],
             ["camp_bodyguard", 1, 2, 1], ["camp_bodyguard", 1, 4, 1]

@@ -12,7 +12,7 @@
       ],
       "values": {
         "chains": [1, 2, 3],
-        "chain_damage_pm": [520, 450, 270],
+        "chain_damage_pm": [520, 450, 450],
         "mr_shred_pm": [0, 100, 150],
         "mr_shred_ticks": 60,
         "opening_bolt_damage": [0, 0, 110],
@@ -29,8 +29,8 @@
         "+{attack_speed_pm_per_stack%} and {lifesteal_pm_per_stack%}, and every kill by your team counts for all Chaos units"
       ],
       "values": {
-        "attack_speed_pm_per_stack": [440, 480, 210],
-        "lifesteal_pm_per_stack": [90, 110, 80],
+        "attack_speed_pm_per_stack": [440, 650, 210],
+        "lifesteal_pm_per_stack": [90, 140, 80],
         "max_stacks": 5,
         "max_stack_damage_pm": [0, 250, 150],
         "team_takedowns": [0, 0, 1]
@@ -46,7 +46,7 @@
         "{shield} shield, {regrow} grows back, {stun_ticks s} stun. Other allies start with a {ally_shield} shield"
       ],
       "values": {
-        "shield": [400, 490, 790],
+        "shield": [400, 490, 740],
         "regrow": [35, 55, 95],
         "interval": 60,
         "stun_ticks": [0, 20, 30],
@@ -73,15 +73,15 @@
         "Every {attacks} attacks, {wind_pm%}",
         "Every {attacks} attacks, {wind_pm%}"
       ],
-      "values": { "attacks": [4, 4, 3], "wind_pm": [880, 1100, 1330] }
+      "values": { "attacks": [4, 4, 3], "wind_pm": [880, 1330, 1330] }
     },
 
     {
       "id": "knight", "name": "Knight", "type": "class",
       "breakpoints": [2, 4, 6],
       "text": "Knights have more armor.",
-      "tiers": ["+{armor} armor", "+{armor} armor", "+{armor} armor. Next to another Knight, {reduction_pm%} less damage taken"],
-      "values": { "armor": [25, 50, 90], "reduction_pm": [0, 0, 150] }
+      "tiers": ["+{armor} armor", "+{armor} armor. Next to another Knight, {reduction_pm%} less damage taken", "+{armor} armor, and {reduction_pm%} less damage taken next to another Knight"],
+      "values": { "armor": [25, 55, 90], "reduction_pm": [0, 60, 150] }
     },
     {
       "id": "brute", "name": "Brute", "type": "class",
@@ -102,14 +102,14 @@
       "breakpoints": [2, 4, 6],
       "text": "Rangers attack faster, and {attack_speed_pm_per_hex%} faster still for each hex to their target (up to {max_hexes}).",
       "tiers": ["+{attack_speed_pm%} attack speed", "+{attack_speed_pm%} attack speed", "+{attack_speed_pm%} attack speed"],
-      "values": { "attack_speed_pm": [100, 250, 450], "attack_speed_pm_per_hex": 50, "max_hexes": 4 }
+      "values": { "attack_speed_pm": [100, 210, 360], "attack_speed_pm_per_hex": 50, "max_hexes": 4 }
     },
     {
       "id": "rogue", "name": "Rogue", "type": "class",
       "breakpoints": [2, 4],
       "text": "When the fight starts, Rogues leap behind the enemy. They land more and harder critical hits.",
       "tiers": ["+{crit_chance_pm%} critical chance and +{crit_damage_pm%} critical damage", "+{crit_chance_pm%} and +{crit_damage_pm%}"],
-      "values": { "crit_chance_pm": [230, 450], "crit_damage_pm": [300, 500] }
+      "values": { "crit_chance_pm": [280, 450], "crit_damage_pm": [300, 500] }
     },
     {
       "id": "mage", "name": "Mage", "type": "class",
@@ -130,7 +130,7 @@
       "breakpoints": [2, 3],
       "text": "Allies within {radius} hexes of a Commander fight better.",
       "tiers": ["+{damage_pm%} damage, +{resist} armor and magic resist", "+{damage_pm%} damage, +{resist} armor and magic resist"],
-      "values": { "radius": 2, "damage_pm": [100, 200], "resist": [10, 20] }
+      "values": { "radius": 2, "damage_pm": [100, 180], "resist": [10, 18] }
     },
     {
       "id": "beast", "name": "Beast", "type": "class",
@@ -144,7 +144,7 @@
       "breakpoints": [2, 4],
       "text": "Slayers deal more damage to enemies with more max health than they have.",
       "tiers": ["+{damage_pm%} damage", "+{damage_pm%} damage"],
-      "values": { "damage_pm": [350, 650] }
+      "values": { "damage_pm": [420, 700] }
     },
 
     {
@@ -166,7 +166,7 @@
       "breakpoints": [2, 4],
       "text": "When a Goblinoid dies, the others get angry and attack faster.",
       "tiers": ["+{attack_speed_pm%} attack speed per death", "+{attack_speed_pm%} attack speed per death"],
-      "values": { "attack_speed_pm": [150, 300] }
+      "values": { "attack_speed_pm": [200, 330] }
     },
     {
       "id": "giant", "name": "Giant", "type": "kin",
@@ -186,8 +186,8 @@
       "id": "undead", "name": "Undead", "type": "kin",
       "breakpoints": [2, 4, 6],
       "text": "Attacks of the Undead slow the attacks of their target for {slow_ticks s}.",
-      "tiers": ["{slow_pm%} slower", "{slow_pm%} slower", "{slow_pm%} slower"],
-      "values": { "slow_pm": [340, 390, 400], "slow_ticks": 40 }
+      "tiers": ["{slow_pm%} slower", "{slow_pm%} slower, and they deal {weaken_pm%} less damage", "{slow_pm%} slower, and they deal {weaken_pm%} less damage"],
+      "values": { "slow_pm": [340, 390, 420], "weaken_pm": [0, 140, 220], "slow_ticks": 40 }
     },
     {
       "id": "mahjarrat", "name": "Mahjarrat", "type": "kin",
@@ -208,7 +208,7 @@
       "breakpoints": [2, 4],
       "text": "Skulled: Wilderness units deal more damage but take {taken_pm%} more, and enemies they kill may drop gold.",
       "tiers": ["+{damage_pm%} damage, {gold_pm%} chance of 1 gold per kill", "+{damage_pm%} damage, {gold_pm%} chance of 1 gold per kill"],
-      "values": { "damage_pm": [210, 250], "taken_pm": 100, "gold_pm": [250, 500] }
+      "values": { "damage_pm": [260, 320], "taken_pm": 100, "gold_pm": [250, 500] }
     },
     {
       "id": "varrock", "name": "Varrock", "type": "faction",
@@ -236,7 +236,7 @@
       "breakpoints": [2, 4],
       "text": "Desert heat: every {interval s}, all enemies get weaker for the rest of the fight.",
       "tiers": ["They deal {weaken_pm%} less damage each time, down to {max_pm%} less", "They deal {weaken_pm%} less damage each time, down to {max_pm%} less"],
-      "values": { "interval": 60, "weaken_pm": [40, 75], "max_pm": [160, 300] }
+      "values": { "interval": 60, "weaken_pm": [32, 60], "max_pm": [130, 240] }
     },
     {
       "id": "tzhaar", "name": "TzHaar", "type": "faction",

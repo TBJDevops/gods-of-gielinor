@@ -47,7 +47,7 @@
       "income": 5,
       "stage": 1,
       "power_pm": 995,
-      "legend_pm": 1085,
+      "legend_pm": 1080,
       "challenge": {"id": "no_sales", "text": "Finish the chapter without selling a unit."},
       "rounds": [
         {
@@ -77,7 +77,7 @@
         },
         {
           "name": "Highwaymen",
-          "power_pm": 1481,
+          "power_pm": 1467,
           "units": [["thief", 1, 1, 0], ["thief", 1, 3, 0], ["thief", 1, 5, 0]],
           "before": [
             ["oziach", "The Guildmaster sent you? Then you'll need a map, and Crandor's map is in three bits. Three wizards fled the island, one bit each."],
@@ -90,7 +90,7 @@
         },
         {
           "name": "Goblin toll",
-          "power_pm": 2410,
+          "power_pm": 2360,
           "units": [["goblin", 1, 1, 0], ["goblin", 1, 2, 0], ["goblin", 1, 3, 0], ["goblin", 1, 4, 0], ["goblin", 1, 5, 0], ["dark_wizard", 1, 2, 3], ["dark_wizard", 1, 4, 3]],
           "before": [["wormbrain", "Brothers! Big shiny people on road! They wants my paper!"]],
           "hints": [{"text": "You earn interest: 1 extra gold each round for every 10 you keep. Spending everything is not always best.", "until": "ready"}]
@@ -104,14 +104,14 @@
         },
         {
           "name": "The jail door",
-          "power_pm": 1555,
+          "power_pm": 1510,
           "units": [["goblin", 3, 1, 0], ["goblin", 3, 3, 0], ["goblin", 3, 5, 0], ["dark_wizard", 2, 2, 3], ["dark_wizard", 2, 4, 3]],
           "before": [["wormbrain", "Hehe. Guard is asleep. Door is open. Wormbrain goes home now."]]
         },
         {
           "name": "Wormbrain",
           "boss": true,
-          "power_pm": 2130,
+          "power_pm": 2065,
           "units": [["camp_wormbrain", 1, 3, 0], ["goblin", 2, 1, 1], ["goblin", 2, 3, 1], ["goblin", 2, 5, 1]],
           "before": [["wormbrain", "You wants the paper? Ten thousand coins!"], ["wormbrain", "No coins? Then Wormbrain wants your shoes."]]
         }
@@ -136,8 +136,8 @@
       "income": 5,
       "stage": 2,
       "favor": {"round": 3, "tier": "steel"},
-      "power_pm": 965,
-      "legend_pm": 1075,
+      "power_pm": 955,
+      "legend_pm": 1065,
       "units": [["saradomin_knight", 1, 3, 0]],
       "challenge": {"id": "upgraded", "text": "Have two units of two stars or more against Melzar.", "values": {"star": 2, "count": 2}},
       "rounds": [
@@ -150,7 +150,7 @@
         },
         {
           "name": "The orange door",
-          "power_pm": 998,
+          "power_pm": 975,
           "units": [["camp_ghost", 2, 1, 0], ["camp_ghost", 2, 2, 0], ["camp_ghost", 2, 3, 0], ["camp_ghost", 2, 4, 0], ["camp_zombie", 2, 5, 0]],
           "after": [["melzar", "Who is down there? Is it the greengrocer?"]]
         },
@@ -163,7 +163,7 @@
         },
         {
           "name": "The cellar",
-          "power_pm": 1140,
+          "power_pm": 1110,
           "units": [
             ["camp_zombie", 2, 1, 0], ["camp_zombie", 2, 2, 0], ["camp_zombie", 2, 3, 0], ["camp_zombie", 2, 4, 0], ["camp_zombie", 2, 5, 0],
             ["camp_ghost", 2, 2, 3], ["camp_ghost", 2, 4, 3]
@@ -171,20 +171,20 @@
         },
         {
           "name": "The green door",
-          "power_pm": 1655,
+          "power_pm": 1590,
           "units": [["camp_skeleton", 2, 1, 0], ["camp_skeleton", 2, 3, 0], ["camp_zombie", 2, 5, 0], ["camp_ghost", 2, 2, 3], ["camp_ghost", 2, 4, 3]],
           "after": [["melzar", "Lozar, Thalzar and I. Three little pieces. We said: nobody must ever go back there."]]
         },
         {
           "name": "The demon's key",
-          "power_pm": 1315,
+          "power_pm": 1300,
           "units": [["lesser_demon", 2, 2, 0], ["lesser_demon", 2, 4, 0], ["camp_skeleton", 2, 1, 1], ["camp_skeleton", 2, 3, 1], ["camp_skeleton", 2, 5, 1]],
           "before": [["melzar", "I did summon a demon. I forget why. He has been very patient."]]
         },
         {
           "name": "Melzar the Mad",
           "boss": true,
-          "power_pm": 1865,
+          "power_pm": 1840,
           "units": [["camp_zombie", 2, 1, 0], ["camp_zombie", 2, 2, 0], ["camp_skeleton", 2, 4, 0], ["camp_skeleton", 2, 5, 0], ["camp_melzar", 1, 3, 1]],
           "before": [["melzar", "You want to go to the island? To HER? No, no, no."], ["melzar", "Have a cabbage. Have ALL the cabbages!"]]
         }
@@ -209,8 +209,8 @@
       "income": 5,
       "stage": 2,
       "favor": {"round": 5, "tier": "steel"},
-      "power_pm": 935,
-      "legend_pm": 1100,
+      "power_pm": 925,
+      "legend_pm": 1130,
       "units": [["saradomin_knight", 1, 2, 0], ["saradomin_ranger", 1, 4, 3]],
       "twists": [
         {
@@ -225,7 +225,7 @@
       "rounds": [
         {
           "name": "The way down",
-          "power_pm": 1495,
+          "power_pm": 1467,
           "items": ["dragon_dagger"],
           "units": [["camp_chaos_dwarf", 2, 2, 0], ["camp_chaos_dwarf", 2, 4, 0]],
           "before": [
@@ -235,7 +235,7 @@
         },
         {
           "name": "Humming blades",
-          "power_pm": 1269,
+          "power_pm": 1237,
           "items": ["bow_string"],
           "units": [["camp_magic_axe", 2, 1, 0], ["camp_magic_axe", 2, 3, 0], ["camp_magic_axe", 2, 5, 0]],
           "before": [["door", "FOUR GIFTS ARE GIVEN. THE DOOR IS OPEN. THE WATCH IS AWAKE."]],
@@ -246,7 +246,7 @@
         },
         {
           "name": "The armoury",
-          "power_pm": 1094,
+          "power_pm": 1053,
           "items": ["component"],
           "hints": [{"text": "Two halves make a whole. Put the bow string on the unit with the dagger: they become an abyssal whip.", "until": "combine"}],
           "units": [
@@ -256,14 +256,14 @@
         },
         {
           "name": "Uninvited dwarves",
-          "power_pm": 1575,
+          "power_pm": 1495,
           "hints": [{"text": "A finished treasure works like any item. Read what it does, then pick the one your army can use.", "until": "pick_item"}],
           "units": [["camp_chaos_dwarf", 2, 1, 0], ["camp_chaos_dwarf", 2, 3, 0], ["camp_chaos_dwarf", 2, 5, 0], ["camp_magic_axe", 2, 3, 1]],
           "before": [["oracle", "Oh, and chaos dwarves have been digging there. I see it clearly now. Is it too late to mention?"]]
         },
         {
           "name": "The long gallery",
-          "power_pm": 1665,
+          "power_pm": 1595,
           "items": ["grimy_herb_sack", "component"],
           "hints": [{"text": "The gods are watching. Choose one favor: it stays with you until the chapter ends.", "until": "pick_favor"}],
           "units": [
@@ -273,7 +273,7 @@
         },
         {
           "name": "Thalzar's own suit",
-          "power_pm": 1855,
+          "power_pm": 1785,
           "hints": [{"text": "Regret something? The herb sack takes every item off one unit. A unit holds three.", "until": "ready"}],
           "units": [["camp_animated_armour", 3, 1, 0], ["camp_magic_axe", 2, 3, 0], ["camp_magic_axe", 2, 5, 0], ["camp_chaos_dwarf", 2, 3, 1]],
           "after": [["door", "NONE LEAVE WITH THE PAPER. HE SAID: ESPECIALLY NOT HEROES."]]
@@ -281,7 +281,7 @@
         {
           "name": "The vault's guardian",
           "boss": true,
-          "power_pm": 1920,
+          "power_pm": 1855,
           "units": [["camp_door_guardian", 1, 3, 0], ["camp_magic_axe", 2, 1, 1], ["camp_magic_axe", 2, 3, 1], ["camp_magic_axe", 2, 5, 1]],
           "before": [["door", "STATE YOUR BUSINESS."], ["door", "YOUR BUSINESS IS REFUSED."]]
         }
@@ -306,8 +306,8 @@
       "income": 5,
       "stage": 3,
       "favor": {"round": 3, "tier": "steel"},
-      "power_pm": 1000,
-      "legend_pm": 1075,
+      "power_pm": 990,
+      "legend_pm": 1050,
       "units": [["saradomin_knight", 1, 2, 0], ["saradomin_knight", 1, 4, 0], ["saradomin_ranger", 1, 3, 3]],
       "twists": [
         {
@@ -328,7 +328,7 @@
       "rounds": [
         {
           "name": "Port Sarim docks",
-          "power_pm": 1366,
+          "power_pm": 1311,
           "items": ["component"],
           "units": [["camp_pirate", 2, 1, 0], ["camp_pirate", 2, 3, 0], ["camp_pirate", 2, 5, 0], ["camp_seagull", 2, 2, 3], ["camp_seagull", 2, 4, 3]],
           "before": [
@@ -347,13 +347,13 @@
         },
         {
           "name": "First swell",
-          "power_pm": 1398,
+          "power_pm": 1370,
           "units": [["camp_pirate", 2, 0, 0], ["camp_pirate", 2, 1, 0], ["camp_pirate", 2, 2, 0], ["camp_pirate", 2, 4, 0], ["camp_seagull", 2, 5, 0], ["camp_seagull", 2, 6, 0]],
           "before": [["ned", "Hold on to something. Not the mast, that's only resting there."]]
         },
         {
           "name": "Grapples",
-          "power_pm": 1350,
+          "power_pm": 1335,
           "items": ["component"],
           "units": [
             ["camp_pirate", 2, 1, 0], ["camp_pirate", 2, 2, 0], ["camp_pirate", 2, 3, 0], ["camp_pirate", 2, 4, 0], ["camp_pirate", 2, 5, 0],
@@ -364,19 +364,19 @@
         },
         {
           "name": "Below deck",
-          "power_pm": 1520,
+          "power_pm": 1475,
           "units": [["camp_pirate", 2, 1, 0], ["camp_pirate", 2, 3, 0], ["camp_pirate", 2, 5, 0], ["thief", 2, 2, 3], ["thief", 2, 4, 3]]
         },
         {
           "name": "Storm wind",
-          "power_pm": 1545,
+          "power_pm": 1525,
           "units": [["camp_pirate", 2, 1, 0], ["camp_pirate", 2, 2, 0], ["camp_pirate", 2, 4, 0], ["camp_pirate", 2, 5, 0], ["camp_seagull", 3, 2, 3], ["camp_seagull", 3, 4, 3]],
           "before": [["jenkins", "I love it! Is it always like this?"], ["ned", "No, lad. Usually the ship is better."]]
         },
         {
           "name": "The pirate captain",
           "boss": true,
-          "power_pm": 2055,
+          "power_pm": 2020,
           "units": [
             ["camp_pirate", 1, 1, 0], ["camp_pirate_captain", 1, 2, 0, ["amulet_of_glory"]], ["camp_pirate", 1, 4, 0], ["camp_pirate", 1, 5, 0],
             ["camp_seagull", 2, 1, 3], ["camp_seagull", 2, 3, 3], ["camp_seagull", 2, 5, 3]
@@ -403,14 +403,14 @@
       "stage": 3,
       "items": ["component"],
       "favor": {"round": 3, "tier": "rune"},
-      "power_pm": 1000,
-      "legend_pm": 1070,
+      "power_pm": 1035,
+      "legend_pm": 1020,
       "units": [["saradomin_knight", 2, 3, 0], ["saradomin_ranger", 1, 2, 3], ["saradomin_priest", 1, 4, 3]],
       "challenge": {"id": "few_losses", "text": "Lose no more than 12 units in the rounds you win.", "values": {"units": 12}},
       "rounds": [
         {
           "name": "The beach",
-          "power_pm": 1159,
+          "power_pm": 1131,
           "items": ["component"],
           "units": [
             ["camp_skeleton", 2, 1, 0], ["camp_skeleton", 2, 2, 0], ["camp_skeleton", 2, 3, 0], ["camp_skeleton", 2, 4, 0], ["camp_skeleton", 2, 5, 0],
@@ -420,14 +420,14 @@
         },
         {
           "name": "Burned streets",
-          "power_pm": 1237,
+          "power_pm": 1209,
           "units": [["camp_skeleton", 3, 1, 0], ["camp_skeleton", 3, 3, 0], ["camp_skeleton", 3, 5, 0], ["camp_ghost", 2, 3, 3]],
           "before": [["ned", "You're not the only ones washed ashore. Somebody is fighting in those ruins, and winning. Might be worth a word."]],
           "hints": [{"text": "Choose a champion. It fights beside you, and its followers join your shop.", "until": "pick_champion"}]
         },
         {
           "name": "The wizards' tower",
-          "power_pm": 1527,
+          "power_pm": 1541,
           "items": ["staff_of_air"],
           "units": [["camp_ghost", 2, 1, 0], ["camp_zombie", 2, 3, 0], ["camp_zombie", 2, 5, 0], ["dark_wizard", 3, 2, 3], ["dark_wizard", 3, 4, 3]]
         },
@@ -438,20 +438,20 @@
         },
         {
           "name": "Giants' camp",
-          "power_pm": 1750,
+          "power_pm": 1715,
           "items": ["component"],
           "units": [["moss_giant", 1, 1, 0], ["moss_giant", 1, 3, 0], ["moss_giant", 1, 5, 0], ["camp_ghost", 2, 1, 3], ["camp_ghost", 2, 3, 3], ["camp_ghost", 2, 5, 3]],
           "before": [["king", "Small folk. Loud folk. This is giant place now."]]
         },
         {
           "name": "The crater's edge",
-          "power_pm": 1450,
+          "power_pm": 1380,
           "units": [["lesser_demon", 2, 1, 0], ["moss_giant", 2, 3, 0], ["camp_skeleton", 3, 5, 0], ["camp_ghost", 3, 2, 3], ["camp_ghost", 3, 4, 3]]
         },
         {
           "name": "King of the ruins",
           "boss": true,
-          "power_pm": 1600,
+          "power_pm": 1560,
           "units": [["camp_moss_king", 1, 1, 0], ["moss_giant", 2, 3, 0], ["moss_giant", 2, 5, 0], ["camp_ghost", 3, 3, 3]],
           "before": [["king", "Dragon burns everyone. Dragon does not burn me. I bring dragon food."], ["king", "Today I bring you."]]
         }
@@ -475,8 +475,8 @@
       "stage": 4,
       "items": ["component", "component"],
       "favor": {"round": 3, "tier": "rune"},
-      "power_pm": 1000,
-      "legend_pm": 1050,
+      "power_pm": 985,
+      "legend_pm": 1065,
       "units": [["saradomin_knight", 2, 2, 0], ["saradomin_ranger", 2, 3, 3], ["saradomin_priest", 1, 5, 3], ["starlight", 1, 5, 0]],
       "twists": [
         {
@@ -506,7 +506,7 @@
       "rounds": [
         {
           "name": "The lava tunnel",
-          "power_pm": 1550,
+          "power_pm": 1421,
           "units": [
             ["lesser_demon", 1, 0, 0], ["lesser_demon", 1, 1, 0], ["lesser_demon", 1, 2, 0], ["lesser_demon", 1, 4, 0], ["camp_skeleton", 2, 5, 0], ["camp_skeleton", 2, 6, 0]
           ],
@@ -514,7 +514,7 @@
         },
         {
           "name": "A distant glow",
-          "power_pm": 1338,
+          "power_pm": 1311,
           "items": ["component"],
           "units": [
             ["camp_skeleton", 2, 1, 0], ["camp_skeleton", 2, 2, 0], ["camp_skeleton", 2, 3, 0], ["camp_skeleton", 2, 4, 0], ["camp_skeleton", 2, 5, 0],
@@ -525,7 +525,7 @@
         },
         {
           "name": "Bone pit",
-          "power_pm": 1403,
+          "power_pm": 1366,
           "units": [
             ["camp_giant_skeleton", 1, 1, 0], ["camp_giant_skeleton", 1, 2, 0], ["camp_giant_skeleton", 1, 3, 0], ["camp_giant_skeleton", 1, 4, 0], ["camp_skeleton", 2, 5, 0],
             ["camp_ghost", 2, 1, 3], ["camp_ghost", 2, 3, 3], ["camp_ghost", 2, 5, 3]
@@ -533,7 +533,7 @@
         },
         {
           "name": "Those who tried before",
-          "power_pm": 1410,
+          "power_pm": 1400,
           "items": ["rune_kiteshield", "component"],
           "units": [
             ["camp_animated_armour", 2, 1, 0], ["camp_animated_armour", 2, 2, 0], ["camp_animated_armour", 2, 3, 0], ["camp_animated_armour", 2, 4, 0], ["camp_undead_hero", 1, 5, 0],
@@ -543,7 +543,7 @@
         },
         {
           "name": "The demon gate",
-          "power_pm": 1735,
+          "power_pm": 1520,
           "items": ["component"],
           "units": [
             ["lesser_demon", 1, 1, 0], ["lesser_demon", 1, 2, 0], ["lesser_demon", 1, 3, 0], ["lesser_demon", 1, 4, 0], ["lesser_demon", 1, 5, 0],
@@ -552,7 +552,7 @@
         },
         {
           "name": "Her hoard",
-          "power_pm": 1840,
+          "power_pm": 1790,
           "units": [
             ["moss_giant", 1, 0, 0], ["moss_giant", 1, 1, 0], ["moss_giant", 1, 2, 0], ["moss_giant", 1, 4, 0], ["lesser_demon", 1, 5, 0], ["lesser_demon", 1, 6, 0],
             ["camp_giant_skeleton", 1, 2, 1], ["camp_giant_skeleton", 1, 4, 1]
@@ -562,7 +562,7 @@
         {
           "name": "Elvarg",
           "boss": true,
-          "power_pm": 1945,
+          "power_pm": 1920,
           "units": [["camp_elvarg", 1, 3, 0]],
           "before": [["elvarg", "I left three wizards alive. It seems I was careless."], ["bearer", "Shields up! Everyone behind me!"]]
         }

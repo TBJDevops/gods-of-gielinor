@@ -293,6 +293,14 @@ public class TraitTests
     }
 
     [Fact]
+    public void Four_undead_also_weaken_what_they_hit()
+    {
+        CombatEvent? Chill(params string[] team) => Run(new CombatSetup(1).Team(0, team).Add(1, "moss_giant", 3, 0, 0)).Events.FirstOrDefault(e => e.Type == "status_add" && e.Status == "grave_chill");
+        Assert.Null(Chill("skeleton", "torag"));
+        Assert.Equal(-Fight.V("undead", "weaken_pm", 2), Chill("skeleton", "torag", "verac", "guthan")!.Amount);
+    }
+
+    [Fact]
     public void One_mahjarrat_is_enough()
     {
         var sim = Fight.Sim(new CombatSetup(1).Team(0, "azzanadra").Team(1, "cow"));

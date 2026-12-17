@@ -39,9 +39,9 @@
   "source_weights": { "patron": 34, "linked": 22, "followers": 18, "neutral": 4, "factions": 22 },
   "champion_offer_stage": 2,
   "champion_offer_count": 2,
-  "renown_per_combat": 1,
+  "renown_per_combat": 2,
   "renown_per_win": 1,
-  "renown_per_three_star": 2,
-  "renown_for_veteran": 8,
-  "renown_for_master": 20
+  "renown_per_three_star": 3,
+  "renown_for_veteran": 13,
+  "renown_for_master": 33
 }

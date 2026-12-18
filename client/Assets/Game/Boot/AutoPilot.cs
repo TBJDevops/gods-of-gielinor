@@ -23,7 +23,7 @@ namespace Pantheon.Client
     /// the game; -autoplay-data plays with another /data folder. It never touches the player's saved profile, settings or account.
     /// -autoplay-platform makes a test account there, queues, plays the match and loses the connection once on the way.
     /// </summary>
-    public sealed class AutoPilot : MonoBehaviour
+    public sealed partial class AutoPilot : MonoBehaviour
     {
         private GameClient _client;
         private string _outDir;
@@ -35,7 +35,7 @@ namespace Pantheon.Client
         private readonly HashSet<string> _shots = new HashSet<string>();
         private float _started;
 
-        public const string PlayerName = "Autopilot";
+        public static string PlayerName => Arg("-autoplay-name") ?? "Autopilot";
         /// <summary>-autoplay-data: try out the interface with other data.</summary>
         public static string DataDirectory => Requested ? Arg("-autoplay-data") : null;
 
@@ -58,6 +58,7 @@ namespace Pantheon.Client
             _client = GetComponent<GameClient>();
             _outDir = Arg("-autoplay-out") ?? Path.Combine(Application.persistentDataPath, "autoplay");
             if (int.TryParse(Arg("-autoplay-rounds"), out var r)) _maxRounds = r;
+            if (Films && r == 0) _maxRounds = 9999;
             _server = Arg("-autoplay-server");
             Directory.CreateDirectory(_outDir);
             _client.MessageReceived += OnMessage;
@@ -116,13 +117,22 @@ namespace Pantheon.Client
                 StartCoroutine(Quit(1, "online_2_problem"));
                 yield break;
             }
+            if (Films && Arg("-autoplay-board") is string own && _client.Data.Boards.Boards.Find(b => b.Id == own) is var wanted && wanted != null && wanted.Price > 0)
+            {
+                var pr = _client.Profile; // a video's player has the board already
+                pr.StartGame();
+                pr.Earned(wanted.Price);
+                pr.Unlock(Profile.BoardSlot, own, e => Log(e == null ? "video: board unlocked" : "video: board " + e));
+                yield return new WaitForSeconds(0.3f);
+            }
             if (Has("-autoplay-film")) NextFilmBoard();
             else if (Arg("-autoplay-board") is string place) _client.Profile.Patch(null, place, null, e => Log(e == null ? "PASS: plays on " + place : "FAIL: board " + e));
             if (Has("-autoplay-press")) { yield return Press(File.ReadAllLines(Arg("-autoplay-press"))); StartCoroutine(Quit(0)); yield break; }
             if (Has("-autoplay-light")) { yield return Lights(); StartCoroutine(Quit(0)); yield break; }
             if (Has("-autoplay-models")) { yield return Models(); StartCoroutine(Quit(0)); yield break; }
-            if (float.TryParse(Arg("-autoplay-speed"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var speed)) Time.timeScale = speed;
+            if (float.TryParse(Arg("-autoplay-speed"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var speed)) Time.timeScale = _fast = speed;
             if (Arg("-autoplay-campaign") is string chapters) { yield return Campaigns(chapters); yield break; }
+            if (Films) yield return VideoStart();
             if (_server != null) _client.StartDirect(_server);
             else _client.StartSolo();
         }
@@ -722,7 +732,9 @@ namespace Pantheon.Client
         {
             foreach (var t in _talkers) t.Update();
             if (Time.unscaledDeltaTime > 0.5f) Log($"slow: a frame took {Time.unscaledDeltaTime:0.0} s");
-            if (!_quitting && Time.realtimeSinceStartup - _started > 2400f)
+            _hand?.Tick(_client.Phase == SessionPhases.Combat);
+            if (_fast > 1f && !Films && _server == null) Net.LocalClock.Held -= Time.unscaledDeltaTime * (_fast - 1f); // the game's own server keeps up
+            if (!_quitting && !Films && Time.realtimeSinceStartup - _started > 2400f)
             {
                 Log("FAIL: timed out after 40 minutes");
                 StartCoroutine(Quit(3));
@@ -768,12 +780,14 @@ namespace Pantheon.Client
                 case MessageTypes.Phase:
                     var phase = J.Str(msg, "phase");
                     Log($"phase {phase} round={J.Str(msg, "round")} ms={J.Int(msg, "ms_left")}");
-                    if (phase == SessionPhases.PatronPick) StartCoroutine(PickPatron(J.Arr(msg, "gods").Select(g => (string)g).ToList()));
+                    Mark($"phase {phase} {J.Str(msg, "round")}");
+                    if (phase == SessionPhases.PatronPick && Films) StartCoroutine(VideoPatron(J.Arr(msg, "gods").Select(g => (string)g).ToList()));
+                    else if (phase == SessionPhases.PatronPick) StartCoroutine(PickPatron(J.Arr(msg, "gods").Select(g => (string)g).ToList()));
                     if (phase == SessionPhases.Planning && _planningRounds == 2 && _client.Online != null && Arg("-autoplay-platform") != null && _shots.Add("break")) StartCoroutine(Break());
                     if (phase == SessionPhases.Planning && _tale == null && ++_planningRounds > _maxRounds)
                     {
                         Log($"PASS: played {_maxRounds} rounds");
-                        StartCoroutine(Quit(0));
+                        StartCoroutine(Films ? VideoEnd(null) : Quit(0));
                     }
                     break;
                 case MessageTypes.State:
@@ -796,18 +810,23 @@ namespace Pantheon.Client
                 case MessageTypes.Combat:
                     var events = J.Arr(msg, "events");
                     Log($"combat round={J.Str(msg, "round")} events={events.Count} ticks={J.Int(msg, "ticks")} pve={J.Bool(msg, "pve")} team={J.Int(msg, "your_team")} board={J.Str(msg, "arena")}");
-                    StartCoroutine(CombatShot(J.Str(msg, "round"), J.Str(msg, "arena") != _client.Profile.Board));
+                    Mark($"fight {J.Str(msg, "round")} pve={J.Bool(msg, "pve")} board={J.Str(msg, "arena")}");
+                    if (Films) StartCoroutine(Aside());
+                    else StartCoroutine(CombatShot(J.Str(msg, "round"), J.Str(msg, "arena") != _client.Profile.Board));
                     break;
                 case MessageTypes.RoundResult:
                     foreach (var f in J.Arr(msg, "fights"))
                     {
                         var o = (Dictionary<string, object>)f;
                         if (J.Int(o, "a") == _client.Seat || J.Int(o, "b") == _client.Seat)
+                            Mark($"result {J.Str(msg, "round")} won={J.Int(o, "winner") == _client.Seat}");
                             Log($"result round={J.Str(msg, "round")} winner={J.Int(o, "winner")} damage_a={J.Int(o, "damage_a")} damage_b={J.Int(o, "damage_b")}");
                     }
                     break;
                 case MessageTypes.GameOver:
                     Log("PASS: game over");
+                    foreach (var pl in J.Arr(msg, "placements")) if (J.Int((Dictionary<string, object>)pl, "seat") == _client.Seat) Log("placed " + J.Int((Dictionary<string, object>)pl, "placement") + " at " + _client.State?.Round);
+                    if (Films) { StartCoroutine(VideoEnd(msg)); break; }
                     if (_client.Profile is AccountProfile) { StartCoroutine(Account()); break; }
                     StartCoroutine(Quit(0, "99_game_over"));
                     break;
@@ -935,6 +954,14 @@ namespace Pantheon.Client
             var slots = J.Arr(msg, "slots");
             int free = slots.FindIndex(x => J.Int((Dictionary<string, object>)x, "taken_by", -1) < 0);
             Log("exchange: take " + J.Str((Dictionary<string, object>)slots[free], "item"));
+            if (_hand != null)
+            {
+                Mark("exchange");
+                var item = J.Str((Dictionary<string, object>)slots[free], "item");
+                bool taken = false;
+                yield return Do(Find(NameOf(item)), () => taken, () => { taken = true; _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.ExchangePick).Prop("slot", free)); }, "exchange");
+                yield break;
+            }
             _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.ExchangePick).Prop("slot", free));
         }
 
@@ -952,6 +979,8 @@ namespace Pantheon.Client
             yield return null; // let the board and HUD render this state first
             while (_client.Hud.Story.Busy) yield return null;
             var s = _client.State;
+            if (_hand != null && s != null && _client.Phase == SessionPhases.Planning && _readyRound != Key(s)) yield return new WaitForSeconds(Beat(0.2f, 0.5f)); // a hand thinks a moment
+            if (_hand != null && _client.State != s) { _busy = false; StartCoroutine(Step()); yield break; }
             _busy = false;
             if (s == null || _client.Phase != SessionPhases.Planning || _readyRound == Key(s) || !s.Alive) yield break;
             if (Has("-autoplay-watch") && s.Round[0] >= '2' && s.Offer.Count + s.FavorOffer.Count + s.ItemOffer.Count == 0)
@@ -977,6 +1006,7 @@ namespace Pantheon.Client
             {
                 yield return Shot($"r{s.Round}_champion_offer");
                 Log($"pick champion {s.Offer[0]}");
+                if (_hand != null) { _busy = true; yield return Choose(s.Offer, s.Offer[0], () => _client.State != s, () => _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.PickChampion).Prop("id", s.Offer[0])), "champion"); _busy = false; Next(s); yield break; }
                 _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.PickChampion).Prop("id", s.Offer[0]));
                 yield break;
             }
@@ -985,7 +1015,8 @@ namespace Pantheon.Client
             {
                 yield return new WaitForSeconds(0.3f);
                 if (_shots.Add("favor" + s.Round + s.FavorRerolls)) yield return Shot($"r{s.Round}_favor{s.FavorRerolls}");
-                bool again = s.FavorRerolls > 0;
+                bool again = s.FavorRerolls > 0 && _hand == null && Seed == null;
+                if (_hand != null) { _busy = true; yield return Choose(s.FavorOffer, s.FavorOffer[0], () => _client.State != s, () => _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.PickFavor).Prop("id", s.FavorOffer[0])), "favor"); _busy = false; Next(s); yield break; }
                 Log(again ? "favors: reroll" : $"pick favor {s.FavorOffer[0]}");
                 _client.Send(again ? new JsonWriter().Obj().Prop("type", MessageTypes.RerollFavors) : new JsonWriter().Obj().Prop("type", MessageTypes.PickFavor).Prop("id", s.FavorOffer[0]));
                 yield break;
@@ -995,6 +1026,7 @@ namespace Pantheon.Client
                 yield return new WaitForSeconds(0.3f);
                 yield return Shot($"r{s.Round}_item_offer");
                 Log($"pick item {s.ItemOffer[0]}");
+                if (_hand != null) { _busy = true; yield return Choose(s.ItemOffer, s.ItemOffer[0], () => _client.State != s, () => _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.PickItem).Prop("id", s.ItemOffer[0])), "item"); _busy = false; Next(s); yield break; }
                 _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.PickItem).Prop("id", s.ItemOffer[0]));
                 yield break;
             }
@@ -1027,6 +1059,14 @@ namespace Pantheon.Client
                 yield break;
             }
 
+            if (_hand != null)
+            {
+                bool acted = false;
+                yield return Plays(s, a => acted = a);
+                if (acted) yield break;
+            }
+            else
+            {
             int bench = s.Units.Count(u => !u.OnBoard);
             // Buy what makes a star, then what is dear, while there's room.
             int best = -1, bestWorth = 0;
@@ -1040,6 +1080,7 @@ namespace Pantheon.Client
             bool open = _client.Campaign == null || _client.Campaign.ShopOpen;
             if (open && best >= 0 && bench < s.BenchSize - 1 && (bestWorth > 4 || s.Units.Count < s.BoardSlots + 3))
             {
+                if (_hand != null) { _busy = true; yield return Do(_client.Hud.Shop.CardAt(best), () => _client.State != s, () => _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.Buy).Prop("slot", best)), "buy"); _busy = false; Next(s); yield break; }
                 _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.Buy).Prop("slot", best));
                 yield break;
             }
@@ -1049,6 +1090,7 @@ namespace Pantheon.Client
             var benched = s.Units.Where(u => !u.OnBoard).OrderByDescending(Worth).FirstOrDefault();
             if (benched != null && s.BoardCount < s.BoardSlots && _client.FreeCell(benched, out int col, out int row))
             {
+                if (_hand != null) { yield return ByHand(s, Carry(benched.Id, HexLayout.LocalToWorld(col, row)), () => _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.Place).Prop("unit", benched.Id).Prop("col", col).Prop("row", row))); yield break; }
                 _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.Place).Prop("unit", benched.Id).Prop("col", col).Prop("row", row));
                 yield break;
             }
@@ -1056,25 +1098,46 @@ namespace Pantheon.Client
             var weakest = s.Units.Where(u => u.OnBoard && !u.Hero && !u.Guest).OrderBy(Worth).FirstOrDefault();
             if (benched != null && weakest != null && Worth(benched) > Worth(weakest))
             {
+                if (_hand != null) { yield return ByHand(s, Carry(benched.Id, HexLayout.LocalToWorld(weakest.Col, weakest.Row)), () => _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.Place).Prop("unit", benched.Id).Prop("col", weakest.Col).Prop("row", weakest.Row))); yield break; }
                 _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.Place).Prop("unit", benched.Id).Prop("col", weakest.Col).Prop("row", weakest.Row));
                 yield break;
             }
             if (bench >= s.BenchSize - 1 && s.Units.Where(u => !u.OnBoard).OrderBy(Worth).First() is OwnedUnitInfo spare)
             {
+                if (_hand != null) { yield return ByHand(s, Carry(spare.Id, Vector3.zero, sell: true), () => _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.Sell).Prop("unit", spare.Id))); yield break; }
                 _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.Sell).Prop("unit", spare.Id));
                 yield break;
             }
             if (s.XpToNext > 0 && s.Gold >= s.XpCost + 3)
             {
+                if (_hand != null) { _busy = true; yield return Do(_client.Hud.Shop.XpButton, () => _client.State != s, () => _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.BuyXp)), "xp"); _busy = false; Next(s); yield break; }
                 _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.BuyXp));
                 yield break;
             }
             if (open && s.Gold >= 12)
             {
+                if (_hand != null) { _busy = true; yield return Do(_client.Hud.Shop.RerollButton, () => _client.State != s, () => _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.Reroll)), "reroll"); _busy = false; Next(s); yield break; }
                 _client.Send(new JsonWriter().Obj().Prop("type", MessageTypes.Reroll));
                 yield break;
             }
+            }
 
+            if (_hand != null)
+            {
+                _busy = true;
+                yield return Look(s);
+                if (_client.State == s && _client.Phase == SessionPhases.Planning)
+                {
+                    yield return _hand.MoveTo(_client.Hud.Shop.ReadyButton);
+                    yield return new WaitForSeconds(Beat(0.15f, 0.35f));
+                    yield return _hand.Press(true);
+                    Ready(s);
+                    yield return _hand.Press(false);
+                }
+                _busy = false;
+                Next(s);
+                yield break;
+            }
             yield return new WaitForSeconds(1.2f); // the camera glides back from the fight
             if (_tale != null ? _shots.Add(_tale + s.Round) : _shots.Count < 90) yield return Shot((_tale != null ? _tale + "_" : "r") + s.Round + "_planning");
             if (Has("-autoplay-screens") && _planningRounds >= 3 && _client.Phase == SessionPhases.Planning && _readyRound != Key(s)) { _busy = true; yield return Cards(s); _busy = false; }
@@ -1288,6 +1351,7 @@ namespace Pantheon.Client
 
         private IEnumerator Drag(int item, Vector2 to, string shot, string what)
         {
+            if (_hand != null) { Log("item: " + what); yield return CarryItem(item, to); yield break; }
             var bag = _client.Hud.Bag;
             bag.PickUp(item);
             bag.Move(to);
@@ -1358,6 +1422,7 @@ namespace Pantheon.Client
 
         private IEnumerator Shot(string name)
         {
+            if (Films) yield break;
             yield return new WaitForEndOfFrame();
             var path = Path.Combine(_outDir, name.Replace('-', '_') + ".png");
             ScreenCapture.CaptureScreenshot(path);

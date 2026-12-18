@@ -46,6 +46,7 @@ playtest/
 /release/
 # Holds music and pictures of the exported files
 brand/trailer.mp4
+brand/gameplay.mp4
 
 # Written into the client by the build from VERSION and deploy/release.json
 client/Assets/Game/Resources/server.txt

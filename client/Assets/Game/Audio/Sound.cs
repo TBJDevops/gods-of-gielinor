@@ -19,6 +19,8 @@ namespace Pantheon.Client.Audio
         private const float FightGap = 0.14f; // seconds before the same sound of a fight is heard again
 
         private static Sound _it;
+        /// <summary>Told every sound that is heard (for -autoplay-video, which mixes them again from this list).</summary>
+        public static Action<string> Tap;
         /// <summary>The player's choices, 0 to 1; 0.5 is how the game was tuned.</summary>
         private static float _music = 0.5f, _effects = 0.5f;
 
@@ -34,7 +36,7 @@ namespace Pantheon.Client.Audio
         public static void Create(Camera ears, string directory)
         {
             if (FindFirstObjectByType<AudioListener>() == null) ears.gameObject.AddComponent<AudioListener>();
-            if (AutoPilot.Requested) ears.gameObject.AddComponent<LevelMeter>(); // test runs are measured, not heard
+            if (AutoPilot.Requested && !AutoPilot.Films) ears.gameObject.AddComponent<LevelMeter>(); // test runs are measured, not heard (a video is heard)
             _it = new GameObject("Sound").AddComponent<Sound>();
             _it._dir = directory;
             _it.Load();
@@ -51,6 +53,7 @@ namespace Pantheon.Client.Audio
         {
             if (_it == null || _effects <= 0 || !_it._clips.TryGetValue(id, out var clip) || !_it.Rested(id, 0.06f)) return;
             _it._ui.PlayOneShot(clip, Mathf.Min(1f, PlayLevel * volume * _effects));
+            Tap?.Invoke($"play {id} {Mathf.Min(1f, PlayLevel * volume * _effects):0.####} 0 1");
         }
 
         /// <summary>A short tune; the music steps back for it. A new one replaces the one playing.</summary>
@@ -61,6 +64,7 @@ namespace Pantheon.Client.Audio
             _it._jingle.clip = clip;
             _it._jingle.volume = Mathf.Min(1f, JingleLevel * _effects);
             _it._jingle.Play();
+            Tap?.Invoke($"jingle jingle_{id} {_it._jingle.volume:0.####}");
         }
 
         /// <summary>Something in a fight: quiet, a little different each time, and left out when a lot is going on.</summary>
@@ -77,6 +81,7 @@ namespace Pantheon.Client.Audio
             free.pitch = UnityEngine.Random.Range(0.94f, 1.06f);
             free.volume = FightLevel * volume * _effects * UnityEngine.Random.Range(0.8f, 1f) / Mathf.Sqrt(1 + busy * 0.6f);
             free.Play();
+            Tap?.Invoke($"play {id} {free.volume:0.####} {free.panStereo:0.###} {free.pitch:0.###}");
         }
 
         /// <summary>The music of a place: "menu" or a board. Coming back to a place goes on where its music was left.</summary>
@@ -154,6 +159,7 @@ namespace Pantheon.Client.Audio
             _now.Play();
             if (at > 0 && at < next.length - 5) _now.time = at;
             Debug.Log($"[sound] music {_place}: {next.name}");
+            Tap?.Invoke($"music {next.name} {(at > 0 && at < next.length - 5 ? at : 0):0.##} {MusicLevel * _music:0.###}");
         }
 
         private void Update()

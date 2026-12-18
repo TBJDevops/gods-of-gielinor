@@ -389,7 +389,7 @@ namespace Pantheon.Client
         public void StartSolo()
         {
             Disconnect();
-            var seed = (ulong)DateTime.UtcNow.Ticks; // the client picks the seed; the sim only consumes it
+            var seed = AutoPilot.Seed ?? (ulong)DateTime.UtcNow.Ticks; // the client picks the seed; the sim only consumes it
             _conn = new LocalConnection(Data, Profile.Name, seed, new LobbyOptions());
         }
 

@@ -136,6 +136,8 @@ git tag v0.8.1; git push origin v0.8.1                       # release: GitHub b
 tools/release/assets.ps1                                     # after an export: sends the OSRS files to where GitHub's builds take them from
 client/Builds/Windows/GodsOfGielinor.exe -autoplay -autoplay-press tools/press/shots.txt -autoplay-out <dir>   # press pictures; then tools/press/brand.py <dir>
 tools/osrs-export/export.ps1                                 # OSRS cache -> client assets (after editing skin.ron)
+GodsOfGielinor.exe -autoplay -autoplay-video <dir> -autoplay-dry -autoplay-seed N -autoplay-name Krizz -autoplay-patron zamorak -autoplay-board saradomin_encampment -screen-width 1920 -screen-height 1080 -screen-fullscreen 0   # rehearses a filmed game fast: "video: game over, place P" in its log
+(the same without -autoplay-dry)                             # films that game, the same moves and result, with a pointer, as a player would; then: python tools/press/gameplay.py <dir> 360 -> <dir>/gameplay.mp4
 ```
 
 Client rules: the client never computes results. It sends intents and draws server snapshots and event logs. Single-player uses the same `LobbySession` in-process (`LocalConnection`).

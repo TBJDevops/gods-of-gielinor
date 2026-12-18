@@ -360,6 +360,12 @@ namespace Pantheon.Client.UI
 
         /// <summary>The first card with a unit in it, for the autopilot.</summary>
         public VisualElement FirstCard => _cards.Query<Button>().First();
+        /// <summary>For the autopilot's pointer: the card in a slot, and the buttons.</summary>
+        public VisualElement CardAt(int slot) => slot >= 0 && slot < _cards.childCount ? _cards[slot] : null;
+        public VisualElement RerollButton => _reroll;
+        public VisualElement XpButton => _buyXp;
+        public VisualElement ReadyButton => _ready;
+        public VisualElement LockButton => _lock;
 
         /// <summary>A card can also be dragged out of the shop: let go over the bench or board, it is bought.</summary>
         private void Draggable(VisualElement card, int slot, string id, string name)

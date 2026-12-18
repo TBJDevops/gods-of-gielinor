@@ -907,6 +907,7 @@ namespace Pantheon.Client.UI
         }
 
         public ShopPanel Shop => _shop;
+        public VisualElement TraitsRoot => _traits.Root;
 
         public bool IsOverUi(Vector2 screen)
         {

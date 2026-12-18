@@ -182,6 +182,11 @@
     "model.unit.life_butterfly_blue": NpcAnims(236, {}), // Blue morpho
     "model.unit.life_butterfly_yellow": NpcAnims(237, {}), // Tiger swallowtail
     "model.unit.life_butterfly_orange": NpcAnims(238, {}), // Viceroy
+    // people of Varrock Square, for its board (docs/06)
+    "model.unit.life_varrock_guard_b": NpcAnims(11914, {"block": 1156, "death": 836, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}), // Guard (Varrock, 4)
+    "model.unit.life_baraek": NpcAnims(2881, {"block": 424, "death": 836, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}), // fur trader
+    "model.unit.life_benny": NpcAnims(5216, {"block": 424, "death": 836, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}), // sells the Varrock Herald
+    "model.unit.life_romeo": NpcAnims(5037, {"block": 424, "death": 836, "cheer": 862, "clap": 865, "wave": 863, "jump": 2109}),
     "model.unit.camp_seagull": NpcAnims(1338, {"attack": 3467, "block": 1014, "death": 1015}), // Seagull
     "model.unit.camp_pirate_captain": NpcAnims(523, {"attack": 390, "block": 388, "death": 836, "cast": 392}), // Pirate Captain
     "model.unit.camp_moss_king": NpcAnims(2090, {"attack": 4658, "block": 4657, "death": 4659}), // King of the Ruins

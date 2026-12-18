@@ -76,6 +76,9 @@ namespace Pantheon.Sim.GameLoop
         /// <summary>The shop stays as it is for the next round.</summary>
         public bool ShopLocked;
 
+        /// <summary>Gold won in this round's fights (kills, wins, loot, traits, favors); paid when the next round begins.</summary>
+        public int PendingGold;
+
         public int WinStreak;
         public int LossStreak;
         public int? LastOpponent;

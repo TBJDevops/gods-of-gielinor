@@ -45,19 +45,19 @@ namespace Pantheon.Client.Osrs
                         k.Crates(s * 12.6f, 0.15f, 7.8f, 3, 7 + s);
                         k.Crates(s * 12.2f, 0.15f, -7.9f, 2, 9 + s);
                     }
-                    k.Life.Fly(3, new Vector3(0, 4.6f, 8f), 13f, 3.2f, 0.62f, Rgb(0x4a3626), Rgb(0x6b5138), 0.22f, 5f, false);
+                    k.Life.Fly(3, new Vector3(0, 4.6f, 4.5f), 13f, 3.8f, 0.62f, Rgb(0x4a3626), Rgb(0x6b5138), 0.22f, 5f, false);
                     break;
                 }
                 case "lumbridge_castle":
                     k.Fence(-15.1f, 7f, -14.8f, 1.4f, wood); k.Fence(-14.9f, -0.6f, -15.1f, -7.4f, wood);
                     k.Fence(15.3f, 6.6f, 15f, 0.6f, wood); k.Fence(15f, -1.4f, 15.4f, -7.6f, wood);
                     k.Guest("cow", -16.5f, k.Y(-16.5f, 5.6f), 5.6f, -60, 1f); k.Guest("cow", -16.2f, k.Y(-16.2f, 1.2f), 1.2f, 30, 1f); k.Guest("cow", 16.6f, k.Y(16.6f, 5.4f), 5.4f, 70, 1f);
-                    k.Stroll("varrock_guard", 0.9f, 1.1f, new Vector3(3.4f, 0.05f, 11.4f), new Vector3(9.4f, 0.05f, 11.4f));
-                    k.Stroll("varrock_guard", 0.9f, 1.0f, new Vector3(-9.4f, 0.05f, 11.4f), new Vector3(-3.4f, 0.05f, 11.4f));
-                    k.Life.Fly(5, new Vector3(0, 4.4f, 7.5f), 14f, 4f, 0.46f, Rgb(0xe8e8ea), Rgb(0xf6f6f8), 0.26f, 9f, false);
-                    k.Life.Fly(4, new Vector3(-8.8f, 0.9f, 1.6f), 1.5f, 2.4f, 0.17f, Rgb(0x2b2018), Rgb(0xf0c030), 0.5f, 16f, true);
-                    k.Life.Fly(4, new Vector3(9f, 0.9f, 2.2f), 1.4f, 2.8f, 0.17f, Rgb(0x2b2018), Rgb(0x7fc4ff), 0.5f, 16f, true);
-                    k.Life.Fly(3, new Vector3(8.8f, 0.8f, -6f), 1.3f, 1.2f, 0.16f, Rgb(0x2b2018), Rgb(0xf6f0ff), 0.5f, 16f, true);
+                    k.Stroll("varrock_guard", 0.9f, 1.1f, new Vector3(3.4f, 0.05f, 10.8f), new Vector3(9.4f, 0.05f, 10.8f));
+                    k.Stroll("varrock_guard", 0.9f, 1.0f, new Vector3(-9.4f, 0.05f, 10.8f), new Vector3(-3.4f, 0.05f, 10.8f));
+                    k.Life.Fly(5, new Vector3(0, 4.4f, 4.5f), 14f, 3.8f, 0.46f, Rgb(0xe8e8ea), Rgb(0xf6f6f8), 0.26f, 9f, false);
+                    k.Life.Fly(2, new Vector3(-8.8f, 0.9f, 1.6f), 1.5f, 2.4f, 0.17f, Rgb(0x2b2018), Rgb(0xf0c030), 0.5f, 16f, true);
+                    k.Life.Fly(2, new Vector3(9f, 0.9f, 2.2f), 1.4f, 2.8f, 0.17f, Rgb(0x2b2018), Rgb(0x7fc4ff), 0.5f, 16f, true);
+                    k.Life.Fly(2, new Vector3(8.8f, 0.8f, -6f), 1.3f, 1.2f, 0.16f, Rgb(0x2b2018), Rgb(0xf6f0ff), 0.5f, 16f, true);
                     break;
 
                 case "varrock_square":
@@ -65,29 +65,31 @@ namespace Pantheon.Client.Osrs
                     Color[] cloth = { Rgb(0xb8342a), Rgb(0xe6c050), Rgb(0x3c6fb0), Rgb(0xe8e0d0) };
                     Vector3 a = new Vector3(-8.6f, 3.3f, 10.4f), b = new Vector3(-2.7f, 3.1f, 11.1f), c = new Vector3(2.7f, 3.1f, 11.1f), d = new Vector3(8.6f, 3.3f, 10.4f);
                     k.Bunting(a, b, 0.5f, cloth); k.Bunting(b, c, 0.45f, cloth); k.Bunting(c, d, 0.5f, cloth);
-                    k.Guest("thief", -5.4f, 0, 9.9f, 0, 0.9f); k.Guest("camp_stranger", 5.4f, 0, 9.9f, 0, 0.9f); k.Guest("druid", 8.7f, 0, 9.2f, 20, 0.9f);
+                    // Baraek at his fur stall, Benny selling the Varrock Herald, Romeo wandering the square (OSRS Wiki: Varrock Square)
+                    k.Guest("life_baraek", -5.6f, 0, 7.4f, 10, 0.9f); k.Guest("life_benny", 5.6f, 0, 7.4f, -10, 0.9f); // in front of their stalls, where the camera sees them
+                    k.Stroll("life_romeo", 0.9f, 0.8f, new Vector3(-7.6f, 0, 5.7f), new Vector3(-4.2f, 0, 6.3f));
                     k.Stroll("varrock_guard", 0.9f, 1.2f, new Vector3(-14.7f, 0, -7.5f), new Vector3(-14.7f, 0, 4.4f));
                     k.Stroll("varrock_guard", 0.9f, 1.1f, new Vector3(14.7f, 0, 4.4f), new Vector3(14.7f, 0, -7.5f));
-                    k.Stroll("aubury", 0.9f, 1f, new Vector3(-3.4f, 0, 10.3f), new Vector3(3.4f, 0, 10.3f));
-                    k.Stroll("gnome_guard", 0.85f, 1.2f, new Vector3(15.2f, 0, -3f), new Vector3(15.2f, 0, 7.4f), new Vector3(11f, 0, 8.6f), new Vector3(15.2f, 0, 7.4f));
+                    k.Stroll("aubury", 0.9f, 1f, new Vector3(-2.4f, 0, 6.2f), new Vector3(3.6f, 0, 6.0f));
+                    k.Stroll("life_varrock_guard_b", 0.9f, 1.1f, new Vector3(14.6f, 0, -3f), new Vector3(14.6f, 0, 7.4f), new Vector3(11f, 0, 8.6f), new Vector3(14.6f, 0, 7.4f));
                     k.Crates(-14.4f, 0, 8.2f, 3, 3); k.Crates(14f, 0, 9f, 2, 5);
                     foreach (var p in new[] { new Vector3(-5.3f, 6.2f, 12.8f), new Vector3(-17f, 5.4f, 6f), new Vector3(17.4f, 5.4f, 0f), new Vector3(-17.6f, 5.2f, -6f) }) k.Life.Add(Is.Smoke, p, new Color(0.62f, 0.60f, 0.62f, 0.16f), 1.1f);
-                    k.Life.Fly(4, new Vector3(0, 4.2f, 8.5f), 12f, 2.6f, 0.36f, Rgb(0x6a6c78), Rgb(0x8d909c), 0.36f, 11f, false);
-                    foreach (int s in new[] { -1, 1 }) k.Life.Fly(3, new Vector3(s * 11.4f, 0.9f, -0.6f), 1.4f, 3.4f, 0.16f, Rgb(0x2b2018), s < 0 ? Rgb(0xff9a3c) : Rgb(0xf4ecff), 0.45f, 16f, true);
+                    k.Life.Fly(4, new Vector3(0, 4.2f, 4.5f), 12f, 3.8f, 0.36f, Rgb(0x6a6c78), Rgb(0x8d909c), 0.36f, 11f, false);
+                    foreach (int s in new[] { -1, 1 }) k.Life.Fly(2, new Vector3(s * 11.4f, 0.9f, -0.6f), 1.4f, 3.4f, 0.16f, Rgb(0x2b2018), s < 0 ? Rgb(0xff9a3c) : Rgb(0xf4ecff), 0.45f, 16f, true);
                     break;
                 }
                 case "chaos_temple":
                     foreach (int s in new[] { -1, 1 })
                     {
                         k.Guest("zamorak_monk", s * 1.9f, 0.45f, 9.3f, 180 - s * 70, 0.9f);
-                        k.Guest("dark_wizard", s * 12.5f, -0.05f, 6.3f, s * 70, 0.9f);
-                        k.Guest("zamorak_monk", s * 12.6f, -0.05f, -4.0f, s * 110, 0.9f);
+                        k.Guest("dark_wizard", s * 11.7f, -0.05f, 7.3f, s * 70, 0.9f);
+                        k.Guest("zamorak_monk", s < 0 ? -12.6f : 12.5f, -0.05f, s < 0 ? -4.0f : -6.3f, s * 110, 0.9f); // on its island, beside the tree
                         k.Drift(s * 11.4f, 1.0f, 8.8f, 0.75f, Rgb(0x57505a), Red, 11 + s);
                         k.Drift(s * 12.6f, 0.4f, 0.6f, 0.95f, Rgb(0x57505a), Red, 21 + s);
                         k.Drift(s * 15f, 1.2f, 1.6f, 0.55f, Rgb(0x57505a), Red, 31 + s);
                     }
                     k.Haze(new Color(0.42f, 0.05f, 0.07f, 0.10f), 1f);
-                    k.Life.Fly(5, new Vector3(0, 4f, 8f), 11f, 3f, 0.34f, Rgb(0x1c1418), Rgb(0x35222c), 0.5f, 17f, false);
+                    foreach (int side in new[] { -1, 1 }) k.Life.Fly(3, new Vector3(side * 10.5f, 3.2f, 0.5f), 3f, 6.5f, 0.34f, Rgb(0x1c1418), Rgb(0x35222c), 0.5f, 17f, false);
                     break;
 
                 case "kbd_lair":
@@ -95,7 +97,7 @@ namespace Pantheon.Client.Osrs
                         k.Put(n, x, -0.05f, z, x * 50f, s, 1.1f, 'c');
                     k.Haze(new Color(0.16f, 0.34f, 0.10f, 0.10f), 0.8f);
                     k.Shaft(1.5f, 9f, 3.4f, 8f, new Color(0.75f, 0.85f, 0.7f, 0.10f));
-                    k.Life.Fly(6, new Vector3(0, 3.8f, 8f), 11f, 3f, 0.32f, Rgb(0x1a1614), Rgb(0x3a2e2a), 0.5f, 17f, false);
+                    foreach (int side in new[] { -1, 1 }) k.Life.Fly(3, new Vector3(side * 10.5f, 3.2f, 0.5f), 3f, 6.5f, 0.32f, Rgb(0x1a1614), Rgb(0x3a2e2a), 0.5f, 17f, false);
                     break;
 
                 case "fight_caves":
@@ -117,7 +119,8 @@ namespace Pantheon.Client.Osrs
                         k.Shaft(s * 4.2f, 10.5f, 2.6f, 8f, new Color(1f, 0.9f, 0.6f, 0.10f));
                     }
                     k.Shaft(0, 11f, 4f, 9f, new Color(1f, 0.92f, 0.66f, 0.13f));
-                    k.Life.Fly(6, new Vector3(0, 4.2f, 7.5f), 13f, 3.6f, 0.42f, Rgb(0xf2f2f6), Rgb(0xffffff), 0.3f, 9f, false);
+                    // white birds read against the green of the floating islands, not the clouds and marble
+                    foreach (int side in new[] { -1, 1 }) k.Life.Fly(3, new Vector3(side * 12f, 2.9f, 2.2f), 2.8f, 4.2f, 0.42f, Rgb(0xf2f2f6), Rgb(0xffffff), 0.3f, 9f, false);
                     break;
 
                 case "infernal_temple":
@@ -128,7 +131,7 @@ namespace Pantheon.Client.Osrs
                         k.Guest("bloodveld", s * 8.6f, 0, 3.6f, s * 80, 0.75f);
                         k.Flag(s * 4.4f, 0.8f, 10.2f, 3.4f, 1.0f, 2f, Rgb(0x7a1410), Rgb(0x1c1210));
                     }
-                    k.Life.Fly(5, new Vector3(0, 4f, 8f), 12f, 3f, 0.36f, Rgb(0x2a0e0c), Rgb(0x5a1a14), 0.5f, 16f, false);
+                    foreach (int side in new[] { -1, 1 }) k.Life.Fly(3, new Vector3(side * 10.5f, 3.2f, 0.5f), 3f, 6.5f, 0.36f, Rgb(0x2a0e0c), Rgb(0x5a1a14), 0.5f, 16f, false);
                     break;
 
                 case "crandor_dungeon":
@@ -136,7 +139,7 @@ namespace Pantheon.Client.Osrs
                     k.Crates(-8f, 0, 4.9f, 3, 12);
                     k.Guest("skeleton", -12.9f, 0, 3.4f, -80, 0.9f); k.Guest("camp_skeleton", 13.2f, 0, -0.6f, 80, 0.9f);
                     k.Shaft(1f, 9.6f, 3.6f, 8f, new Color(1f, 0.7f, 0.45f, 0.10f));
-                    k.Life.Fly(6, new Vector3(0, 3.8f, 8f), 11f, 3f, 0.32f, Rgb(0x1a1210), Rgb(0x3a2620), 0.5f, 17f, false);
+                    foreach (int side in new[] { -1, 1 }) k.Life.Fly(3, new Vector3(side * 10.5f, 3.2f, 0.5f), 3f, 6.5f, 0.32f, Rgb(0x1a1210), Rgb(0x3a2620), 0.5f, 17f, false);
                     break;
 
                 case "senntisten_ruins":
@@ -144,7 +147,7 @@ namespace Pantheon.Client.Osrs
                     {
                         k.Guest("camp_legionary", s * 2.0f, 0.5f, 9.0f, 0, 0.9f);
                         k.Guest("camp_legionary", s * 8.0f, 0, -1f, s * 90, 0.9f);
-                        k.Guest("camp_praetor", s * 13.4f, -0.1f, 3.6f, s * 80, 0.9f);
+                        k.Guest("camp_praetor", s * 13.2f, -0.1f, 2.6f, s * 80, 0.9f);
                         k.Flag(s * 7.2f, 0, 10.6f, 3.6f, 1f, 2.1f, Rgb(0x54247a), Rgb(0xc79a34));
                         k.Candles(s * 4.6f, 0.0f, 7.2f, 5, Pale, 70 + s); k.Candles(s * 8.3f, 0, 5.1f, 3, Pale, 80 + s);
                         k.Drift(s * 12f, 0.6f, 8.6f, 0.8f, Rgb(0x5b5160), Violet, 81 + s);
@@ -154,7 +157,7 @@ namespace Pantheon.Client.Osrs
                     break;
 
                 case "ancient_prison":
-                    foreach (int s in new[] { -1, 1 }) k.Guest("camp_ice_warrior", s * 7.2f, 0, 7.2f, s * 14, 0.95f);
+                    foreach (int s in new[] { -1, 1 }) k.Guest("camp_ice_warrior", s * 7.6f, 0, 6.5f, s * 14, 0.95f);
                     k.Haze(new Color(0.55f, 0.72f, 0.9f, 0.07f), 1f);
                     k.Shaft(0, 11f, 4f, 9f, new Color(0.55f, 0.8f, 1f, 0.12f));
                     break;
@@ -172,7 +175,7 @@ namespace Pantheon.Client.Osrs
                     }
                     k.Life.Add(Is.Magic, new Vector3(0, 0.9f, 9f), Violet, 1f);
                     k.Life.Add(Is.Glint, new Vector3(0, 5.3f, 12.2f), Gilt, 0.8f);
-                    k.Life.Fly(3, new Vector3(0, 4.6f, 8.5f), 13f, 3f, 0.6f, Rgb(0x3c2c22), Rgb(0x6b5138), 0.22f, 5f, false);
+                    k.Life.Fly(3, new Vector3(0, 4.6f, 4.5f), 13f, 3.8f, 0.6f, Rgb(0x3c2c22), Rgb(0x6b5138), 0.22f, 5f, false);
                     break;
 
                 case "stone_of_jas":
@@ -182,7 +185,7 @@ namespace Pantheon.Client.Osrs
                         k.Drift(s * 12.8f, -0.3f, 0.6f, 1.05f, Rgb(0x5f6b64), Jade, 121 + s, Rgb(0x4d6b33));
                         k.Drift(s * 15.8f, 1.3f, 2.2f, 0.6f, Rgb(0x5f6b64), Jade, 131 + s, Rgb(0x4d6b33));
                         k.Candles(s * 3.2f, 0, 6.6f, 4, Gilt, 90 + s);
-                        k.Life.Fly(4, new Vector3(s * 9.6f, 1.1f, 0.5f), 1.4f, 4.6f, 0.17f, Rgb(0x20463a), Rgb(0x74ffc0), 0.4f, 15f, true);
+                        k.Life.Fly(2, new Vector3(s * 9.6f, 1.1f, 0.5f), 1.4f, 4.6f, 0.17f, Rgb(0x20463a), Rgb(0x74ffc0), 0.4f, 15f, true);
                     }
                     k.Shaft(0, 10.8f, 3.6f, 9f, new Color(1f, 0.85f, 0.5f, 0.15f));
                     break;

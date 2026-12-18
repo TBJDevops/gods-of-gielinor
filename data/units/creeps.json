@@ -5,7 +5,7 @@
       "id": "goblin", "name": "Goblin", "category": "creep", "cost": 1,
       "domains": [], "classes": [],
       "attack_style": "stab",
-      "stats": { "hp": 350, "ad": 22, "as": 950, "windup": 3, "armor": 10, "mr": 10, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "stats": { "hp": 300, "ad": 19, "as": 950, "windup": 3, "armor": 10, "mr": 10, "range": 1, "mana_start": 0, "mana_max": 60 },
       "ability": {
         "id": "goblin_rage", "name": "Goblin Rage",
         "text": "Attacks {attack_speed_pm%} faster for {duration s}.",
@@ -16,7 +16,7 @@
       "id": "giant_rat", "name": "Giant Rat", "category": "creep", "cost": 1,
       "domains": [], "classes": [],
       "attack_style": "bite",
-      "stats": { "hp": 300, "ad": 26, "as": 900, "windup": 3, "armor": 5, "mr": 5, "range": 1, "mana_start": 0, "mana_max": 60 },
+      "stats": { "hp": 240, "ad": 21, "as": 900, "windup": 3, "armor": 5, "mr": 5, "range": 1, "mana_start": 0, "mana_max": 60 },
       "ability": {
         "id": "gnaw", "name": "Gnaw",
         "text": "Bites for {damage} physical damage, then {bleed_per_second} a second over {bleed_ticks s}.",

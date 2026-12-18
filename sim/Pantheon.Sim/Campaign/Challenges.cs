@@ -22,7 +22,7 @@ namespace Pantheon.Sim.Campaign
             // Beat the boss with a trait active at "tier".
             ["trait"] = (r, c) => r.TraitTierAtBoss(c.Subject) >= c.Values.Get("tier", 0),
             // End the chapter with "gold" left.
-            ["treasure"] = (r, c) => r.Player.Gold >= c.Values.Get("gold", 0),
+            ["treasure"] = (r, c) => r.Player.Gold + r.Player.PendingGold >= c.Values.Get("gold", 0),
             // Units the story lent you fell at most "guests" times (none if left out).
             ["no_guest_lost"] = (r, c) => r.GuestsFallen <= (c.Values.Has("guests") ? c.Values.Get("guests", 0) : 0),
             // At least "units" of yours survive the boss fight.

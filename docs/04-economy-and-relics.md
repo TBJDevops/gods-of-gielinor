@@ -15,6 +15,8 @@ All numbers are first-pass. The balance runner (see [05-architecture.md](05-arch
 
 Interest and streaks apply from round 2-1 (the first four rounds use the fixed incomes). PvE rounds don't change streaks. A draw counts as a loss for both players.
 
+Gold won in a fight (kills, wins, loot, traits, favors) is held until the next round begins and paid with its income, so the gold shown does not jump in the middle of a fight. Interest counts it.
+
 | Action | Cost |
 |---|---|
 | Reroll shop | 2 |

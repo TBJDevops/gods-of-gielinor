@@ -238,6 +238,7 @@ namespace Pantheon.Client.Osrs
                 if (m == null) return;
                 var rot = Quaternion.Euler(0, turn + 180f, 0);
                 var at = new Vector3(x, y, z);
+                Life.Solid(piece, m.Bounds, at, rot, scale);
                 Alive(piece, m, at, scale);
                 if (m.Clips.TryGetValue("idle", out var clip) && clip.Count > 1) { Stand(m, at, rot, scale); return; }
                 var s = m.Still();
@@ -297,6 +298,7 @@ namespace Pantheon.Client.Osrs
             public void Block(float x, float y, float z, float w, float h, float d, Func<float, float, int, Color> paint, float turn = 0, float step = 0.25f, float lean = 0, Stuff of = Stuff.Rock)
             {
                 var rot = Quaternion.Euler(0, turn, 0);
+                Life.Solid("block", new Bounds(new Vector3(0, h / 2f, 0), new Vector3(w, h, d)), new Vector3(x, y, z), rot, 1f);
                 for (int f = 0; f < 5; f++)
                 {
                     var (u, r) = Sides[f];
@@ -380,7 +382,8 @@ namespace Pantheon.Client.Osrs
             }
 
             /// <summary>A timber-framed house that looks at the square.</summary>
-            public void House(float x, float z, float w, float h, float d, float turn, Color plaster, Color tiles)
+            /// <summary>A town house: plaster between timbers, or dressed stone like Varrock's.</summary>
+            public void House(float x, float z, float w, float h, float d, float turn, Color plaster, Color tiles, bool dressed = false)
             {
                 Color wood = Rgb(0x4a3220), stone = Rgb(0x7c766c), dark = Rgb(0x2a2018), lit = Rgb(0xffc45a);
                 Color Wall(float a, float b, int f)
@@ -390,18 +393,19 @@ namespace Pantheon.Client.Osrs
                     if (b < h * 0.2f) return Plain(Stuff.Blocks, a + x, b, stone);
                     if (f == 0 && Mathf.Abs(a - wide / 2f) < 0.45f && b < h * 0.55f) return As(Stuff.Planks, Mathf.Abs(a - wide / 2f) > 0.34f ? dark : Dim(wood, 1.25f));
                     float bay = Frac(a / (wide / 4f)) * wide / 4f, storey = Frac(b / (h / 2f)) * h / 2f;
-                    if (bay < 0.13f || bay > wide / 4f - 0.02f || storey < 0.15f || b > h - 0.15f) return As(Stuff.Planks, wood);
+                    if (!dressed && (bay < 0.13f || bay > wide / 4f - 0.02f || storey < 0.15f || b > h - 0.15f)) return As(Stuff.Planks, wood);
                     int k = Mathf.FloorToInt(a / (wide / 4f)) + Mathf.FloorToInt(b / (h / 2f)) * 4;
                     if (f == 0 && (k == 0 || k == 3 || k == 5 || k == 6))
                     {
                         float p = bay - wide / 8f - 0.05f, q = storey - h * 0.3f;
                         if (Mathf.Abs(p) < wide * 0.065f && Mathf.Abs(q) < h * 0.1f) return Mathf.Abs(p) < 0.04f || Mathf.Abs(q) < 0.04f ? dark : Shine(lit);
                     }
+                    if (dressed) return Plain(Stuff.Blocks, a + x, b, Dim(plaster, 0.92f + 0.14f * Noise(a * 0.7f + x, b * 0.7f)));
                     var c = plaster * (0.9f + 0.16f * Noise(a * 2f + x, b * 2f));
                     c.a = 1;
                     return c;
                 }
-                Block(x, -0.05f, z, w, h, d, Wall, turn, 0.09f, 0, Stuff.Plaster);
+                Block(x, -0.05f, z, w, h, d, Wall, turn, 0.09f, 0, dressed ? Stuff.Blocks : Stuff.Plaster);
                 Roof(x, h - 0.1f, z, w + 0.5f, d + 0.7f, d * 0.62f, tiles, Dim(plaster, 0.8f), turn);
             }
 
@@ -428,7 +432,6 @@ namespace Pantheon.Client.Osrs
                 Block(x, h + 0.2f, z, 0.34f, 0.46f, 0.34f, (a, b, f) => Shine(Rgb(0xffb84a)), 0, 9f, -0.3f);
                 Block(x, h + 0.66f, z, 0.6f, 0.26f, 0.6f, (a, b, f) => iron, 0, 9f, 0.9f);
                 Life.Add(BoardLife.Kind.Glow, new Vector3(x, h + 0.42f, z), BoardLights.Gold, 1.1f);
-                Life.Fly(2, new Vector3(x, h + 0.5f, z), 0.45f, 0.45f, 0.07f, Rgb(0x8a7a60), Rgb(0xe8dcc0), 1.8f, 24f, true);
             }
         }
 

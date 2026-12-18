@@ -28,10 +28,10 @@ namespace Pantheon.Client.Osrs
         private sealed class Flyer
         {
             public Transform Body, Left, Right;
-            public Vector3 Mid;
+            public Vector3 Mid, At, Dir, To;
             public float Wide, Deep, Speed, Phase, Beat, Bob;
-            public bool Flutters;
-            public float Fright;
+            public bool Flutters, Bat;
+            public float Fright, Lift, Bank, Hover, Yaw, YawRate, AltVel;
         }
 
         private sealed class Beam_ { public Renderer R; public Color C; public float Phase; }
@@ -116,16 +116,25 @@ namespace Pantheon.Client.Osrs
             var animal = Animal(wing, beat, flutters);
             var model = OsrsFiles.Model("model.unit." + animal);
             // Bigger than they are, or the camera sees specks: birds most, bats a little.
-            float grow = animal == "life_bat" ? 1.25f : animal.StartsWith("life_butterfly", StringComparison.Ordinal) ? 1.8f : 2.2f;
+            float grow = animal == "life_bat" ? 1.25f : animal.StartsWith("life_butterfly", StringComparison.Ordinal) ? 0.9f : animal == "life_gull" ? 1.65f : 2.2f;
             for (int i = 0; i < count; i++)
             {
                 var t = new GameObject("Flyer").transform;
                 t.SetParent(transform, false);
+                // Each goes its own way about the place: birds sweep in wide arcs, bats dart and jink, butterflies drift and stop.
+                bool bat = animal == "life_bat";
                 var f = new Flyer
                 {
-                    Body = t, Mid = mid + Random.insideUnitSphere * (flutters ? 0.3f : 0.9f), Wide = wide * Random.Range(0.7f, 1.15f), Deep = deep * Random.Range(0.7f, 1.15f),
-                    Speed = speed * Random.Range(0.8f, 1.25f) * (i % 3 == 2 && flutters ? -1 : 1), Phase = i * 6.28f / count + Random.value * 0.8f, Beat = beat * Random.Range(0.85f, 1.15f), Bob = flutters ? 0.35f : 0.5f, Flutters = flutters,
+                    Body = t, Mid = mid, Wide = wide, Deep = deep, Flutters = flutters, Bat = bat,
+                    Speed = (flutters ? 0.42f : bat ? 2.6f : 2.4f) * Random.Range(0.85f, 1.15f), Phase = Random.value * 100f,
+                    Beat = beat * Random.Range(0.85f, 1.15f), Bob = flutters ? 0.3f : bat ? 1.1f : 0.9f,
                 };
+                f.At = Somewhere(f);
+                f.To = Somewhere(f);
+                var flat = Random.insideUnitCircle.normalized;
+                f.Dir = new Vector3(flat.x, 0, flat.y);
+                f.Yaw = Mathf.Atan2(flat.x, flat.y);
+                f.Hover = flutters ? Random.Range(0f, 3f) : 0;
                 _flyers.Add(f);
                 if (model != null)
                 {
@@ -318,23 +327,210 @@ namespace Pantheon.Client.Osrs
             w.Body.transform.localRotation = Quaternion.RotateTowards(w.Body.transform.localRotation, Quaternion.LookRotation(new Vector3(d.x, 0, d.z)), 400f * dt);
         }
 
-        private static void Move(Flyer f, float dt, float t)
+        /// <summary>A place to make for, inside the flyer's own space.</summary>
+        private Vector3 Somewhere(Flyer f)
+        {
+            if (!f.Flutters)
+            {
+                // birds and bats make for somewhere roughly ahead, far enough off, so they sweep on in long curves instead of doubling back
+                var forward = new Vector2(Mathf.Sin(f.Yaw), Mathf.Cos(f.Yaw));
+                Vector3 best = f.Mid;
+                float score = float.MinValue;
+                for (int i = 0; i < 24; i++)
+                {
+                    var p = f.Mid + new Vector3(Random.Range(-f.Wide, f.Wide), Random.Range(-f.Bob, f.Bob), Random.Range(-f.Deep, f.Deep));
+                    if (InSolid(p, f, 0.5f)) continue;
+                    var to = new Vector2(p.x - f.At.x, p.z - f.At.z);
+                    float far = to.magnitude;
+                    float s = Vector2.Dot(forward, to / Mathf.Max(far, 0.01f)) + Random.value * 0.7f - (far < 3f ? 2f : 0f);
+                    if (s > score) { score = s; best = p; }
+                }
+                return best;
+            }
+            for (int i = 0; ; i++)
+            {
+                var p = f.Mid + new Vector3(Random.Range(-f.Wide, f.Wide), Random.Range(-f.Bob, f.Bob), Random.Range(-f.Deep, f.Deep));
+                // birds and bats cross their space instead of hopping about one corner of it
+                if (i > 12) return p;
+                if (InSolid(p, f, 0.5f)) continue; // never make for the inside of a tree, rock or wall
+                if (f.Flutters || i > 6 || (p - f.At).sqrMagnitude > 0.36f * (f.Wide * f.Wide + f.Deep * f.Deep)) return p;
+            }
+        }
+
+        private void Move(Flyer f, float dt, float t)
         {
             f.Fright = Mathf.Max(0, f.Fright - dt * 0.35f);
-            f.Phase += dt * f.Speed * (1f + 3f * f.Fright);
-            Vector3 On(float a) => f.Flutters
-                ? f.Mid + new Vector3(Mathf.Sin(a) * f.Wide + Mathf.Sin(a * 2.7f) * f.Wide * 0.35f, Mathf.Sin(a * 3.1f) * f.Bob + f.Fright * 1.5f, Mathf.Cos(a * 1.3f) * f.Deep)
-                : f.Mid + new Vector3(Mathf.Cos(a) * f.Wide, Mathf.Sin(a * 2f) * f.Bob + f.Fright * 2f, Mathf.Sin(a) * f.Deep);
-            var at = On(f.Phase);
-            var ahead = On(f.Phase + 0.05f * Mathf.Sign(f.Speed)) - at;
-            f.Body.localPosition = at;
-            if (ahead.sqrMagnitude > 1e-6f) f.Body.localRotation = Quaternion.LookRotation(ahead, Vector3.up) * Quaternion.Euler(0, 0, f.Flutters ? 0 : 14f * Mathf.Sign(-f.Speed));
+            f.Lift = Mathf.Lerp(f.Lift, f.Fright * (f.Flutters ? 0.5f : 1.6f), 1f - Mathf.Exp(-2.5f * dt));
+            if (f.Hover > 0)
+            {
+                // a butterfly stops for a moment and hangs there, wings going
+                f.Hover -= dt * (1f + 4f * f.Fright);
+                f.Body.localPosition = f.At + Vector3.up * (f.Lift + Mathf.Sin(t * 2.3f + f.Phase) * 0.04f);
+                Wings(f, t, 1f);
+                return;
+            }
+            if (!f.Flutters) { Glide(f, dt, t); return; }
+            float near = f.Flutters ? 0.08f : f.Bat ? 1.2f : 2.5f;
+            if ((f.To - f.At).sqrMagnitude < near)
+            {
+                f.To = Somewhere(f);
+                if (f.Flutters && Random.value < 0.45f) f.Hover = Random.Range(0.8f, 2.6f);
+            }
+            var want = (f.To - f.At).normalized;
+            // butterflies wander from side to side, bats weave in smooth swoops
+            if (f.Flutters || f.Bat)
+            {
+                float k = f.Flutters ? 1.3f : 1.1f, a = t * k + f.Phase;
+                want = (want + new Vector3(Mathf.Sin(a * 1.7f), Mathf.Sin(a * 2.3f) * 0.6f, Mathf.Cos(a * 1.3f)) * (f.Flutters ? 0.8f : 0.28f)).normalized;
+            }
+            float turn = (f.Flutters ? 2.2f : f.Bat ? 2.0f : 1.1f) * (1f + f.Fright);
+            var was = f.Dir;
+            f.Dir = Vector3.RotateTowards(f.Dir, want, turn * dt, 0f);
+            // never climb or dive steeply
+            f.Dir.y = Mathf.Clamp(f.Dir.y, -0.35f, 0.35f);
+            f.Dir.Normalize();
+            // something in the way: climb and turn away from it, and find somewhere else to go
+            if (InSolid(f.At + f.Dir * (f.Flutters ? 0.3f : 1.2f), f, 0.3f))
+            {
+                var away = f.At - Nearest(f.At);
+                away.y = 0;
+                f.Dir = Vector3.RotateTowards(f.Dir, (away.normalized + Vector3.up * 0.6f).normalized, turn * 2.5f * dt, 0f).normalized;
+                if (Random.value < dt * 2f) f.To = Somewhere(f);
+            }
+            float speed = f.Speed * (1f + (f.Flutters ? 0.8f : 1.2f) * f.Fright);
+            f.At += f.Dir * speed * dt;
+            // back into its space, in case a fright carried it out
+            var off = f.At - f.Mid;
+            if (Mathf.Abs(off.x) > f.Wide * 1.25f || Mathf.Abs(off.z) > f.Deep * 1.25f) f.To = Somewhere(f);
+            float bob = f.Flutters ? Mathf.Sin(t * 6.5f + f.Phase) * 0.05f : 0;
+            f.Body.localPosition = f.At + Vector3.up * (f.Lift + bob);
+            // lean into turns
+            float swing = Vector3.SignedAngle(new Vector3(was.x, 0, was.z), new Vector3(f.Dir.x, 0, f.Dir.z), Vector3.up) / Mathf.Max(dt, 1e-4f);
+            f.Bank = Mathf.Lerp(f.Bank, Mathf.Clamp(-swing * (f.Flutters ? 0f : 0.25f), -35f, 35f), 1f - Mathf.Exp(-4f * dt));
+            var look = new Vector3(f.Dir.x, f.Dir.y * 0.5f, f.Dir.z);
+            if (look.sqrMagnitude > 1e-6f) f.Body.localRotation = Quaternion.LookRotation(look, Vector3.up) * Quaternion.Euler(0, 0, f.Bank);
             // birds beat their wings for a while, then glide
-            float glide = f.Flutters ? 1f : Mathf.Clamp01(Mathf.Sin(t * 0.6f + f.Beat * 5f) * 3f + 1.4f) * 0.9f + 0.1f + f.Fright;
+            Wings(f, t, f.Flutters ? 1f : Mathf.Clamp01(Mathf.Sin(t * 0.6f + f.Phase) * 3f + 1.4f) * 0.9f + 0.1f + f.Fright);
+        }
+
+        /// <summary>Birds and bats: a heading that turns at an easing rate, so the path is all smooth curves; height eases
+        /// up and down by itself; they slow a little in a turn and lean into it.</summary>
+        private void Glide(Flyer f, float dt, float t)
+        {
+            var flat = new Vector2(f.To.x - f.At.x, f.To.z - f.At.z);
+            if (flat.sqrMagnitude < (f.Bat ? 4f : 9f)) { f.To = Somewhere(f); flat = new Vector2(f.To.x - f.At.x, f.To.z - f.At.z); }
+            float most = (f.Bat ? 1.8f : 0.95f) * (1f + f.Fright);
+            // near the edge of its space: head back in, turning harder
+            var out_ = f.At - f.Mid;
+            bool outside = Mathf.Abs(out_.x) > f.Wide * 0.95f || Mathf.Abs(out_.z) > f.Deep * 0.95f;
+            if (outside && (Mathf.Abs(f.To.x - f.Mid.x) > f.Wide * 0.6f || Mathf.Abs(f.To.z - f.Mid.z) > f.Deep * 0.6f))
+            {
+                f.To = new Vector3(f.Mid.x + Random.Range(-0.5f, 0.5f) * f.Wide, f.To.y, f.Mid.z + Random.Range(-0.5f, 0.5f) * f.Deep);
+                flat = new Vector2(f.To.x - f.At.x, f.To.z - f.At.z);
+            }
+            float err = Mathf.DeltaAngle(f.Yaw * Mathf.Rad2Deg, Mathf.Atan2(flat.x, flat.y) * Mathf.Rad2Deg) * Mathf.Deg2Rad;
+            float aim = Mathf.Clamp(err * 1.1f, -most, most);
+            if (f.Bat) aim += Mathf.Sin(t * 0.9f + f.Phase) * 0.45f; // a gentle weave
+            // something ahead: bank away from it and climb
+            var ahead = f.At + new Vector3(Mathf.Sin(f.Yaw), 0, Mathf.Cos(f.Yaw)) * 1.6f;
+            bool blocked = InSolid(ahead, f, 0.3f);
+            if (blocked)
+            {
+                var away = f.At - Nearest(f.At);
+                float side = Mathf.Sign(Mathf.Sin(f.Yaw) * away.z - Mathf.Cos(f.Yaw) * away.x);
+                aim = -side * most * 1.6f;
+                if (Random.value < dt) f.To = Somewhere(f);
+            }
+            // the turn rate itself changes smoothly: no snapping from straight to a full turn
+            f.YawRate = Mathf.Lerp(f.YawRate, aim, 1f - Mathf.Exp(-(blocked ? 4f : outside ? 2.6f : 1.6f) * dt));
+            f.Yaw += f.YawRate * dt;
+            float bend = Mathf.Clamp01(Mathf.Abs(f.YawRate) / most);
+            float speed = f.Speed * (1f - 0.22f * bend) * (1f + 1.2f * f.Fright);
+            float y = Mathf.SmoothDamp(f.At.y, f.To.y + (blocked ? 1.5f : 0f), ref f.AltVel, f.Bat ? 1.1f : 1.8f, 1.1f, dt);
+            f.At = new Vector3(f.At.x + Mathf.Sin(f.Yaw) * speed * dt, y, f.At.z + Mathf.Cos(f.Yaw) * speed * dt);
+            f.Dir = new Vector3(Mathf.Sin(f.Yaw), f.AltVel / Mathf.Max(speed, 0.1f), Mathf.Cos(f.Yaw));
+            f.Body.localPosition = f.At + Vector3.up * f.Lift;
+            f.Bank = Mathf.Lerp(f.Bank, -f.YawRate * Mathf.Rad2Deg * (f.Bat ? 0.35f : 0.5f), 1f - Mathf.Exp(-3f * dt));
+            float pitch = Mathf.Clamp(-Mathf.Atan2(f.AltVel, Mathf.Max(speed, 0.1f)) * Mathf.Rad2Deg * 0.7f, -20f, 20f);
+            f.Body.localRotation = Quaternion.Euler(pitch, f.Yaw * Mathf.Rad2Deg, Mathf.Clamp(f.Bank, -32f, 32f));
+            Wings(f, t, Mathf.Clamp01(Mathf.Sin(t * 0.6f + f.Phase) * 3f + 1.4f) * 0.9f + 0.1f + f.Fright + bend * 0.5f);
+        }
+
+        private static void Wings(Flyer f, float t, float glide)
+        {
             if (f.Left == null) return; // an animal from the game flaps by itself
             float wing = Mathf.Sin(t * f.Beat) * Mathf.Min(1f, glide) * (f.Flutters ? 62f : 34f) + (f.Flutters ? 20f : 8f);
             f.Left.localRotation = Quaternion.Euler(0, 0, -wing);
             f.Right.localRotation = Quaternion.Euler(0, 0, wing);
+        }
+
+        private readonly List<(string What, Bounds Box)> _solids = new List<(string, Bounds)>();
+
+        /// <summary>Is this inside a piece of scenery? Butterflies may go among flowers and ferns, but not into anything taller.</summary>
+        private bool InSolid(Vector3 p, Flyer f, float room)
+        {
+            float low = f.Flutters ? 1.2f : 0.5f;
+            foreach (var (_, box) in _solids)
+            {
+                if (box.size.y < low) continue;
+                var b = box;
+                b.Expand(room * 2f);
+                if (b.Contains(p)) return true;
+            }
+            return false;
+        }
+
+        private Vector3 Nearest(Vector3 p)
+        {
+            Vector3 best = p + Vector3.forward;
+            float near = float.MaxValue;
+            foreach (var (_, box) in _solids)
+            {
+                float d = (box.ClosestPoint(p) - p).sqrMagnitude;
+                if (box.size.y >= 0.5f && d < near) { near = d; best = box.center; }
+            }
+            return best;
+        }
+
+        /// <summary>A piece of scenery, for the autopilot to see what walks or flies through it.</summary>
+        public void Solid(string what, Bounds local, Vector3 at, Quaternion turn, float scale)
+        {
+            var box = new Bounds(at + turn * (local.center * scale), Vector3.zero);
+            for (int i = 0; i < 8; i++)
+            {
+                var c = new Vector3((i & 1) == 0 ? local.min.x : local.max.x, (i & 2) == 0 ? local.min.y : local.max.y, (i & 4) == 0 ? local.min.z : local.max.z);
+                box.Encapsulate(at + turn * (c * scale));
+            }
+            _solids.Add((what, box));
+        }
+
+        /// <summary>Who is inside a piece of scenery now: "flyer 3 in house", "walker 0 in rock" (board space).</summary>
+        public static IEnumerable<string> Clashes()
+        {
+            if (_now == null) yield break;
+            var root = _now.transform;
+            IEnumerable<(string, Vector3, float)> Movers()
+            {
+                for (int i = 0; i < _now._flyers.Count; i++) yield return ("flyer " + i, _now._flyers[i].Body.localPosition, 0.1f);
+                for (int i = 0; i < _now._walkers.Count; i++) yield return ("walker " + i, root.InverseTransformPoint(_now._walkers[i].Body.transform.position) + Vector3.up * 0.8f, 0.3f);
+                for (int i = 0; i < _now._crowd.Count; i++) yield return ("guest " + i, root.InverseTransformPoint(_now._crowd[i].Body.transform.position) + Vector3.up * 0.8f, 0.25f);
+            }
+            foreach (var (who, p, r) in Movers())
+                foreach (var (what, box) in _now._solids)
+                {
+                    var b = box;
+                    // a small piece, or a thin one, is something to stand on or step over
+                    if (b.size.y < 0.5f) continue;
+                    b.Expand(new Vector3(r * 2f, 0, r * 2f));
+                    if (b.Contains(p)) yield return $"{who} in {what} at {box.center.x:0.0},{box.center.z:0.0}";
+                }
+        }
+
+        /// <summary>Where every flyer is on the screen (0..1 inside it), for the autopilot's look at the boards.</summary>
+        public static IEnumerable<Vector3> FlyersOnScreen(Camera cam)
+        {
+            if (_now == null) yield break;
+            foreach (var f in _now._flyers) yield return cam.WorldToViewportPoint(f.Body.position);
         }
 
         private Vector3 Any(Source s) => s.Places == null ? s.At : s.Places[Random.Range(0, s.Places.Length)];

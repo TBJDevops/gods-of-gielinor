@@ -335,6 +335,7 @@ namespace Pantheon.Sim.GameLoop
             foreach (var p in AlivePlayers.ToList())
                 if (p.Champion == null && p.ChampionOffer.Count > 0) ChooseChampion(p, Data.Champion(p.ChampionOffer[0]));
             foreach (var p in AlivePlayers) ResolveFavors(p);
+            var goldBefore = _players.Select(p => p.Gold).ToArray();
 
             var record = new RoundRecord { Round = RoundName, Pve = IsPveRound };
             if (Script != null)
@@ -352,6 +353,12 @@ namespace Pantheon.Sim.GameLoop
 
             if (record.Pve && Script == null) DropLoot(record);
             if (Script == null) EliminateDefeated(record);
+            // What the fights paid arrives with the next round, not in the middle of the fight.
+            for (int i = 0; i < _players.Count; i++)
+            {
+                int won = _players[i].Gold - goldBefore[i];
+                if (won > 0) { _players[i].Gold -= won; _players[i].PendingGold += won; }
+            }
             // Only the latest round keeps its combat logs (they're large; clients have already received older ones).
             if (History.Count > 0) foreach (var f in History[History.Count - 1].Fights) f.Result = null;
             History.Add(record);
@@ -399,6 +406,8 @@ namespace Pantheon.Sim.GameLoop
             }
             foreach (var p in AlivePlayers)
             {
+                p.Gold += p.PendingGold;
+                p.PendingGold = 0;
                 int income;
                 if (Script != null) income = Script.Income(this, p);
                 else if (RoundNumber <= Econ.FirstRoundsIncome.Length) income = Econ.FirstRoundsIncome[RoundNumber - 1];

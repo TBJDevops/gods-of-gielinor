@@ -101,6 +101,7 @@ namespace Pantheon.Client
                 _shots.Clear();
             }
             if (Environment.GetCommandLineArgs().Contains("-autoplay-showcase")) yield return Showcase();
+            if (Has("-autoplay-life")) { yield return LifeLook(); yield return Quit(0); yield break; }
             if (Arg("-autoplay-platform") is string platform)
             {
                 _client.Online.Use(platform);

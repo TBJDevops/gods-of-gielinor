@@ -194,16 +194,17 @@ namespace Pantheon.Client.Osrs
                 return Paint(c, Dim(red, 0.9f), Mathf.Max(Circle(r, 5.3f, 0.16f), Circle(r, 4.85f, 0.05f)));
             }, gap);
             k.Blades(Rect.MinMaxRect(-14f, -9f, 14f, 6f), 85f);
-            Color white = Rgb(0xcdbf9f), ochre = Rgb(0xc9a468), rose = Rgb(0xc49a80), roof = Rgb(0x8a4630), slate = Rgb(0x5a5f6c);
-            k.House(-10.8f, 12.2f, 4.6f, 3.6f, 3.6f, 16, white, roof);
-            k.House(-5.3f, 13f, 4.8f, 3.9f, 3.6f, 0, ochre, slate);
-            k.House(0f, 13.5f, 4.4f, 3.4f, 3.6f, 0, rose, roof);
-            k.House(5.3f, 13f, 4.8f, 4f, 3.6f, 0, white, roof);
-            k.House(10.8f, 12.2f, 4.6f, 3.5f, 3.6f, -16, ochre, slate);
-            k.House(-17.6f, 6.5f, 5f, 3.6f, 4f, 75, rose, slate); k.House(17.6f, 6.5f, 5f, 3.8f, 4f, -75, white, roof);
-            k.House(-18.2f, 0f, 5f, 3.8f, 4f, 88, white, roof); k.House(18.2f, 0f, 5f, 3.5f, 4f, -88, rose, slate);
-            k.House(-18.2f, -6.4f, 5f, 3.5f, 4f, 92, ochre, roof); k.House(18.2f, -6.4f, 5f, 3.9f, 4f, -92, white, slate);
-            k.Put("fountain", 0, 0, 8.5f, 0, 1.15f);
+            // Varrock is a city of grey dressed stone under dark roofs (OSRS Wiki: Varrock Square, south of the palace)
+            Color grey = Rgb(0x8e8a84), ash = Rgb(0x7b7770), pale = Rgb(0x9c978e), roof = Rgb(0x5b4636), slate = Rgb(0x4e535c);
+            k.House(-10.8f, 12.2f, 4.6f, 3.6f, 3.6f, 16, grey, roof, true);
+            k.House(-5.3f, 13f, 4.8f, 3.9f, 3.6f, 0, pale, slate, true);
+            k.House(0f, 13.5f, 4.4f, 3.4f, 3.6f, 0, ash, roof, true);
+            k.House(5.3f, 13f, 4.8f, 4f, 3.6f, 0, grey, slate, true);
+            k.House(10.8f, 12.2f, 4.6f, 3.5f, 3.6f, -16, pale, roof, true);
+            k.House(-17.6f, 6.5f, 5f, 3.6f, 4f, 75, ash, slate, true); k.House(17.6f, 6.5f, 5f, 3.8f, 4f, -75, grey, roof, true);
+            k.House(-18.2f, 0f, 5f, 3.8f, 4f, 88, grey, roof, true); k.House(18.2f, 0f, 5f, 3.5f, 4f, -88, ash, slate, true);
+            k.House(-18.2f, -6.4f, 5f, 3.5f, 4f, 92, pale, roof, true); k.House(18.2f, -6.4f, 5f, 3.9f, 4f, -92, grey, slate, true);
+            k.Put("fountain", 0, 0, 8.8f, 0, 1.85f); // the great fountain is what the square is known for
             k.Put("stall_fur", -5.4f, 0, 8.9f, 8, 1f); k.Put("stall_silver", -8.1f, 0, 8.3f, 20, 1f);
             k.Put("stall_books", 5.4f, 0, 8.9f, -8, 1f); k.Put("stall_food", 8.2f, 0, 8.2f, -22, 1.15f);
             foreach (float z in new[] { 6.6f, -1.3f, -9f })

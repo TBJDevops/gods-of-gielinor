@@ -39,7 +39,7 @@ Lobby (8 players) → Pick Patron God
 
 | Stage | Rounds | Notes |
 |---|---|---|
-| 1 | 1-1 … 1-3 | PvE only (goblins, rats, spiders, dark wizards, cows). The patron's power works from the first fight. |
+| 1 | 1-1 … 1-3 | PvE only (goblins, rats, spiders, dark wizards, cows). The patron's power works from the first fight. Any one unit of the first shop, alone and anywhere, beats round 1-1 (`FirstRoundTests`). |
 | 2 | 2-1 … 2-6 | 2-1: Champion Offering + first Divine Favor. 2-6: PvE (aviansies or spiders). |
 | 3 | 3-1 … 3-6 | 3-2: Divine Favor. 3-6: **boss** (Giant Mole or King Black Dragon). |
 | 4 | 4-1 … 4-6 | 4-2: Divine Favor. 4-6: PvE (hill giants, ice trolls or abyssal demons). |
